@@ -1,0 +1,270 @@
+<?php
+/**
+ * Frontend price display helpers for Sidrena cijena HR.
+ *
+ * @package SidrenaCijenaHR
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Handles storefront price output, cart/checkout metadata and the product shortcode.
+ */
+final class SCHR_Frontend {
+	/**
+	 * Prevents recursive filtering while anchor-price HTML is being built.
+	 *
+	 * @var bool
+	 */
+	private static bool $filtering = false;
+
+	/**
+	 * Registers storefront filters, shortcode and frontend assets.
+	 */
+	public static function init(): void {
+		add_filter( 'woocommerce_get_price_html', array( __CLASS__, 'append_anchor_price' ), 30, 2 );
+		add_filter( 'woocommerce_get_item_data', array( __CLASS__, 'cart_item_data' ), 20, 2 );
+		add_filter( 'woocommerce_available_variation', array( __CLASS__, 'variation_payload' ), 20, 3 );
+		add_shortcode( 'sidrena_cijena_hr', array( __CLASS__, 'shortcode' ) );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ) );
+	}
+
+	/**
+	 * Enqueues the public stylesheet and variation-handling script.
+	 */
+	public static function assets(): void {
+		wp_enqueue_style( 'schr-frontend', SCHR_URL . 'assets/frontend.css', array(), SCHR_VERSION );
+		wp_enqueue_script( 'schr-frontend', SCHR_URL . 'assets/frontend.js', array( 'jquery' ), SCHR_VERSION, true );
+	}
+
+	/**
+	 * Appends anchor-price information to WooCommerce price HTML when enabled.
+	 *
+	 * @param string     $html    Existing WooCommerce price HTML.
+	 * @param WC_Product $product Product being rendered.
+	 *
+	 * @return string
+	 */
+	public static function append_anchor_price( string $html, WC_Product $product ): string {
+		if ( self::$filtering || is_admin() ) {
+			return $html;
+		}
+		$settings = SCHR_Plugin::get_settings();
+		if ( 'yes' !== $settings['frontend_enabled'] || ! self::should_show_price_filter( $settings ) ) {
+			return $html;
+		}
+		self::$filtering = true;
+		$anchor_html     = self::anchor_html( $product );
+		self::$filtering = false;
+		return $anchor_html ? $html . $anchor_html : $html;
+	}
+
+	/**
+	 * Checks whether filtered price HTML should be shown in the current storefront context.
+	 *
+	 * @param array $settings Plugin settings.
+	 *
+	 * @return bool
+	 */
+	private static function should_show_price_filter( array $settings ): bool {
+		if ( function_exists( 'is_cart' ) && is_cart() ) {
+			return false;
+		}
+		if ( function_exists( 'is_checkout' ) && is_checkout() ) {
+			return false;
+		}
+		if ( function_exists( 'is_product' ) && is_product() ) {
+			return 'yes' === $settings['frontend_single_enabled'];
+		}
+		return 'yes' === $settings['frontend_catalog_enabled'];
+	}
+
+	/**
+	 * Adds anchor and 30-day reference prices to cart or checkout item metadata.
+	 *
+	 * @param array $item_data Existing cart item metadata.
+	 * @param array $cart_item WooCommerce cart item.
+	 *
+	 * @return array
+	 */
+	public static function cart_item_data( array $item_data, array $cart_item ): array {
+		$settings = SCHR_Plugin::get_settings();
+		if ( ! is_cart() && ! is_checkout() ) {
+			return $item_data;
+		}
+		if ( is_cart() && 'yes' !== $settings['frontend_cart_enabled'] ) {
+			return $item_data;
+		}
+		if ( is_checkout() && 'yes' !== $settings['frontend_checkout_enabled'] ) {
+			return $item_data;
+		}
+		$product = $cart_item['data'] ?? null;
+		if ( ! $product instanceof WC_Product ) {
+			return $item_data;
+		}
+		$anchor     = SCHR_Data::anchor_price( $product );
+		$lowest_30d = $product->is_on_sale() ? SCHR_Price_History::lowest_price( $product ) : '';
+		if ( '' === $anchor && '' === $lowest_30d ) {
+			return $item_data;
+		}
+		if ( '' !== $lowest_30d ) {
+			$item_data[] = array(
+				'key'     => SCHR_I18n::text( static fn() => __( 'Lowest price in the previous 30 days', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				'value'   => wp_strip_all_tags( wc_price( (float) $lowest_30d ) ),
+				'display' => wc_price( (float) $lowest_30d ),
+			);
+		}
+		if ( '' === $anchor ) {
+			return $item_data;
+		}
+		$label = (string) $settings['frontend_label'];
+		if ( 'yes' === $settings['show_anchor_date'] ) {
+			$label .= ' (' . self::format_date( SCHR_Data::anchor_date( $product ) ) . ')';
+		}
+		$item_data[] = array(
+			'key'     => $label,
+			'value'   => wp_strip_all_tags( wc_price( (float) $anchor ) ),
+			'display' => wc_price( (float) $anchor ),
+		);
+		return $item_data;
+	}
+
+	/**
+	 * Adds anchor-price data to an available variation payload.
+	 *
+	 * @param array                $data      Existing variation payload.
+	 * @param WC_Product           $product   Parent product.
+	 * @param WC_Product_Variation $variation Variation being exported.
+	 *
+	 * @return array
+	 */
+	public static function variation_payload( array $data, WC_Product $product, WC_Product_Variation $variation ): array {
+		$data['schr_anchor_inner'] = self::anchor_inner_html( $variation );
+		$data['schr_anchor_price'] = SCHR_Data::anchor_price( $variation );
+		$data['schr_anchor_date']  = SCHR_Data::anchor_date( $variation );
+		return $data;
+	}
+
+	/**
+	 * Renders anchor-price information for a public WooCommerce product.
+	 *
+	 * @param array $atts Shortcode attributes.
+	 *
+	 * @return string
+	 */
+	public static function shortcode( array $atts = array() ): string {
+		$atts = shortcode_atts( array( 'id' => 0 ), $atts, 'sidrena_cijena_hr' );
+		$id   = absint( $atts['id'] );
+		if ( ! $id ) {
+			// WooCommerce exposes the current catalog item through its documented $product global.
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce documents the current product global.
+			global $product;
+			if ( $product instanceof WC_Product ) {
+				$id = $product->get_id();
+			}
+		}
+		$schr_shortcode_product = $id ? wc_get_product( $id ) : false;
+		if ( ! $schr_shortcode_product || ! SCHR_Data::is_publicly_exposable_product( $schr_shortcode_product ) ) {
+			return '';
+		}
+		return self::anchor_html( $schr_shortcode_product );
+	}
+
+	/**
+	 * Builds the complete anchor-price wrapper for a product or variable product.
+	 *
+	 * @param WC_Product $product Product to render.
+	 *
+	 * @return string
+	 */
+	public static function anchor_html( WC_Product $product ): string {
+		$settings = SCHR_Plugin::get_settings();
+		$style    = in_array( $settings['frontend_style'], array( 'subtle', 'accent', 'boxed' ), true ) ? $settings['frontend_style'] : 'subtle';
+
+		if ( SCHR_Data::is_variable_like( $product ) ) {
+			$prices = array();
+			$dates  = array();
+			foreach ( $product->get_children() as $variation_id ) {
+				$variation = wc_get_product( $variation_id );
+				if ( ! $variation ) {
+					continue; }
+				$anchor = SCHR_Data::anchor_price( $variation );
+				if ( '' !== $anchor ) {
+					$prices[] = (float) $anchor;
+					$dates[]  = SCHR_Data::anchor_date( $variation );
+				}
+			}
+			if ( ! $prices ) {
+				return ''; }
+			$min        = min( $prices );
+			$max        = max( $prices );
+			$price_html = $min === $max ? wc_price( $min ) : wc_price( $min ) . ' – ' . wc_price( $max );
+			$date_text  = '';
+			if ( 'yes' === $settings['show_anchor_date'] ) {
+				$date_text = count( array_unique( $dates ) ) === 1 ? ' (' . esc_html( self::format_date( $dates[0] ) ) . ')' : esc_html( SCHR_I18n::text( static fn() => ' ' . __( '(different dates)', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) );
+			}
+			$inner         = '<span class="schr-anchor-line"><span class="schr-anchor-label">' . esc_html( (string) $settings['frontend_label'] ) . $date_text . ':</span> <strong>' . wp_kses_post( $price_html ) . '</strong></span>';
+			$lowest_prices = array();
+			foreach ( $product->get_children() as $variation_id ) {
+				$variation = wc_get_product( $variation_id );
+				if ( ! $variation || ! $variation->is_on_sale() ) {
+					continue; }
+				$lowest = SCHR_Price_History::lowest_price( $variation );
+				if ( '' !== $lowest ) {
+					$lowest_prices[] = (float) $lowest; }
+			}
+			if ( $lowest_prices ) {
+				$lowest_min  = min( $lowest_prices );
+				$lowest_max  = max( $lowest_prices );
+				$lowest_html = $lowest_min === $lowest_max ? wc_price( $lowest_min ) : wc_price( $lowest_min ) . ' – ' . wc_price( $lowest_max );
+				$inner      .= '<span class="schr-lowest30-line"><span>' . esc_html( SCHR_I18n::text( static fn() => __( 'Lowest price in the previous 30 days', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . ':</span> <strong>' . wp_kses_post( $lowest_html ) . '</strong></span>';
+			}
+			return '<span class="schr-anchor-price schr-style-' . esc_attr( $style ) . '" data-schr-variable-anchor="1" data-schr-product-id="' . esc_attr( (string) $product->get_id() ) . '">' . $inner . '</span>';
+		}
+
+		$inner = self::anchor_inner_html( $product );
+		if ( '' === $inner ) {
+			return ''; }
+		return '<span class="schr-anchor-price schr-style-' . esc_attr( $style ) . '" data-schr-product-id="' . esc_attr( (string) $product->get_id() ) . '">' . $inner . '</span>';
+	}
+
+	/**
+	 * Builds the inner anchor-price and 30-day reference-price markup.
+	 *
+	 * @param WC_Product $product Product to render.
+	 *
+	 * @return string
+	 */
+	public static function anchor_inner_html( WC_Product $product ): string {
+		$anchor = SCHR_Data::anchor_price( $product );
+		if ( '' === $anchor ) {
+			return ''; }
+		$settings  = SCHR_Plugin::get_settings();
+		$label     = esc_html( (string) $settings['frontend_label'] );
+		$date_text = 'yes' === $settings['show_anchor_date'] ? ' (' . esc_html( self::format_date( SCHR_Data::anchor_date( $product ) ) ) . ')' : '';
+		$html      = '';
+		if ( $product->is_on_sale() ) {
+			$lowest_30d = SCHR_Price_History::lowest_price( $product );
+			if ( '' !== $lowest_30d ) {
+				$html .= '<span class="schr-lowest30-line"><span>' . esc_html( SCHR_I18n::text( static fn() => __( 'Lowest price in the previous 30 days', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . ':</span> <strong>' . wp_kses_post( wc_price( (float) $lowest_30d ) ) . '</strong></span>';
+			}
+		}
+		$html    .= '<span class="schr-anchor-line"><span class="schr-anchor-label">' . $label . $date_text . ':</span> <strong>' . wp_kses_post( wc_price( (float) $anchor ) ) . '</strong></span>';
+		$filtered = (string) apply_filters( 'schr_anchor_inner_html', $html, $product, $anchor, $settings );
+		return wp_kses_post( $filtered );
+	}
+
+	/**
+	 * Formats a stored Y-m-d date for public display.
+	 *
+	 * @param string $date Stored date value.
+	 *
+	 * @return string
+	 */
+	private static function format_date( string $date ): string {
+		$d = DateTimeImmutable::createFromFormat( '!Y-m-d', $date, wp_timezone() );
+		return $d ? $d->format( 'd.m.Y.' ) : $date;
+	}
+}
