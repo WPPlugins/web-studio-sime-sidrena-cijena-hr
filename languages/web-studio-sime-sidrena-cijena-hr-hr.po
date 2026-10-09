@@ -2,7 +2,15 @@
 # Copyright (C) 2026 Web Studio Šime
 # This file is distributed under GPL-2.0-or-later, the same license as the plugin.
 msgid ""
-msgstr "Project-Id-Version: Sidrena cijena HR 1.0.2\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/web-studio-sime-sidrena-cijena-hr/\nLanguage: hr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\nX-Domain: web-studio-sime-sidrena-cijena-hr\n"
+msgstr ""
+"Project-Id-Version: Sidrena cijena HR 1.0.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/web-studio-sime-sidrena-cijena-hr/\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: web-studio-sime-sidrena-cijena-hr\n"
 
 msgid "%1$d item"
 msgid_plural "%1$d items"
@@ -14,7 +22,9 @@ msgstr[2] "%1$d stavki"
 msgid "(different dates)"
 msgstr "(različiti datumi)"
 
-#: includes/class-schr-admin.php:585 includes/class-schr-admin.php:755 includes/class-schr-admin.php:997 includes/class-schr-admin.php:999 includes/class-schr-admin.php:1029
+#: includes/class-schr-admin.php:585 includes/class-schr-admin.php:755
+#: includes/class-schr-admin.php:997 includes/class-schr-admin.php:999
+#: includes/class-schr-admin.php:1029
 msgid "(opens in a new tab)"
 msgstr "(otvara se u novoj kartici)"
 
@@ -34,8 +44,11 @@ msgstr ". PRO upiti imaju prioritetnu obradu."
 msgid "/ year · 1 store"
 msgstr "/ godina · 1 web-trgovina"
 
-#: includes/class-schr-admin.php:685 includes/class-schr-product-fields.php:75 includes/class-schr-product-fields.php:215
-msgid "02.05.2025. — only product categories already covered by the earlier decision"
+#: includes/class-schr-admin.php:685 includes/class-schr-product-fields.php:75
+#: includes/class-schr-product-fields.php:215
+msgid ""
+"02.05.2025. — only product categories already covered by the earlier "
+"decision"
 msgstr "02.05.2025. — samo ranije obuhvaćene kategorije proizvoda"
 
 #: includes/class-schr-onboarding.php:176
@@ -46,7 +59,8 @@ msgstr "1. Podaci poslovnog subjekta i objekta"
 msgid "1. Upload CSV"
 msgstr "1. Učitaj CSV"
 
-#: includes/class-schr-admin.php:684 includes/class-schr-product-fields.php:74 includes/class-schr-product-fields.php:214
+#: includes/class-schr-admin.php:684 includes/class-schr-product-fields.php:74
+#: includes/class-schr-product-fields.php:214
 msgid "10.09.2026. — standard"
 msgstr "10.09.2026. — standard"
 
@@ -99,16 +113,27 @@ msgid "A manually verified value is being used."
 msgstr "Koristi se ručno potvrđena vrijednost."
 
 #: includes/class-schr-admin.php:822
-msgid "A public page with a readable price overview, archive and links to current data."
-msgstr "Javna stranica s čitljivim pregledom cijena, arhivom i poveznicama na aktualne podatke."
+msgid ""
+"A public page with a readable price overview, archive and links to current "
+"data."
+msgstr ""
+"Javna stranica s čitljivim pregledom cijena, arhivom i poveznicama na "
+"aktualne podatke."
 
 #: includes/class-schr-admin.php:629
-msgid "A saved state can contain the product price list, the service price list, or both."
-msgstr "Jedna pohrana može sadržavati cjenik proizvoda, cjenik usluga ili oba."
+msgid ""
+"A saved state can contain the product price list, the service price list, or"
+" both."
+msgstr ""
+"Jedna pohrana može sadržavati cjenik proizvoda, cjenik usluga ili oba."
 
 #: includes/class-schr-admin.php:825
-msgid "A snapshot is a saved version of the price list. The daily schedule depends on WordPress cron and visits unless the host runs server cron."
-msgstr "Pohrana stanja je spremljena verzija cjenika. Dnevni raspored ovisi o WordPress cronu i posjetima, osim ako hosting pokreće poslužiteljski cron."
+msgid ""
+"A snapshot is a saved version of the price list. The daily schedule depends "
+"on WordPress cron and visits unless the host runs server cron."
+msgstr ""
+"Pohrana stanja je spremljena verzija cjenika. Dnevni raspored ovisi o "
+"WordPress cronu i posjetima, osim ako hosting pokreće poslužiteljski cron."
 
 #: includes/class-schr-data.php:241
 msgid "A unit of measure is entered, but the unit price is missing."
@@ -123,8 +148,12 @@ msgid "A valid retail price is missing."
 msgstr "Nedostaje važeća maloprodajna cijena."
 
 #: includes/class-schr-admin.php:713
-msgid "Activate the annual license to unlock PRO tools. Free features continue to work unchanged."
-msgstr "Aktivirajte godišnju licencu kako biste otključali PRO alate. Funkcije besplatne verzije nastavljaju raditi bez promjene."
+msgid ""
+"Activate the annual license to unlock PRO tools. Free features continue to "
+"work unchanged."
+msgstr ""
+"Aktivirajte godišnju licencu kako biste otključali PRO alate. Funkcije "
+"besplatne verzije nastavljaju raditi bez promjene."
 
 #: includes/class-schr-onboarding.php:249
 msgid "Active only when you choose “Custom text”."
@@ -142,7 +171,8 @@ msgstr "Dodatni peak memory:"
 msgid "Additional review required"
 msgstr "Potrebna je dodatna provjera"
 
-#: includes/class-schr-admin.php:728 includes/class-schr-admin.php:747 includes/class-schr-admin.php:834
+#: includes/class-schr-admin.php:728 includes/class-schr-admin.php:747
+#: includes/class-schr-admin.php:834
 msgid "Advanced bulk editor"
 msgstr "Napredno masovno uređivanje"
 
@@ -151,34 +181,61 @@ msgid "Affects the data set in the CSV/XML price list."
 msgstr "Utječe na skup podataka u CSV/XML cjeniku."
 
 #: includes/class-schr-admin.php:558
-msgid "After a price change, the snapshot is prepared automatically in the background. Use the manual button only if you want to check the current state immediately. If nothing changed, no new archive entry will be created."
-msgstr "Pohrana stanja se nakon promjene cijena automatski priprema u pozadini. Ručni gumb koristite samo ako želite odmah provjeriti trenutno stanje. Ako nema promjena, nova pohrana neće biti kreirana."
+msgid ""
+"After a price change, the snapshot is prepared automatically in the "
+"background. Use the manual button only if you want to check the current "
+"state immediately. If nothing changed, no new archive entry will be created."
+msgstr ""
+"Pohrana stanja se nakon promjene cijena automatski priprema u pozadini. "
+"Ručni gumb koristite samo ako želite odmah provjeriti trenutno stanje. Ako "
+"nema promjena, nova pohrana neće biti kreirana."
 
 #: includes/class-schr-onboarding.php:371
-msgid "After finishing, Overview will open. Under “Bulk actions” you will be able to start filling"
-msgstr "Nakon završetka otvorit će se Pregled. U “Masovnim radnjama” moći ćete pokrenuti popunjavanje"
+msgid ""
+"After finishing, Overview will open. Under “Bulk actions” you will be able "
+"to start filling"
+msgstr ""
+"Nakon završetka otvorit će se Pregled. U “Masovnim radnjama” moći ćete "
+"pokrenuti popunjavanje"
 
 #: includes/class-schr-onboarding.php:272
-msgid "After finishing, you can fill missing values with a single bulk action. Nothing is copied automatically."
-msgstr "Po završetku ćete moći jednom masovnom radnjom popuniti nedostajuće vrijednosti. Ništa se ne kopira automatski."
+msgid ""
+"After finishing, you can fill missing values with a single bulk action. "
+"Nothing is copied automatically."
+msgstr ""
+"Po završetku ćete moći jednom masovnom radnjom popuniti nedostajuće "
+"vrijednosti. Ništa se ne kopira automatski."
 
 #: includes/class-schr-admin.php:825
 msgid "After installation, create one manual snapshot and review the archive."
-msgstr "Nakon instalacije napravite jedan ručna pohrana stanja i provjerite arhivu."
+msgstr ""
+"Nakon instalacije napravite jedan ručna pohrana stanja i provjerite arhivu."
 
 #: includes/class-schr-admin.php:727
-msgid "Alerts when a saved state has not been created or products require administrative review."
-msgstr "Upozorenja ako pohrana stanja nije izrađen ili proizvodi zahtijevaju administratorsku provjeru."
+msgid ""
+"Alerts when a saved state has not been created or products require "
+"administrative review."
+msgstr ""
+"Upozorenja ako pohrana stanja nije izrađen ili proizvodi zahtijevaju "
+"administratorsku provjeru."
 
 #: includes/class-schr-admin.php:956
-msgid "All displayed candidate items will be marked as introduced after the reference date. Verify that the WordPress publication date matches the actual start of the offer."
-msgstr "Označit će se sve prikazane kandidatske stavke kao uvedene nakon referentnog datuma. Provjeri da datum WordPress objave odgovara stvarnom početku ponude."
+msgid ""
+"All displayed candidate items will be marked as introduced after the "
+"reference date. Verify that the WordPress publication date matches the "
+"actual start of the offer."
+msgstr ""
+"Označit će se sve prikazane kandidatske stavke kao uvedene nakon referentnog"
+" datuma. Provjeri da datum WordPress objave odgovara stvarnom početku "
+"ponude."
 
-#: includes/class-schr-admin.php:614 includes/class-schr-onboarding.php:307 includes/class-schr-onboarding.php:839
+#: includes/class-schr-admin.php:614 includes/class-schr-onboarding.php:307
+#: includes/class-schr-onboarding.php:839
 msgid "All except fully hidden"
 msgstr "Sve osim potpuno skrivenih"
 
-#: includes/class-schr-admin.php:613 includes/class-schr-onboarding.php:306 includes/class-schr-onboarding.php:838
+#: includes/class-schr-admin.php:613 includes/class-schr-onboarding.php:306
+#: includes/class-schr-onboarding.php:838
 msgid "All published items"
 msgstr "Sve objavljene stavke"
 
@@ -198,7 +255,8 @@ msgstr "Sve objavljene stavke prolaze osnovnu tehničku provjeru."
 msgid "All reference prices are already saved"
 msgstr "Sve referentne cijene već su spremljene"
 
-#: includes/class-schr-admin.php:811 includes/class-schr-product-fields.php:201
+#: includes/class-schr-admin.php:811
+#: includes/class-schr-product-fields.php:201
 msgid "Anchor price"
 msgstr "Sidrena cijena"
 
@@ -215,12 +273,20 @@ msgid "Anchor price is missing."
 msgstr "Nedostaje sidrena cijena."
 
 #: includes/class-schr-data.php:210
-msgid "Anchor price is missing. The item is marked as introduced after the reference date; verify that this flag is correct."
-msgstr "Nedostaje sidrena cijena. Stavka je označena kao uvedena nakon referentnog datuma; provjerite je li ta oznaka ispravna."
+msgid ""
+"Anchor price is missing. The item is marked as introduced after the "
+"reference date; verify that this flag is correct."
+msgstr ""
+"Nedostaje sidrena cijena. Stavka je označena kao uvedena nakon referentnog "
+"datuma; provjerite je li ta oznaka ispravna."
 
 #: includes/class-schr-admin.php:536
-msgid "Appearance can be further customized with theme CSS. The plugin does not change the main WooCommerce price."
-msgstr "Izgled se može dodatno prilagoditi CSS-om teme. Dodatak ne mijenja WooCommerce glavnu cijenu."
+msgid ""
+"Appearance can be further customized with theme CSS. The plugin does not "
+"change the main WooCommerce price."
+msgstr ""
+"Izgled se može dodatno prilagoditi CSS-om teme. Dodatak ne mijenja "
+"WooCommerce glavnu cijenu."
 
 #: includes/class-schr-import-export.php:797
 msgid "Application mode"
@@ -251,8 +317,14 @@ msgid "Archive visible (days)"
 msgstr "Arhiva vidljiva (dana)"
 
 #: includes/class-schr-admin.php:620
-msgid "At most one unchanged saved state per day is kept for products; additional identical states are skipped. For stable exact timing, server cron/WP-CLI is recommended."
-msgstr "Za proizvode se čuva najviše jedna nepromijenjena pohrana po danu; dodatne identične pohrane se preskaču. Za stabilno točno vrijeme preporučuje se poslužiteljski cron/WP-CLI."
+msgid ""
+"At most one unchanged saved state per day is kept for products; additional "
+"identical states are skipped. For stable exact timing, server cron/WP-CLI is"
+" recommended."
+msgstr ""
+"Za proizvode se čuva najviše jedna nepromijenjena pohrana po danu; dodatne "
+"identične pohrane se preskaču. Za stabilno točno vrijeme preporučuje se "
+"poslužiteljski cron/WP-CLI."
 
 #: includes/class-schr-public-catalog.php:381
 msgid "Automated real-time retrieval:"
@@ -263,14 +335,23 @@ msgid "Automatic calculation from the full 30-day history: %1$s"
 msgstr "Automatski izračun iz pune 30-dnevne povijesti: %1$s"
 
 #: includes/class-schr-price-history.php:199
-msgid "Automatic history currently covers %1$d days. For a discount, verify the value or enter it manually."
-msgstr "Automatska povijest trenutno pokriva %1$d dana. Za sniženje provjerite vrijednost ili je unesite ručno."
+msgid ""
+"Automatic history currently covers %1$d days. For a discount, verify the "
+"value or enter it manually."
+msgstr ""
+"Automatska povijest trenutno pokriva %1$d dana. Za sniženje provjerite "
+"vrijednost ili je unesite ručno."
 
 #: includes/class-schr-data.php:228
-msgid "Automatic price history does not yet cover a full 30 days; verify or enter the value manually."
-msgstr "Automatska povijest cijene ne pokriva još punih 30 dana; provjerite ili unesite ručnu vrijednost."
+msgid ""
+"Automatic price history does not yet cover a full 30 days; verify or enter "
+"the value manually."
+msgstr ""
+"Automatska povijest cijene ne pokriva još punih 30 dana; provjerite ili "
+"unesite ručnu vrijednost."
 
-#: includes/class-schr-admin.php:437 includes/class-schr-admin.php:439 includes/class-schr-dashboard-widget.php:83
+#: includes/class-schr-admin.php:437 includes/class-schr-admin.php:439
+#: includes/class-schr-dashboard-widget.php:83
 msgid "Automatic snapshot"
 msgstr "Automatska pohrana stanja"
 
@@ -278,7 +359,8 @@ msgstr "Automatska pohrana stanja"
 msgid "Automation"
 msgstr "Automatizacija"
 
-#: includes/class-schr-product-fields.php:127 includes/class-schr-product-fields.php:252
+#: includes/class-schr-product-fields.php:127
+#: includes/class-schr-product-fields.php:252
 msgid "Barcode (if available)"
 msgstr "Barkod (ako postoji)"
 
@@ -291,8 +373,12 @@ msgid "Basic settings"
 msgstr "Osnovne postavke"
 
 #: includes/class-schr-admin.php:853
-msgid "Because today’s price is not proof of the price that applied on the reference date. Historical data must come from real records."
-msgstr "Zato što današnja cijena nije dokaz cijene koja je vrijedila na referentni datum. Povijesne podatke treba unijeti iz stvarnih podataka."
+msgid ""
+"Because today’s price is not proof of the price that applied on the "
+"reference date. Historical data must come from real records."
+msgstr ""
+"Zato što današnja cijena nije dokaz cijene koja je vrijedila na referentni "
+"datum. Povijesne podatke treba unijeti iz stvarnih podataka."
 
 #: includes/class-schr-onboarding.php:217
 msgid "Both"
@@ -319,18 +405,28 @@ msgid "Bulk actions"
 msgstr "Masovne radnje"
 
 #: includes/class-schr-admin.php:960
-msgid "Bulk actions process up to 40 items per request and repeat until no candidates remain. A snapshot is scheduled after changes."
-msgstr "Masovne radnje obrađuju najviše 40 stavki po zahtjevu i ponavljaju se dok nema više kandidata. Pohrana stanja se zakazuje nakon promjena."
+msgid ""
+"Bulk actions process up to 40 items per request and repeat until no "
+"candidates remain. A snapshot is scheduled after changes."
+msgstr ""
+"Masovne radnje obrađuju najviše 40 stavki po zahtjevu i ponavljaju se dok "
+"nema više kandidata. Pohrana stanja se zakazuje nakon promjena."
 
 #: includes/class-schr-onboarding.php:276
-msgid "Bulk filling from the current regular price is safe only when you know the regular price has not changed since the reference date."
-msgstr "Masovno popunjavanje iz trenutne regularne cijene sigurno je samo kada znate da se regularna cijena od referentnog datuma nije promijenila."
+msgid ""
+"Bulk filling from the current regular price is safe only when you know the "
+"regular price has not changed since the reference date."
+msgstr ""
+"Masovno popunjavanje iz trenutne regularne cijene sigurno je samo kada znate"
+" da se regularna cijena od referentnog datuma nije promijenila."
 
 #: includes/class-schr-admin.php:959
 msgid "Bulk processing progress"
 msgstr "Napredak masovne obrade"
 
-#: includes/class-schr-admin.php:654 includes/class-schr-onboarding.php:180 includes/class-schr-onboarding.php:355 includes/class-schr-onboarding.php:642
+#: includes/class-schr-admin.php:654 includes/class-schr-onboarding.php:180
+#: includes/class-schr-onboarding.php:355
+#: includes/class-schr-onboarding.php:642
 msgid "Business"
 msgstr "Poslovni subjekt"
 
@@ -355,8 +451,12 @@ msgid "CSV could not be analyzed."
 msgstr "CSV nije moguće analizirati."
 
 #: includes/class-schr-import-export.php:56
-msgid "CSV files separated by comma, semicolon or tab are supported. The maximum file size is 10 MB."
-msgstr "Podržani su CSV odvojeni zarezom, točka-zarezom ili tabulatorom. Maksimalna veličina datoteke je 10 MB."
+msgid ""
+"CSV files separated by comma, semicolon or tab are supported. The maximum "
+"file size is 10 MB."
+msgstr ""
+"Podržani su CSV odvojeni zarezom, točka-zarezom ili tabulatorom. Maksimalna "
+"veličina datoteke je 10 MB."
 
 #: includes/class-schr-admin.php:818
 msgid "CSV import"
@@ -371,8 +471,12 @@ msgid "CSV upload failed."
 msgstr "Učitavanje CSV datoteke nije uspjelo."
 
 #: includes/class-schr-i18n.php:188
-msgid "CSV values can replace already saved anchor/reference data. Current WooCommerce prices will not change. Continue?"
-msgstr "CSV vrijednosti mogu zamijeniti već spremljene sidrene/referentne podatke. Aktualne WooCommerce cijene neće se mijenjati. Nastaviti?"
+msgid ""
+"CSV values can replace already saved anchor/reference data. Current "
+"WooCommerce prices will not change. Continue?"
+msgstr ""
+"CSV vrijednosti mogu zamijeniti već spremljene sidrene/referentne podatke. "
+"Aktualne WooCommerce cijene neće se mijenjati. Nastaviti?"
 
 #: includes/class-schr-import-export.php:60
 msgid "CSV with historical prices"
@@ -386,7 +490,8 @@ msgstr "CSV/XML, pohrana stanja i Digitalni cjenik"
 msgid "Calculating the number of items in the public price list…"
 msgstr "Izračunavam broj stavki u javnom cjeniku…"
 
-#: includes/class-schr-admin.php:517 includes/class-schr-onboarding.php:295 includes/class-schr-onboarding.php:337
+#: includes/class-schr-admin.php:517 includes/class-schr-onboarding.php:295
+#: includes/class-schr-onboarding.php:337
 msgid "Cart"
 msgstr "Košarica"
 
@@ -403,12 +508,19 @@ msgid "Catalog, categories and search"
 msgstr "Katalog, kategorije i pretraga"
 
 #: includes/class-schr-admin.php:825
-msgid "Changing a WooCommerce product can schedule a new snapshot according to settings."
-msgstr "Promjena WooCommerce proizvoda može zakazati novu pohranu prema postavkama."
+msgid ""
+"Changing a WooCommerce product can schedule a new snapshot according to "
+"settings."
+msgstr ""
+"Promjena WooCommerce proizvoda može zakazati novu pohranu prema postavkama."
 
 #: includes/class-schr-admin.php:813
-msgid "Changing today’s WooCommerce price must not automatically overwrite the historical anchor price."
-msgstr "Promjena današnje WooCommerce cijene ne smije sama prepisati povijesnu sidrenu cijenu."
+msgid ""
+"Changing today’s WooCommerce price must not automatically overwrite the "
+"historical anchor price."
+msgstr ""
+"Promjena današnje WooCommerce cijene ne smije sama prepisati povijesnu "
+"sidrenu cijenu."
 
 #: includes/class-schr-admin.php:948
 msgid "Check again"
@@ -419,11 +531,18 @@ msgid "Check compatibility"
 msgstr "Provjeri kompatibilnost"
 
 #: includes/class-schr-admin.php:852
-msgid "Check that the product was saved, then clear WordPress, theme, CDN or cache-plugin caches. The anchor price must not change just because today’s price changed."
-msgstr "Provjerite je li proizvod spremljen, a zatim očistite cache WordPressa, teme, CDN-a ili cache dodataka. Sidrena cijena se ne smije mijenjati samo zato što se promijenila današnja cijena."
+msgid ""
+"Check that the product was saved, then clear WordPress, theme, CDN or cache-"
+"plugin caches. The anchor price must not change just because today’s price "
+"changed."
+msgstr ""
+"Provjerite je li proizvod spremljen, a zatim očistite cache WordPressa, "
+"teme, CDN-a ili cache dodataka. Sidrena cijena se ne smije mijenjati samo "
+"zato što se promijenila današnja cijena."
 
 #: includes/class-schr-admin.php:800
-msgid "Check the item count, prices and business details on the public endpoints."
+msgid ""
+"Check the item count, prices and business details on the public endpoints."
 msgstr "Provjerite broj stavki, cijene i poslovne podatke na javnim izvorima."
 
 #: includes/class-schr-admin.php:576
@@ -431,12 +550,20 @@ msgid "Check the price-list scope and published WooCommerce items."
 msgstr "Provjerite opseg cjenika i objavljene WooCommerce stavke."
 
 #: includes/class-schr-admin.php:386
-msgid "Check the public Digital price list, CSV/XML feeds and the archive of saved versions."
-msgstr "Provjerite javni Digitalni cjenik, CSV/XML izvor i arhivu spremljenih verzija."
+msgid ""
+"Check the public Digital price list, CSV/XML feeds and the archive of saved "
+"versions."
+msgstr ""
+"Provjerite javni Digitalni cjenik, CSV/XML izvor i arhivu spremljenih "
+"verzija."
 
 #: includes/class-schr-admin.php:854
-msgid "Check the public price-list scope, product publication status and availability settings."
-msgstr "Provjerite opseg javnog cjenika, stanje objave proizvoda i postavke dostupnosti."
+msgid ""
+"Check the public price-list scope, product publication status and "
+"availability settings."
+msgstr ""
+"Provjerite opseg javnog cjenika, stanje objave proizvoda i postavke "
+"dostupnosti."
 
 #: includes/class-schr-cli.php:57
 msgid "Checked %1$d items; %2$d require review."
@@ -446,41 +573,65 @@ msgstr "Provjereno %1$d stavki; %2$d zahtijeva provjeru."
 msgid "Checking bulk actions…"
 msgstr "Provjera masovnih radnji…"
 
-#: includes/class-schr-admin.php:518 includes/class-schr-onboarding.php:296 includes/class-schr-onboarding.php:339
+#: includes/class-schr-admin.php:518 includes/class-schr-onboarding.php:296
+#: includes/class-schr-onboarding.php:339
 msgid "Checkout"
 msgstr "Blagajna"
 
 #: includes/class-schr-admin.php:835
-msgid "Checks technical status, data and automation without claiming legal compliance."
-msgstr "Provjerava tehničko stanje, podatke i automatiku bez tvrdnje o pravnoj usklađenosti."
+msgid ""
+"Checks technical status, data and automation without claiming legal "
+"compliance."
+msgstr ""
+"Provjerava tehničko stanje, podatke i automatiku bez tvrdnje o pravnoj "
+"usklađenosti."
 
 #: includes/class-schr-admin.php:897 includes/class-schr-admin.php:911
 msgid "Child variations"
 msgstr "Podređene varijacije"
 
 #: includes/class-schr-admin.php:815
-msgid "Choose a method based on the number of products and the quality of the data you already have."
-msgstr "Odaberite način prema broju proizvoda i kvaliteti podataka koje već imate."
+msgid ""
+"Choose a method based on the number of products and the quality of the data "
+"you already have."
+msgstr ""
+"Odaberite način prema broju proizvoda i kvaliteti podataka koje već imate."
 
 #: includes/class-schr-admin.php:358 includes/class-schr-admin.php:359
 msgid "Choose plugin section"
 msgstr "Odaberi sekciju dodatka"
 
 #: includes/class-schr-onboarding.php:230
-msgid "Choose the default date for most items. An individual item can have its own reference date."
-msgstr "Odaberite zadani datum za većinu stavki. Pojedinačna stavka može imati vlastiti referentni datum."
+msgid ""
+"Choose the default date for most items. An individual item can have its own "
+"reference date."
+msgstr ""
+"Odaberite zadani datum za većinu stavki. Pojedinačna stavka može imati "
+"vlastiti referentni datum."
 
 #: includes/class-schr-admin.php:385
-msgid "Choose where the anchor price is shown to the customer. The plugin does not change the main WooCommerce price."
-msgstr "Odaberite gdje će se sidrena cijena prikazati kupcu. Glavnu WooCommerce cijenu dodatak ne mijenja."
+msgid ""
+"Choose where the anchor price is shown to the customer. The plugin does not "
+"change the main WooCommerce price."
+msgstr ""
+"Odaberite gdje će se sidrena cijena prikazati kupcu. Glavnu WooCommerce "
+"cijenu dodatak ne mijenja."
 
 #: includes/class-schr-onboarding.php:288
-msgid "Choose where the customer sees the reference price and which items are included in the machine-readable CSV/XML price list."
-msgstr "Odaberite gdje kupac vidi referentnu cijenu i koje stavke ulaze u strojno čitljivi CSV/XML cjenik."
+msgid ""
+"Choose where the customer sees the reference price and which items are "
+"included in the machine-readable CSV/XML price list."
+msgstr ""
+"Odaberite gdje kupac vidi referentnu cijenu i koje stavke ulaze u strojno "
+"čitljivi CSV/XML cjenik."
 
 #: includes/class-schr-admin.php:725
-msgid "Chronological record of actual changes to regular, sale, current and anchor prices by product."
-msgstr "Kronološki zapis stvarnih promjena redovne, akcijske, aktualne i sidrene cijene po proizvodu."
+msgid ""
+"Chronological record of actual changes to regular, sale, current and anchor "
+"prices by product."
+msgstr ""
+"Kronološki zapis stvarnih promjena redovne, akcijske, aktualne i sidrene "
+"cijene po proizvodu."
 
 #: includes/class-schr-admin.php:659 includes/class-schr-onboarding.php:186
 msgid "City / place"
@@ -491,16 +642,23 @@ msgid "Common situations to check before contacting support."
 msgstr "Najčešće situacije prije slanja upita podršci."
 
 #: includes/class-schr-admin.php:726
-msgid "Compare two saved states and immediately see what increased, decreased, was added or removed."
-msgstr "Usporedi dva spremljena stanja i odmah vidi što je poskupjelo, pojeftinilo, dodano ili uklonjeno."
+msgid ""
+"Compare two saved states and immediately see what increased, decreased, was "
+"added or removed."
+msgstr ""
+"Usporedi dva spremljena stanja i odmah vidi što je poskupjelo, pojeftinilo, "
+"dodano ili uklonjeno."
 
 #: includes/class-schr-admin.php:339 includes/class-schr-admin.php:388
 msgid "Compatibility"
 msgstr "Kompatibilnost"
 
 #: includes/class-schr-admin.php:923
-msgid "Compatibility status for variations, subscriptions and custom product types."
-msgstr "Stanje kompatibilnosti varijacija, pretplata i prilagođenih tipova proizvoda."
+msgid ""
+"Compatibility status for variations, subscriptions and custom product types."
+msgstr ""
+"Stanje kompatibilnosti varijacija, pretplata i prilagođenih tipova "
+"proizvoda."
 
 #: includes/class-schr-admin.php:936
 msgid "Compatibility warnings"
@@ -515,8 +673,12 @@ msgid "Complete initial setup"
 msgstr "Dovrši početno postavljanje"
 
 #: includes/class-schr-admin.php:729
-msgid "Concise overview of catalog status and items requiring attention, without making a legal-compliance claim."
-msgstr "Sažeti pregled stanja kataloga i stavki koje traže pažnju, bez tvrdnje o pravnoj usklađenosti."
+msgid ""
+"Concise overview of catalog status and items requiring attention, without "
+"making a legal-compliance claim."
+msgstr ""
+"Sažeti pregled stanja kataloga i stavki koje traže pažnju, bez tvrdnje o "
+"pravnoj usklađenosti."
 
 #: includes/class-schr-onboarding.php:647
 msgid "Confirmation"
@@ -547,8 +709,12 @@ msgid "Copy diagnostics"
 msgstr "Kopiraj dijagnostiku"
 
 #: includes/class-schr-admin.php:870
-msgid "Copy this text when reporting a technical problem. It contains no passwords or license key."
-msgstr "Kopirajte ovaj tekst kada prijavljujete tehnički problem. Ne sadrži lozinke ni licencni ključ."
+msgid ""
+"Copy this text when reporting a technical problem. It contains no passwords "
+"or license key."
+msgstr ""
+"Kopirajte ovaj tekst kada prijavljujete tehnički problem. Ne sadrži lozinke "
+"ni licencni ključ."
 
 #: includes/class-schr-exporter.php:1216
 msgid "Could not create the price-list archive directory."
@@ -567,14 +733,18 @@ msgid "Country"
 msgstr "Država"
 
 #: includes/class-schr-admin.php:801
-msgid "Create a manual snapshot, then verify that the daily schedule is active."
-msgstr "Napravite ručna pohrana stanja i zatim provjerite je li dnevni raspored aktivan."
+msgid ""
+"Create a manual snapshot, then verify that the daily schedule is active."
+msgstr ""
+"Napravite ručna pohrana stanja i zatim provjerite je li dnevni raspored "
+"aktivan."
 
 #: includes/class-schr-admin.php:649
 msgid "Croatian"
 msgstr "Hrvatski"
 
-#: includes/class-schr-import-export.php:802 includes/class-schr-import-export.php:819
+#: includes/class-schr-import-export.php:802
+#: includes/class-schr-import-export.php:819
 msgid "Current anchor price"
 msgstr "Trenutna sidrena"
 
@@ -582,7 +752,8 @@ msgstr "Trenutna sidrena"
 msgid "Current machine-readable price lists for products and services."
 msgstr "Aktualni strojno čitljivi cjenici proizvoda i usluga."
 
-#: includes/class-schr-onboarding.php:272 includes/class-schr-onboarding.php:823
+#: includes/class-schr-onboarding.php:272
+#: includes/class-schr-onboarding.php:823
 msgid "Current regular prices match the reference date"
 msgstr "Trenutne regularne cijene odgovaraju referentnom datumu"
 
@@ -603,14 +774,23 @@ msgid "Custom text"
 msgstr "Vlastiti tekst"
 
 #: includes/class-schr-admin.php:869
-msgid "Custom theme development, third-party plugin development, server administration and legal advice are not part of standard support."
-msgstr "Prilagođeni razvoj teme, tuđih dodataka, server administracija i pravno savjetovanje nisu dio standardne podrške."
+msgid ""
+"Custom theme development, third-party plugin development, server "
+"administration and legal advice are not part of standard support."
+msgstr ""
+"Prilagođeni razvoj teme, tuđih dodataka, server administracija i pravno "
+"savjetovanje nisu dio standardne podrške."
 
 #: includes/class-schr-compatibility.php:118
-msgid "Custom type \"%1$s\" (#%2$d) has child items but was not recognized as variable. Check the integration before public use."
-msgstr "Custom tip \"%1$s\" (#%2$d) ima child stavke, ali nije prepoznat kao varijabilan. Provjeri integraciju prije javne uporabe."
+msgid ""
+"Custom type \"%1$s\" (#%2$d) has child items but was not recognized as "
+"variable. Check the integration before public use."
+msgstr ""
+"Custom tip \"%1$s\" (#%2$d) ima child stavke, ali nije prepoznat kao "
+"varijabilan. Provjeri integraciju prije javne uporabe."
 
-#: includes/class-schr-onboarding.php:292 includes/class-schr-onboarding.php:362
+#: includes/class-schr-onboarding.php:292
+#: includes/class-schr-onboarding.php:362
 msgid "Customer display"
 msgstr "Prikaz kupcu"
 
@@ -631,24 +811,41 @@ msgid "Daily snapshot time"
 msgstr "Vrijeme dnevne pohrane stanja"
 
 #: includes/class-schr-product-fields.php:37
-msgid "Data for display and the digital price list. Brand/barcode fields are shown only for Product items."
-msgstr "Podaci za prikaz i digitalni cjenik. Polja za marku/barkod prikazuju se samo za vrstu Proizvod."
+msgid ""
+"Data for display and the digital price list. Brand/barcode fields are shown "
+"only for Product items."
+msgstr ""
+"Podaci za prikaz i digitalni cjenik. Polja za marku/barkod prikazuju se samo"
+" za vrstu Proizvod."
 
 #: includes/class-schr-exporter.php:1153
-msgid "Data required for the price-list file name is missing. Complete the sales/service outlet details in initial setup or basic settings."
-msgstr "Nedostaju podaci za naziv datoteke cjenika. Dovrši podatke o prodajnom/uslužnom objektu u početnom postavljanju ili osnovnim postavkama."
+msgid ""
+"Data required for the price-list file name is missing. Complete the "
+"sales/service outlet details in initial setup or basic settings."
+msgstr ""
+"Nedostaju podaci za naziv datoteke cjenika. Dovrši podatke o "
+"prodajnom/uslužnom objektu u početnom postavljanju ili osnovnim postavkama."
 
 #: includes/class-schr-import-export.php:351
-msgid "Data was processed, but progress was not confirmed. Do not repeat the operation; check the backup and use rollback."
-msgstr "Podaci su obrađeni, ali napredak nije potvrđen. Ne ponavljajte primjenu; provjerite backup i koristite povrat."
+msgid ""
+"Data was processed, but progress was not confirmed. Do not repeat the "
+"operation; check the backup and use rollback."
+msgstr ""
+"Podaci su obrađeni, ali napredak nije potvrđen. Ne ponavljajte primjenu; "
+"provjerite backup i koristite povrat."
 
-#: includes/class-schr-admin.php:974 includes/class-schr-admin.php:978 includes/class-schr-public-catalog.php:424
+#: includes/class-schr-admin.php:974 includes/class-schr-admin.php:978
+#: includes/class-schr-public-catalog.php:424
 msgid "Date and time"
 msgstr "Datum i vrijeme"
 
 #: includes/class-schr-admin.php:856
-msgid "Deactivation does not delete WooCommerce products or stored anchor-price metadata. Still create a backup before major changes."
-msgstr "Deaktivacija ne briše WooCommerce proizvode ni spremljene meta podatke sidrene cijene. Prije većih zahvata ipak napravite backup."
+msgid ""
+"Deactivation does not delete WooCommerce products or stored anchor-price "
+"metadata. Still create a backup before major changes."
+msgstr ""
+"Deaktivacija ne briše WooCommerce proizvode ni spremljene meta podatke "
+"sidrene cijene. Prije većih zahvata ipak napravite backup."
 
 #: includes/class-schr-onboarding.php:358
 msgid "Default"
@@ -675,14 +872,25 @@ msgid "Detected extensions:"
 msgstr "Prepoznati dodaci:"
 
 #: includes/class-schr-admin.php:604
-msgid "Determines which items are included in public CSV/XML exports. The item type then determines whether the item goes into the product or service price list."
-msgstr "Određuje koje stavke ulaze u javne CSV/XML izvoze. Tip stavke zatim određuje ide li u cjenik proizvoda ili usluga."
+msgid ""
+"Determines which items are included in public CSV/XML exports. The item type"
+" then determines whether the item goes into the product or service price "
+"list."
+msgstr ""
+"Određuje koje stavke ulaze u javne CSV/XML izvoze. Tip stavke zatim određuje"
+" ide li u cjenik proizvoda ili usluga."
 
 #: includes/class-schr-onboarding.php:198
 msgid "Different sales/service outlet address"
 msgstr "Druga adresa prodajnog/uslužnog objekta"
 
-#: includes/class-schr-admin.php:822 includes/class-schr-admin.php:823 includes/class-schr-onboarding.php:298 includes/class-schr-onboarding.php:363 includes/class-schr-public-catalog.php:232 includes/class-schr-public-catalog.php:233 includes/class-schr-public-catalog.php:274 includes/class-schr-public-catalog.php:275
+#: includes/class-schr-admin.php:822 includes/class-schr-admin.php:823
+#: includes/class-schr-onboarding.php:298
+#: includes/class-schr-onboarding.php:363
+#: includes/class-schr-public-catalog.php:232
+#: includes/class-schr-public-catalog.php:233
+#: includes/class-schr-public-catalog.php:274
+#: includes/class-schr-public-catalog.php:275
 msgid "Digital price list"
 msgstr "Digitalni cjenik"
 
@@ -694,7 +902,8 @@ msgstr "Sažetak digitalnog cjenika"
 msgid "Digital price list:"
 msgstr "Digitalni cjenik:"
 
-#: includes/class-schr-dashboard-widget.php:67 includes/class-schr-onboarding.php:340
+#: includes/class-schr-dashboard-widget.php:67
+#: includes/class-schr-onboarding.php:340
 msgid "Disabled"
 msgstr "Isključena"
 
@@ -758,7 +967,8 @@ msgstr "Preuzmi radnu CSV tablicu"
 msgid "Dynamic variation display: active"
 msgstr "Dinamički prikaz varijacija: aktivan"
 
-#: includes/class-schr-admin.php:727 includes/class-schr-admin.php:746 includes/class-schr-admin.php:833
+#: includes/class-schr-admin.php:727 includes/class-schr-admin.php:746
+#: includes/class-schr-admin.php:833
 msgid "Email monitoring"
 msgstr "Nadzor e-pošte"
 
@@ -771,24 +981,40 @@ msgid "English"
 msgstr "Engleski"
 
 #: includes/class-schr-admin.php:730
-msgid "Enhanced navy/gold admin design with clearer hierarchy, statuses and work screens."
-msgstr "Napredniji navy/gold administratorski izgled s jasnijom hijerarhijom, statusima i radnim ekranima."
+msgid ""
+"Enhanced navy/gold admin design with clearer hierarchy, statuses and work "
+"screens."
+msgstr ""
+"Napredniji navy/gold administratorski izgled s jasnijom hijerarhijom, "
+"statusima i radnim ekranima."
 
 #: includes/class-schr-admin.php:796
-msgid "Enter real historical data on an individual product or through the safe bulk/CSV tools."
-msgstr "Na pojedinačnom proizvodu ili sigurnim masovnim/CSV alatima unesite stvarne povijesne podatke."
+msgid ""
+"Enter real historical data on an individual product or through the safe "
+"bulk/CSV tools."
+msgstr ""
+"Na pojedinačnom proizvodu ili sigurnim masovnim/CSV alatima unesite stvarne "
+"povijesne podatke."
 
 #: includes/class-schr-admin.php:796
 msgid "Enter the anchor price and reference date."
 msgstr "Upišite sidrenu cijenu i referentni datum."
 
 #: includes/class-schr-admin.php:794
-msgid "Enter the business and outlet details, reference date, public label and price-list scope."
-msgstr "Unesite podatke poslovnog subjekta i objekta, referentni datum, javnu oznaku i opseg cjenika."
+msgid ""
+"Enter the business and outlet details, reference date, public label and "
+"price-list scope."
+msgstr ""
+"Unesite podatke poslovnog subjekta i objekta, referentni datum, javnu oznaku"
+" i opseg cjenika."
 
 #: includes/class-schr-admin.php:954
-msgid "Enter the name of the special form of sale in one step only where it is currently missing."
-msgstr "Jednim potezom upiši naziv posebnog oblika prodaje samo tamo gdje trenutno nedostaje."
+msgid ""
+"Enter the name of the special form of sale in one step only where it is "
+"currently missing."
+msgstr ""
+"Jednim potezom upiši naziv posebnog oblika prodaje samo tamo gdje trenutno "
+"nedostaje."
 
 #: includes/class-schr-onboarding.php:246
 msgid "Enter your own label below."
@@ -835,8 +1061,12 @@ msgid "Export current data"
 msgstr "Izvezi trenutačne podatke"
 
 #: includes/class-schr-import-export.php:46
-msgid "Export existing data, edit it in a table and safely import it back. Import does not change the current WooCommerce regular or sale price."
-msgstr "Izvezi postojeće podatke, uredi ih u tablici i sigurno ih uvezi natrag. Uvoz ne mijenja aktualnu WooCommerce regularnu ni akcijsku cijenu."
+msgid ""
+"Export existing data, edit it in a table and safely import it back. Import "
+"does not change the current WooCommerce regular or sale price."
+msgstr ""
+"Izvezi postojeće podatke, uredi ih u tablici i sigurno ih uvezi natrag. Uvoz"
+" ne mijenja aktualnu WooCommerce regularnu ni akcijsku cijenu."
 
 #: includes/class-schr-admin.php:850
 msgid "FAQ and troubleshooting"
@@ -855,8 +1085,11 @@ msgid "Fill all missing"
 msgstr "Popuni sve nedostajuće"
 
 #: includes/class-schr-onboarding.php:198
-msgid "Fill in only if the outlet is not at the registered office address. Enter the full address."
-msgstr "Ispunite samo ako objekt nije na adresi sjedišta. Upišite punu adresu."
+msgid ""
+"Fill in only if the outlet is not at the registered office address. Enter "
+"the full address."
+msgstr ""
+"Ispunite samo ako objekt nije na adresi sjedišta. Upišite punu adresu."
 
 #: includes/class-schr-import-export.php:798
 msgid "Fill only empty fields"
@@ -867,40 +1100,70 @@ msgid "Fills only empty fields with the current"
 msgstr "Popunjava samo prazna polja trenutnom"
 
 #: includes/class-schr-admin.php:728
-msgid "Filter and bulk-edit large catalogs without opening products one by one."
-msgstr "Filtriranje i masovno uređivanje velikih kataloga bez otvaranja proizvoda jednog po jednog."
+msgid ""
+"Filter and bulk-edit large catalogs without opening products one by one."
+msgstr ""
+"Filtriranje i masovno uređivanje velikih kataloga bez otvaranja proizvoda "
+"jednog po jednog."
 
 #: includes/class-schr-i18n.php:182
 msgid "Finished"
 msgstr "Završeno"
 
 #: includes/class-schr-onboarding.php:145
-msgid "First enter the business and sales/service outlet details, then configure the anchor price and digital price list."
-msgstr "Prvo unosimo podatke poslovnog subjekta i prodajnog/uslužnog objekta, a zatim postavke sidrene cijene i digitalnog cjenika."
+msgid ""
+"First enter the business and sales/service outlet details, then configure "
+"the anchor price and digital price list."
+msgstr ""
+"Prvo unosimo podatke poslovnog subjekta i prodajnog/uslužnog objekta, a "
+"zatim postavke sidrene cijene i digitalnog cjenika."
 
 #: includes/class-schr-admin.php:818
-msgid "First load the file into preview. The plugin will show what will change before applying the import."
-msgstr "Prvo učitajte datoteku u pregled. Dodatak će pokazati što će se promijeniti prije stvarne primjene."
+msgid ""
+"First load the file into preview. The plugin will show what will change "
+"before applying the import."
+msgstr ""
+"Prvo učitajte datoteku u pregled. Dodatak će pokazati što će se promijeniti "
+"prije stvarne primjene."
 
 #: includes/class-schr-admin.php:383
-msgid "Follow the steps in order. The setup wizard must not guess historical prices without your confirmation."
-msgstr "Prođite korake redom. Čarobnjak ne smije nagađati povijesne cijene bez vaše potvrde."
+msgid ""
+"Follow the steps in order. The setup wizard must not guess historical prices"
+" without your confirmation."
+msgstr ""
+"Prođite korake redom. Čarobnjak ne smije nagađati povijesne cijene bez vaše "
+"potvrde."
 
 #: includes/class-schr-admin.php:600
-msgid "For a catalogue with products and services, the public page displays two separate price lists. If there is only one item type, only its price list is displayed. The shortcode remains"
-msgstr "Ako katalog ima proizvode i usluge, javna stranica prikazuje dva odvojena cjenika. Ako postoji samo jedan tip stavki, prikazuje se samo taj cjenik. Kratki kod ostaje"
+msgid ""
+"For a catalogue with products and services, the public page displays two "
+"separate price lists. If there is only one item type, only its price list is"
+" displayed. The shortcode remains"
+msgstr ""
+"Ako katalog ima proizvode i usluge, javna stranica prikazuje dva odvojena "
+"cjenika. Ako postoji samo jedan tip stavki, prikazuje se samo taj cjenik. "
+"Kratki kod ostaje"
 
 #: includes/class-schr-admin.php:812
-msgid "For a discounted product, it is used as a separate 30-day reference. The plugin tracks it automatically, and until complete history is available you can enter a verified value manually."
-msgstr "Kod sniženog proizvoda koristi se kao zasebna 30-dnevna referenca. Dodatak je prati automatski, a dok nema punu povijest možete unijeti provjerenu vrijednost ručno."
+msgid ""
+"For a discounted product, it is used as a separate 30-day reference. The "
+"plugin tracks it automatically, and until complete history is available you "
+"can enter a verified value manually."
+msgstr ""
+"Kod sniženog proizvoda koristi se kao zasebna 30-dnevna referenca. Dodatak "
+"je prati automatski, a dok nema punu povijest možete unijeti provjerenu "
+"vrijednost ručno."
 
 #: includes/class-schr-import-export.php:742
 msgid "For a service, the reference date must be 10.09.2026."
 msgstr "Za uslugu referentni datum treba biti 10.09.2026."
 
 #: includes/class-schr-data.php:216
-msgid "For a service, the reference date under the current Decision should be 10.09.2026."
-msgstr "Za uslugu referentni datum prema trenutačnoj Odluci treba biti 10.09.2026."
+msgid ""
+"For a service, the reference date under the current Decision should be "
+"10.09.2026."
+msgstr ""
+"Za uslugu referentni datum prema trenutačnoj Odluci treba biti 10.09.2026."
 
 #: includes/class-schr-admin.php:830
 msgid "For advanced reporting and data analysis."
@@ -911,32 +1174,56 @@ msgid "For certain categories that retain the earlier reference date."
 msgstr "Za određene kategorije koje zadržavaju raniji referentni datum."
 
 #: includes/class-schr-admin.php:387
-msgid "For larger quantities, use CSV. Review the import first, then apply the changes."
-msgstr "Za veće količine koristite CSV. Prvo napravite pregled uvoza, tek zatim primijenite promjene."
+msgid ""
+"For larger quantities, use CSV. Review the import first, then apply the "
+"changes."
+msgstr ""
+"Za veće količine koristite CSV. Prvo napravite pregled uvoza, tek zatim "
+"primijenite promjene."
 
 #: includes/class-schr-admin.php:834
 msgid "For safe bulk editing of larger catalogs."
 msgstr "Za sigurno masovno uređivanje većeg kataloga."
 
 #: includes/class-schr-product-fields.php:78
-msgid "For services use 10.09.2026.; use 02.05.2025. only for the applicable product categories already covered by the earlier decision."
-msgstr "Za usluge 10.09.2026.; datum 02.05.2025. koristite samo za odgovarajuće ranije obuhvaćene kategorije proizvoda."
+msgid ""
+"For services use 10.09.2026.; use 02.05.2025. only for the applicable "
+"product categories already covered by the earlier decision."
+msgstr ""
+"Za usluge 10.09.2026.; datum 02.05.2025. koristite samo za odgovarajuće "
+"ranije obuhvaćene kategorije proizvoda."
 
 #: includes/class-schr-admin.php:688
-msgid "For services, use 10.09.2026. The date 02.05.2025 applies only to the relevant product categories already covered by the earlier decision."
-msgstr "Za usluge koristite 10.09.2026. Datum 02.05.2025. odnosi se samo na odgovarajuće kategorije proizvoda koje su već bile obuhvaćene ranijom odlukom."
+msgid ""
+"For services, use 10.09.2026. The date 02.05.2025 applies only to the "
+"relevant product categories already covered by the earlier decision."
+msgstr ""
+"Za usluge koristite 10.09.2026. Datum 02.05.2025. odnosi se samo na "
+"odgovarajuće kategorije proizvoda koje su već bile obuhvaćene ranijom "
+"odlukom."
 
 #: includes/class-schr-admin.php:720
-msgid "For stores that want advanced reports, change history, automated monitoring and a premium administration experience."
-msgstr "Za web-trgovine koji žele napredne izvještaje, povijest promjena, automatizirani nadzor i napredno administratorsko sučelje."
+msgid ""
+"For stores that want advanced reports, change history, automated monitoring "
+"and a premium administration experience."
+msgstr ""
+"Za web-trgovine koji žele napredne izvještaje, povijest promjena, "
+"automatizirani nadzor i napredno administratorsko sučelje."
 
 #: includes/class-schr-admin.php:948
-msgid "For stores with dozens or thousands of products. Processing runs in smaller batches to avoid hosting timeouts."
-msgstr "Za trgovine s desecima ili tisućama proizvoda. Obrada ide u manjim paketima kako hosting ne bi istekao."
+msgid ""
+"For stores with dozens or thousands of products. Processing runs in smaller "
+"batches to avoid hosting timeouts."
+msgstr ""
+"Za trgovine s desecima ili tisućama proizvoda. Obrada ide u manjim paketima "
+"kako hosting ne bi istekao."
 
 #: includes/class-schr-admin.php:825
-msgid "For strict timing use server cron or WP-CLI if your hosting supports it."
-msgstr "Za strogo vrijeme koristite poslužiteljski cron ili WP-CLI ako vaš hosting to omogućuje."
+msgid ""
+"For strict timing use server cron or WP-CLI if your hosting supports it."
+msgstr ""
+"Za strogo vrijeme koristite poslužiteljski cron ili WP-CLI ako vaš hosting "
+"to omogućuje."
 
 #: includes/class-schr-admin.php:807
 msgid "Four prices that should not be confused"
@@ -983,12 +1270,20 @@ msgid "Help / instructions"
 msgstr "Pomoć / upute"
 
 #: includes/class-schr-admin.php:388
-msgid "Here you can review product types, variations and extensions detected by the plugin on the actual store."
-msgstr "Ovdje provjeravate tipove proizvoda, varijacije i dodatke koje dodatak prepoznaje na stvarnoj web-trgovini."
+msgid ""
+"Here you can review product types, variations and extensions detected by the"
+" plugin on the actual store."
+msgstr ""
+"Ovdje provjeravate tipove proizvoda, varijacije i dodatke koje dodatak "
+"prepoznaje na stvarnoj web-trgovini."
 
 #: includes/class-schr-admin.php:384
-msgid "Here you can see the basic price-list data and the latest snapshot. Detailed item review tasks are shown by the PRO technical audit."
-msgstr "Ovdje vidite osnovne podatke cjenika i zadnju pohranu stanja. Detaljne zadatke za provjeru stavki prikazuje PRO tehnička provjera."
+msgid ""
+"Here you can see the basic price-list data and the latest snapshot. Detailed"
+" item review tasks are shown by the PRO technical audit."
+msgstr ""
+"Ovdje vidite osnovne podatke cjenika i zadnju pohranu stanja. Detaljne "
+"zadatke za provjeru stavki prikazuje PRO tehnička provjera."
 
 #: includes/class-schr-admin.php:527
 msgid "Highlighted"
@@ -1023,12 +1318,21 @@ msgid "I changed the price, but the customer still sees the old one."
 msgstr "Promijenio sam cijenu, ali kupac još vidi staru."
 
 #: includes/class-schr-admin.php:667
-msgid "If marked as the same as the registered office, the plugin uses the registered office address."
-msgstr "Ako je označeno da je ista kao sjedište, dodatak koristi adresu sjedišta."
+msgid ""
+"If marked as the same as the registered office, the plugin uses the "
+"registered office address."
+msgstr ""
+"Ako je označeno da je ista kao sjedište, dodatak koristi adresu sjedišta."
 
 #: includes/class-schr-product-fields.php:110
-msgid "If the plugin does not have complete history before the discount starts, enter the verified lowest price manually. If left blank, the plugin uses its own price history."
-msgstr "Ako dodatak nema potpunu povijest prije početka sniženja, unesite provjerenu najnižu cijenu ručno. Ako polje ostane prazno, dodatak koristi vlastitu povijest cijena."
+msgid ""
+"If the plugin does not have complete history before the discount starts, "
+"enter the verified lowest price manually. If left blank, the plugin uses its"
+" own price history."
+msgstr ""
+"Ako dodatak nema potpunu povijest prije početka sniženja, unesite provjerenu"
+" najnižu cijenu ručno. Ako polje ostane prazno, dodatak koristi vlastitu "
+"povijest cijena."
 
 #: includes/class-schr-admin.php:792
 msgid "If this is your first time using the plugin, follow these 8 steps."
@@ -1039,10 +1343,16 @@ msgid "If you have one outlet and no internal code, you can use 01."
 msgstr "Ako imate jedan objekt i nemate vlastitu oznaku, možete koristiti 01."
 
 #: includes/class-schr-admin.php:797
-msgid "If you use a special form of sale, verify its name, the lowest price in the previous 30 days, and the relationship between the regular, sale and anchor prices."
-msgstr "Ako koristite posebni oblik prodaje, provjerite naziv, najnižu cijenu u prethodnih 30 dana te odnos regularne, akcijske i sidrene cijene."
+msgid ""
+"If you use a special form of sale, verify its name, the lowest price in the "
+"previous 30 days, and the relationship between the regular, sale and anchor "
+"prices."
+msgstr ""
+"Ako koristite posebni oblik prodaje, provjerite naziv, najnižu cijenu u "
+"prethodnih 30 dana te odnos regularne, akcijske i sidrene cijene."
 
-#: includes/class-schr-import-export.php:802 includes/class-schr-import-export.php:820
+#: includes/class-schr-import-export.php:802
+#: includes/class-schr-import-export.php:820
 msgid "Import"
 msgstr "Uvoz"
 
@@ -1055,8 +1365,11 @@ msgid "Import / export prices"
 msgstr "Uvoz / izvoz cijena"
 
 #: includes/class-schr-i18n.php:169
-msgid "Import completed. Changed: %1$d, skipped: %2$d, rows with errors: %3$d."
-msgstr "Uvoz je završen. Promijenjeno: %1$d, preskočeno: %2$d, redaka s greškom: %3$d."
+msgid ""
+"Import completed. Changed: %1$d, skipped: %2$d, rows with errors: %3$d."
+msgstr ""
+"Uvoz je završen. Promijenjeno: %1$d, preskočeno: %2$d, redaka s greškom: "
+"%3$d."
 
 #: includes/class-schr-import-export.php:836
 msgid "Import contains errors"
@@ -1074,7 +1387,8 @@ msgstr "Pregled uvoza je istekao. Ponovno učitaj CSV."
 msgid "Import progress"
 msgstr "Napredak uvoza"
 
-#: includes/class-schr-admin.php:813 includes/class-schr-import-export.php:66 includes/class-schr-onboarding.php:276
+#: includes/class-schr-admin.php:813 includes/class-schr-import-export.php:66
+#: includes/class-schr-onboarding.php:276
 msgid "Important"
 msgstr "Važno"
 
@@ -1083,24 +1397,39 @@ msgid "Important notice."
 msgstr "Važna napomena."
 
 #: includes/class-schr-admin.php:410
-msgid "In 6 short steps, enter the business and outlet details, business type, reference date, public price label and digital price-list scope. The wizard does not change historical prices without your confirmation."
-msgstr "U 6 kratkih koraka unesi podatke poslovnog subjekta i objekta, vrstu poslovanja, referentni datum, javnu oznaku cijene i opseg digitalnog cjenika. Čarobnjak ne mijenja povijesne cijene bez tvoje potvrde."
+msgid ""
+"In 6 short steps, enter the business and outlet details, business type, "
+"reference date, public price label and digital price-list scope. The wizard "
+"does not change historical prices without your confirmation."
+msgstr ""
+"U 6 kratkih koraka unesi podatke poslovnog subjekta i objekta, vrstu "
+"poslovanja, referentni datum, javnu oznaku cijene i opseg digitalnog "
+"cjenika. Čarobnjak ne mijenja povijesne cijene bez tvoje potvrde."
 
 #: includes/class-schr-admin.php:865
-msgid "In your message include the webshop URL, WordPress/WooCommerce version, plugin version, steps that reproduce the problem and a screenshot."
-msgstr "U poruci navedite URL web-trgovine, verziju WordPressa/WooCommercea, verziju dodatka, korake koji dovode do problema i snimku zaslona."
+msgid ""
+"In your message include the webshop URL, WordPress/WooCommerce version, "
+"plugin version, steps that reproduce the problem and a screenshot."
+msgstr ""
+"U poruci navedite URL web-trgovine, verziju WordPressa/WooCommercea, verziju"
+" dodatka, korake koji dovode do problema i snimku zaslona."
 
 #: includes/class-schr-admin.php:867
 msgid "Include in the subject line"
 msgstr "U predmet poruke stavite"
 
-#: includes/class-schr-admin.php:334 includes/class-schr-admin.php:383 includes/class-schr-onboarding.php:145
+#: includes/class-schr-admin.php:334 includes/class-schr-admin.php:383
+#: includes/class-schr-onboarding.php:145
 msgid "Initial setup"
 msgstr "Početno postavljanje"
 
 #: includes/class-schr-admin.php:268
-msgid "Initial setup is complete. Settings were saved; historical prices were not changed automatically."
-msgstr "Početno postavljanje je završeno. Postavke su spremljene; povijesne cijene nisu automatski promijenjene."
+msgid ""
+"Initial setup is complete. Settings were saved; historical prices were not "
+"changed automatically."
+msgstr ""
+"Početno postavljanje je završeno. Postavke su spremljene; povijesne cijene "
+"nisu automatski promijenjene."
 
 #: includes/class-schr-onboarding.php:649
 msgid "Initial setup progress"
@@ -1110,7 +1439,8 @@ msgstr "Napredak početnog postavljanja"
 msgid "Insufficient permissions."
 msgstr "Nedovoljna prava."
 
-#: includes/class-schr-product-fields.php:85 includes/class-schr-product-fields.php:280
+#: includes/class-schr-product-fields.php:85
+#: includes/class-schr-product-fields.php:280
 msgid "Introduced after reference date"
 msgstr "Uvedeno nakon referentnog datuma"
 
@@ -1126,11 +1456,13 @@ msgstr "Nevaljan offset ili način uvoza."
 msgid "Invalid rollback offset."
 msgstr "Nevaljan offset povrata."
 
-#: includes/class-schr-import-export.php:802 includes/class-schr-import-export.php:818
+#: includes/class-schr-import-export.php:802
+#: includes/class-schr-import-export.php:818
 msgid "Item"
 msgstr "Stavka"
 
-#: includes/class-schr-product-fields.php:45 includes/class-schr-product-fields.php:188
+#: includes/class-schr-product-fields.php:45
+#: includes/class-schr-product-fields.php:188
 msgid "Item type"
 msgstr "Vrsta stavke"
 
@@ -1147,8 +1479,14 @@ msgid "Items managed by the plugin"
 msgstr "Stavke koje dodatak obrađuje"
 
 #: includes/class-schr-admin.php:956
-msgid "Items published after the selected reference date without an anchor price. The WordPress publication date is not legal proof of the start of sale, so use this action only after verification."
-msgstr "Stavke objavljene nakon zadanog referentnog datuma bez sidrene cijene. Datum WordPress objave nije pravni dokaz početka prodaje, zato ovu radnju koristi samo nakon provjere."
+msgid ""
+"Items published after the selected reference date without an anchor price. "
+"The WordPress publication date is not legal proof of the start of sale, so "
+"use this action only after verification."
+msgstr ""
+"Stavke objavljene nakon zadanog referentnog datuma bez sidrene cijene. Datum"
+" WordPress objave nije pravni dokaz početka prodaje, zato ovu radnju koristi"
+" samo nakon provjere."
 
 #: includes/class-schr-cli.php:80
 msgid "Items requiring review:"
@@ -1166,11 +1504,13 @@ msgstr "Stavke bez tehnički uočenih nedostataka."
 msgid "Last archived snapshot"
 msgstr "Zadnja arhivirana pohrana"
 
-#: includes/class-schr-admin.php:441 includes/class-schr-dashboard-widget.php:82
+#: includes/class-schr-admin.php:441
+#: includes/class-schr-dashboard-widget.php:82
 msgid "Latest snapshot"
 msgstr "Zadnja pohrana stanja"
 
-#: includes/class-schr-admin.php:974 includes/class-schr-admin.php:981 includes/class-schr-public-catalog.php:424
+#: includes/class-schr-admin.php:974 includes/class-schr-admin.php:981
+#: includes/class-schr-public-catalog.php:424
 msgid "Legacy format"
 msgstr "Stariji format"
 
@@ -1190,7 +1530,8 @@ msgstr "Pregled uživo"
 msgid "Lowest 30-day price"
 msgstr "Najniža cijena 30 dana"
 
-#: includes/class-schr-admin.php:812 includes/class-schr-frontend.php:114 includes/class-schr-frontend.php:222 includes/class-schr-frontend.php:251
+#: includes/class-schr-admin.php:812 includes/class-schr-frontend.php:114
+#: includes/class-schr-frontend.php:222 includes/class-schr-frontend.php:251
 msgid "Lowest price in the previous 30 days"
 msgstr "Najniža cijena u prethodnih 30 dana"
 
@@ -1207,8 +1548,11 @@ msgid "Machine-readable service price list."
 msgstr "Strojno čitljivi cjenik usluga."
 
 #: includes/class-schr-admin.php:822
-msgid "Machine-readable sources for automated retrieval. They are not edited manually."
-msgstr "Strojno čitljivi izvori za automatizirani dohvat. Ne uređuju se ručno."
+msgid ""
+"Machine-readable sources for automated retrieval. They are not edited "
+"manually."
+msgstr ""
+"Strojno čitljivi izvori za automatizirani dohvat. Ne uređuju se ručno."
 
 #: includes/class-schr-admin.php:897 includes/class-schr-admin.php:912
 msgid "Managed items"
@@ -1231,8 +1575,12 @@ msgid "Missing anchor price"
 msgstr "Nedostaje sidrena cijena"
 
 #: includes/class-schr-admin.php:267
-msgid "Missing anchor prices were filled from the CURRENT regular price. Be sure to verify historical values."
-msgstr "Nedostajuće sidrene cijene popunjene su iz TRENUTNE regularne cijene. Obavezno provjeri povijesne vrijednosti."
+msgid ""
+"Missing anchor prices were filled from the CURRENT regular price. Be sure to"
+" verify historical values."
+msgstr ""
+"Nedostajuće sidrene cijene popunjene su iz TRENUTNE regularne cijene. "
+"Obavezno provjeri povijesne vrijednosti."
 
 #: includes/class-schr-onboarding.php:263
 msgid "Missing reference price"
@@ -1270,7 +1618,8 @@ msgstr "Naziv iz službenog registra ili osnivačkog akta."
 msgid "Name of special form of sale"
 msgstr "Naziv posebnog oblika prodaje"
 
-#: includes/class-schr-admin.php:427 includes/class-schr-dashboard-widget.php:79
+#: includes/class-schr-admin.php:427
+#: includes/class-schr-dashboard-widget.php:79
 msgid "Needs review"
 msgstr "Za provjeru"
 
@@ -1287,16 +1636,22 @@ msgid "Next: %1$s"
 msgstr "Sljedeća: %1$s"
 
 #: includes/class-schr-onboarding.php:268
-msgid "No bulk change is required. The wizard will not change existing values."
-msgstr "Nije potrebna masovna izmjena. Čarobnjak neće mijenjati postojeće vrijednosti."
+msgid ""
+"No bulk change is required. The wizard will not change existing values."
+msgstr ""
+"Nije potrebna masovna izmjena. Čarobnjak neće mijenjati postojeće "
+"vrijednosti."
 
 #: includes/class-schr-i18n.php:193
 msgid "No candidates."
 msgstr "Nema kandidata."
 
 #: includes/class-schr-admin.php:264
-msgid "No changes since the latest saved state. A duplicate was not added to the archive."
-msgstr "Nema promjena od posljednje pohrane. Novi duplikat nije dodan u arhivu."
+msgid ""
+"No changes since the latest saved state. A duplicate was not added to the "
+"archive."
+msgstr ""
+"Nema promjena od posljednje pohrane. Novi duplikat nije dodan u arhivu."
 
 #: includes/class-schr-cli.php:35
 msgid "No changes; no duplicate was added to the archive."
@@ -1359,14 +1714,20 @@ msgid "One product"
 msgstr "Jedan proizvod"
 
 #: includes/class-schr-i18n.php:189
-msgid "Only empty fields will be filled from the CSV. Current WooCommerce prices will not change. Continue?"
-msgstr "Popunit će se samo prazni podaci iz CSV-a. Aktualne WooCommerce cijene neće se mijenjati. Nastaviti?"
+msgid ""
+"Only empty fields will be filled from the CSV. Current WooCommerce prices "
+"will not change. Continue?"
+msgstr ""
+"Popunit će se samo prazni podaci iz CSV-a. Aktualne WooCommerce cijene neće "
+"se mijenjati. Nastaviti?"
 
-#: includes/class-schr-admin.php:616 includes/class-schr-onboarding.php:309 includes/class-schr-onboarding.php:841
+#: includes/class-schr-admin.php:616 includes/class-schr-onboarding.php:309
+#: includes/class-schr-onboarding.php:841
 msgid "Only purchasable items"
 msgstr "Samo stavke koje se mogu kupiti"
 
-#: includes/class-schr-admin.php:615 includes/class-schr-onboarding.php:308 includes/class-schr-onboarding.php:840
+#: includes/class-schr-admin.php:615 includes/class-schr-onboarding.php:308
+#: includes/class-schr-onboarding.php:840
 msgid "Only visible in catalog/shop"
 msgstr "Samo vidljive u katalogu/shopu"
 
@@ -1375,8 +1736,12 @@ msgid "Open"
 msgstr "Otvori"
 
 #: includes/class-schr-admin.php:855
-msgid "Open Compatibility and review how the actual webshop was detected before public use."
-msgstr "Otvorite Kompatibilnost i provjerite kako je stvarni web-trgovina detektiran prije javne uporabe."
+msgid ""
+"Open Compatibility and review how the actual webshop was detected before "
+"public use."
+msgstr ""
+"Otvorite Kompatibilnost i provjerite kako je stvarni web-trgovina detektiran"
+" prije javne uporabe."
 
 #: includes/class-schr-admin.php:798
 msgid "Open Overview and resolve warnings."
@@ -1411,8 +1776,12 @@ msgid "Open the Digital price list and CSV/XML."
 msgstr "Otvorite Digitalni cjenik i CSV/XML."
 
 #: includes/class-schr-admin.php:816
-msgid "Open the product in WooCommerce and fill in the Sidrena cijena HR fields. This is the safest method for individual changes."
-msgstr "Otvorite proizvod u WooCommerceu i ispunite polja Sidrena cijena HR. Ovo je najsigurniji način za pojedinačne izmjene."
+msgid ""
+"Open the product in WooCommerce and fill in the Sidrena cijena HR fields. "
+"This is the safest method for individual changes."
+msgstr ""
+"Otvorite proizvod u WooCommerceu i ispunite polja Sidrena cijena HR. Ovo je "
+"najsigurniji način za pojedinačne izmjene."
 
 #: includes/class-schr-admin.php:661 includes/class-schr-onboarding.php:188
 msgid "Optional for the profile; not used in the price-list file name."
@@ -1439,16 +1808,25 @@ msgid "Overview"
 msgstr "Pregled"
 
 #: includes/class-schr-admin.php:828
-msgid "PRO extends the same WooCommerce data source; it does not create a second price list."
-msgstr "PRO nadograđuje isti WooCommerce izvor podataka; ne stvara drugi cjenik."
+msgid ""
+"PRO extends the same WooCommerce data source; it does not create a second "
+"price list."
+msgstr ""
+"PRO nadograđuje isti WooCommerce izvor podataka; ne stvara drugi cjenik."
 
 #: includes/class-schr-admin.php:869
 msgid "PRO features when the license is active"
 msgstr "PRO funkcije kada je licenca aktivna"
 
 #: includes/class-schr-admin.php:719
-msgid "PRO is not required for anchor prices, the public Digital price list, CSV/XML, archive or basic import/export. Automatic item checks and resolution tasks are available in the PRO add-on."
-msgstr "PRO nije potreban za sidrene cijene, javni Digitalni cjenik, CSV/XML, arhivu i osnovni uvoz/izvoz. Automatska provjera svih stavki i zadaci za rješavanje dostupni su u PRO dodatku."
+msgid ""
+"PRO is not required for anchor prices, the public Digital price list, "
+"CSV/XML, archive or basic import/export. Automatic item checks and "
+"resolution tasks are available in the PRO add-on."
+msgstr ""
+"PRO nije potreban za sidrene cijene, javni Digitalni cjenik, CSV/XML, arhivu"
+" i osnovni uvoz/izvoz. Automatska provjera svih stavki i zadaci za "
+"rješavanje dostupni su u PRO dodatku."
 
 #: includes/class-schr-admin.php:867
 msgid "PRO user"
@@ -1483,8 +1861,12 @@ msgid "Plugin interface language"
 msgstr "Jezik sučelja dodatka"
 
 #: includes/class-schr-admin.php:862
-msgid "Plugin results are technical in nature and do not constitute legal advice, a legal opinion or a compliance guarantee."
-msgstr "Rezultati dodatka su tehničke prirode i ne predstavljaju pravni savjet, pravno mišljenje niti jamstvo usklađenosti."
+msgid ""
+"Plugin results are technical in nature and do not constitute legal advice, a"
+" legal opinion or a compliance guarantee."
+msgstr ""
+"Rezultati dodatka su tehničke prirode i ne predstavljaju pravni savjet, "
+"pravno mišljenje niti jamstvo usklađenosti."
 
 #: includes/class-schr-admin.php:956
 msgid "Possible new items"
@@ -1506,7 +1888,8 @@ msgstr "Premium UX dizajn"
 msgid "Premium XLSX / Excel"
 msgstr "Napredni XLSX / Excel"
 
-#: includes/class-schr-admin.php:959 includes/class-schr-import-export.php:839 includes/class-schr-import-export.php:871
+#: includes/class-schr-admin.php:959 includes/class-schr-import-export.php:839
+#: includes/class-schr-import-export.php:871
 msgid "Preparing…"
 msgstr "Priprema…"
 
@@ -1538,7 +1921,8 @@ msgstr "Povijest cijena po proizvodu"
 msgid "Price label"
 msgstr "Oznaka uz cijenu"
 
-#: includes/class-schr-admin.php:337 includes/class-schr-admin.php:386 includes/class-schr-dashboard-widget.php:85
+#: includes/class-schr-admin.php:337 includes/class-schr-admin.php:386
+#: includes/class-schr-dashboard-widget.php:85
 msgid "Price list & archive"
 msgstr "Cjenik i arhiva"
 
@@ -1546,7 +1930,8 @@ msgstr "Cjenik i arhiva"
 msgid "Price per unit"
 msgstr "Cijena za jedinicu mjere"
 
-#: includes/class-schr-onboarding.php:302 includes/class-schr-public-catalog.php:413
+#: includes/class-schr-onboarding.php:302
+#: includes/class-schr-public-catalog.php:413
 msgid "Price-list archive"
 msgstr "Arhiva cjenika"
 
@@ -1579,10 +1964,17 @@ msgid "Processing is in progress. Do not close this tab until it finishes."
 msgstr "Obrada je u tijeku. Nemoj zatvarati ovu karticu dok ne završi."
 
 #: includes/class-schr-i18n.php:181
-msgid "Processing stopped because the remaining items could not be changed automatically. Check them manually."
-msgstr "Obrada je stala jer preostale stavke nije bilo moguće automatski promijeniti. Provjeri ih ručno."
+msgid ""
+"Processing stopped because the remaining items could not be changed "
+"automatically. Check them manually."
+msgstr ""
+"Obrada je stala jer preostale stavke nije bilo moguće automatski "
+"promijeniti. Provjeri ih ručno."
 
-#: includes/class-schr-admin.php:676 includes/class-schr-onboarding.php:219 includes/class-schr-onboarding.php:358 includes/class-schr-product-fields.php:49 includes/class-schr-product-fields.php:192
+#: includes/class-schr-admin.php:676 includes/class-schr-onboarding.php:219
+#: includes/class-schr-onboarding.php:358
+#: includes/class-schr-product-fields.php:49
+#: includes/class-schr-product-fields.php:192
 msgid "Product"
 msgstr "Proizvod"
 
@@ -1591,22 +1983,30 @@ msgid "Product SKU is missing."
 msgstr "Za proizvod nedostaje šifra (SKU)."
 
 #: includes/class-schr-public-catalog.php:335
-msgid "Product and service price lists are published separately because they contain different data sets and have different update schedules."
-msgstr "Cjenik proizvoda i cjenik usluga objavljuju se odvojeno jer sadrže različite skupove podataka i imaju različit ritam ažuriranja."
+msgid ""
+"Product and service price lists are published separately because they "
+"contain different data sets and have different update schedules."
+msgstr ""
+"Cjenik proizvoda i cjenik usluga objavljuju se odvojeno jer sadrže različite"
+" skupove podataka i imaju različit ritam ažuriranja."
 
 #: includes/class-schr-rest.php:170
-msgid "Product and service price lists are published separately. Use %1$s or %2$s."
-msgstr "Cjenici proizvoda i usluga objavljuju se odvojeno. Koristite %1$s ili %2$s."
+msgid ""
+"Product and service price lists are published separately. Use %1$s or %2$s."
+msgstr ""
+"Cjenici proizvoda i usluga objavljuju se odvojeno. Koristite %1$s ili %2$s."
 
 #: includes/class-schr-data.php:235
 msgid "Product brand is missing."
 msgstr "Za proizvod nedostaje marka."
 
-#: includes/class-schr-admin.php:516 includes/class-schr-onboarding.php:294 includes/class-schr-onboarding.php:335
+#: includes/class-schr-admin.php:516 includes/class-schr-onboarding.php:294
+#: includes/class-schr-onboarding.php:335
 msgid "Product page"
 msgstr "Stranica proizvoda"
 
-#: includes/class-schr-admin.php:562 includes/class-schr-public-catalog.php:354
+#: includes/class-schr-admin.php:562
+#: includes/class-schr-public-catalog.php:354
 msgid "Product price list"
 msgstr "Cjenik proizvoda"
 
@@ -1614,7 +2014,13 @@ msgstr "Cjenik proizvoda"
 msgid "Product price-list template (XLSX)"
 msgstr "Predložak cjenika proizvoda (XLSX)"
 
-#: includes/class-schr-admin.php:626 includes/class-schr-admin.php:974 includes/class-schr-admin.php:979 includes/class-schr-dashboard-widget.php:80 includes/class-schr-onboarding.php:216 includes/class-schr-onboarding.php:808 includes/class-schr-public-catalog.php:311 includes/class-schr-public-catalog.php:424
+#: includes/class-schr-admin.php:626 includes/class-schr-admin.php:974
+#: includes/class-schr-admin.php:979
+#: includes/class-schr-dashboard-widget.php:80
+#: includes/class-schr-onboarding.php:216
+#: includes/class-schr-onboarding.php:808
+#: includes/class-schr-public-catalog.php:311
+#: includes/class-schr-public-catalog.php:424
 msgid "Products"
 msgstr "Proizvodi"
 
@@ -1643,14 +2049,19 @@ msgid "Products and services are managed separately."
 msgstr "Proizvodi i usluge vode se odvojeno."
 
 #: includes/class-schr-admin.php:555
-msgid "Products and services are published as two separate price lists. Real-time feeds use the current WooCommerce state."
-msgstr "Proizvodi i usluge objavljuju se kao dva odvojena cjenika. Izvori u stvarnom vremenu koriste trenutačno WooCommerce stanje."
+msgid ""
+"Products and services are published as two separate price lists. Real-time "
+"feeds use the current WooCommerce state."
+msgstr ""
+"Proizvodi i usluge objavljuju se kao dva odvojena cjenika. Izvori u stvarnom"
+" vremenu koriste trenutačno WooCommerce stanje."
 
 #: includes/class-schr-admin.php:428
 msgid "Products:"
 msgstr "Proizvodi:"
 
-#: includes/class-schr-onboarding.php:358 includes/class-schr-onboarding.php:643
+#: includes/class-schr-onboarding.php:358
+#: includes/class-schr-onboarding.php:643
 msgid "Profile"
 msgstr "Profil"
 
@@ -1707,8 +2118,12 @@ msgid "Publisher details"
 msgstr "Podaci o izdavatelju"
 
 #: includes/class-schr-admin.php:591
-msgid "Publishes a virtual page at the selected URL; it does not create a WordPress page in the database."
-msgstr "Objavljuje virtualnu stranicu na odabranom URL-u; ne kreira WordPress stranicu u bazi."
+msgid ""
+"Publishes a virtual page at the selected URL; it does not create a WordPress"
+" page in the database."
+msgstr ""
+"Objavljuje virtualnu stranicu na odabranom URL-u; ne kreira WordPress "
+"stranicu u bazi."
 
 #: includes/class-schr-admin.php:600
 msgid "Publishing on the website"
@@ -1732,9 +2147,12 @@ msgstr "Brza tehnička provjera glavnih funkcija."
 
 #: includes/class-schr-cli.php:83
 msgid "Read-only benchmark completed. No products were changed."
-msgstr "Provjera samo za čitanje završen. Niti jedan proizvod nije promijenjen."
+msgstr ""
+"Provjera samo za čitanje završen. Niti jedan proizvod nije promijenjen."
 
-#: includes/class-schr-admin.php:426 includes/class-schr-dashboard-widget.php:78 includes/class-schr-import-export.php:808
+#: includes/class-schr-admin.php:426
+#: includes/class-schr-dashboard-widget.php:78
+#: includes/class-schr-import-export.php:808
 msgid "Ready"
 msgstr "Spremno"
 
@@ -1750,7 +2168,9 @@ msgstr "Preporučeni javni naziv, blizak terminologiji odluke."
 msgid "Reference"
 msgstr "Referenca"
 
-#: includes/class-schr-onboarding.php:359 includes/class-schr-product-fields.php:71 includes/class-schr-product-fields.php:211
+#: includes/class-schr-onboarding.php:359
+#: includes/class-schr-product-fields.php:71
+#: includes/class-schr-product-fields.php:211
 msgid "Reference date"
 msgstr "Referentni datum"
 
@@ -1759,8 +2179,12 @@ msgid "Reference date:"
 msgstr "Referentni datum:"
 
 #: includes/class-schr-onboarding.php:273
-msgid "Reference prices should be entered from historical data or through a future CSV import."
-msgstr "Referentne cijene treba unijeti iz povijesnih podataka ili budućim CSV uvozom."
+msgid ""
+"Reference prices should be entered from historical data or through a future "
+"CSV import."
+msgstr ""
+"Referentne cijene treba unijeti iz povijesnih podataka ili budućim CSV "
+"uvozom."
 
 #: includes/class-schr-onboarding.php:356
 msgid "Registered office"
@@ -1843,14 +2267,21 @@ msgid "Rollback last import"
 msgstr "Povrat zadnjeg uvoza"
 
 #: includes/class-schr-import-export.php:870
-msgid "Rollback overwrites the saved fields of affected items with their pre-import state, including any later manual changes. Stop imports in other tabs before rollback."
-msgstr "Povrat prepisuje spremljena polja obuhvaćenih stavki stanjem prije uvoza, uključujući njihove naknadne ručne izmjene. Prije povrata zaustavite uvoz u drugim karticama."
+msgid ""
+"Rollback overwrites the saved fields of affected items with their pre-import"
+" state, including any later manual changes. Stop imports in other tabs "
+"before rollback."
+msgstr ""
+"Povrat prepisuje spremljena polja obuhvaćenih stavki stanjem prije uvoza, "
+"uključujući njihove naknadne ručne izmjene. Prije povrata zaustavite uvoz u "
+"drugim karticama."
 
 #: includes/class-schr-import-export.php:871
 msgid "Rollback progress"
 msgstr "Napredak povrata podataka"
 
-#: includes/class-schr-import-export.php:802 includes/class-schr-import-export.php:818
+#: includes/class-schr-import-export.php:802
+#: includes/class-schr-import-export.php:818
 msgid "Row"
 msgstr "Red"
 
@@ -1859,12 +2290,20 @@ msgid "Rows"
 msgstr "Redaka"
 
 #: includes/class-schr-import-export.php:836
-msgid "Rows with errors will not be applied. Correcting the CSV and uploading it again is recommended before continuing."
-msgstr "Redci s greškom neće biti primijenjeni. Preporučuje se ispraviti CSV i ponovno ga učitati prije nastavka."
+msgid ""
+"Rows with errors will not be applied. Correcting the CSV and uploading it "
+"again is recommended before continuing."
+msgstr ""
+"Redci s greškom neće biti primijenjeni. Preporučuje se ispraviti CSV i "
+"ponovno ga učitati prije nastavka."
 
 #: includes/class-schr-admin.php:887
-msgid "Runtime view of the actual store. The plugin does not assume only standard WooCommerce product types."
-msgstr "Pregled u stvarnom radu stvarne trgovine. Dodatak ne pretpostavlja samo standardne WooCommerce tipove."
+msgid ""
+"Runtime view of the actual store. The plugin does not assume only standard "
+"WooCommerce product types."
+msgstr ""
+"Pregled u stvarnom radu stvarne trgovine. Dodatak ne pretpostavlja samo "
+"standardne WooCommerce tipove."
 
 #: includes/class-schr-import-export.php:685
 msgid "SKU was not found."
@@ -1919,8 +2358,12 @@ msgid "Save settings and finish"
 msgstr "Spremi postavke i završi"
 
 #: includes/class-schr-onboarding.php:369
-msgid "Saving these settings will not change WooCommerce prices or already saved reference prices."
-msgstr "Spremanje ovih postavki neće promijeniti WooCommerce cijene niti već spremljene referentne cijene."
+msgid ""
+"Saving these settings will not change WooCommerce prices or already saved "
+"reference prices."
+msgstr ""
+"Spremanje ovih postavki neće promijeniti WooCommerce cijene niti već "
+"spremljene referentne cijene."
 
 #: includes/class-schr-admin.php:896
 msgid "Scan again"
@@ -1931,16 +2374,24 @@ msgid "Scan pages:"
 msgstr "Stranice skeniranja:"
 
 #: includes/class-schr-admin.php:619
-msgid "Schedules a check about 60 seconds after a change. If the public price list is identical to the latest saved state, a duplicate is not stored."
-msgstr "Zakazuje provjeru približno 60 sekundi nakon promjene. Ako je javni cjenik sadržajno isti kao zadnja pohrana, novi duplikat se ne sprema."
+msgid ""
+"Schedules a check about 60 seconds after a change. If the public price list "
+"is identical to the latest saved state, a duplicate is not stored."
+msgstr ""
+"Zakazuje provjeru približno 60 sekundi nakon promjene. Ako je javni cjenik "
+"sadržajno isti kao zadnja pohrana, novi duplikat se ne sprema."
 
 #: includes/class-schr-import-export.php:90
 msgid "Select a CSV file."
 msgstr "Odaberi CSV datoteku."
 
 #: includes/class-schr-product-fields.php:87
-msgid "Select only if the item did not exist on the reference date. This is an informational flag; verify the legal treatment of such items separately."
-msgstr "Označite samo ako stavka nije postojala na referentni datum. Ovo je informativna oznaka; pravno postupanje za takve stavke provjerite zasebno."
+msgid ""
+"Select only if the item did not exist on the reference date. This is an "
+"informational flag; verify the legal treatment of such items separately."
+msgstr ""
+"Označite samo ako stavka nije postojala na referentni datum. Ovo je "
+"informativna oznaka; pravno postupanje za takve stavke provjerite zasebno."
 
 #: includes/class-schr-admin.php:833
 msgid "Sends alerts and summaries according to PRO settings."
@@ -1952,17 +2403,23 @@ msgstr "Odvojeni cjenici · proizvodi:"
 
 #: includes/class-schr-public-catalog.php:369
 msgid "Separate product price list · 11 columns · updated daily by 08:00."
-msgstr "Odvojeni cjenik proizvoda · 11 stupaca · dnevno ažuriranje najkasnije do 8:00."
+msgstr ""
+"Odvojeni cjenik proizvoda · 11 stupaca · dnevno ažuriranje najkasnije do "
+"8:00."
 
 #: includes/class-schr-public-catalog.php:369
 msgid "Separate service price list · 5 columns · updated after each change."
 msgstr "Odvojeni cjenik usluga · 5 stupaca · ažuriranje pri svakoj promjeni."
 
-#: includes/class-schr-admin.php:675 includes/class-schr-onboarding.php:219 includes/class-schr-onboarding.php:358 includes/class-schr-product-fields.php:48 includes/class-schr-product-fields.php:191
+#: includes/class-schr-admin.php:675 includes/class-schr-onboarding.php:219
+#: includes/class-schr-onboarding.php:358
+#: includes/class-schr-product-fields.php:48
+#: includes/class-schr-product-fields.php:191
 msgid "Service"
 msgstr "Usluga"
 
-#: includes/class-schr-admin.php:569 includes/class-schr-public-catalog.php:354
+#: includes/class-schr-admin.php:569
+#: includes/class-schr-public-catalog.php:354
 msgid "Service price list"
 msgstr "Cjenik usluga"
 
@@ -1970,7 +2427,13 @@ msgstr "Cjenik usluga"
 msgid "Service price-list template (XLSX)"
 msgstr "Predložak cjenika usluga (XLSX)"
 
-#: includes/class-schr-admin.php:626 includes/class-schr-admin.php:974 includes/class-schr-admin.php:980 includes/class-schr-dashboard-widget.php:80 includes/class-schr-onboarding.php:215 includes/class-schr-onboarding.php:811 includes/class-schr-public-catalog.php:312 includes/class-schr-public-catalog.php:424
+#: includes/class-schr-admin.php:626 includes/class-schr-admin.php:974
+#: includes/class-schr-admin.php:980
+#: includes/class-schr-dashboard-widget.php:80
+#: includes/class-schr-onboarding.php:215
+#: includes/class-schr-onboarding.php:811
+#: includes/class-schr-public-catalog.php:312
+#: includes/class-schr-public-catalog.php:424
 msgid "Services"
 msgstr "Usluge"
 
@@ -1994,7 +2457,8 @@ msgstr "XML usluge"
 msgid "Set up the plugin in 6 steps"
 msgstr "Postavi dodatak u 6 koraka"
 
-#: includes/class-schr-admin.php:50 includes/class-schr-admin.php:340 includes/class-schr-admin.php:389
+#: includes/class-schr-admin.php:50 includes/class-schr-admin.php:340
+#: includes/class-schr-admin.php:389
 msgid "Settings"
 msgstr "Postavke"
 
@@ -2034,7 +2498,8 @@ msgstr "Prikaži referentni datum"
 msgid "Show reference date with price"
 msgstr "Prikaži referentni datum uz cijenu"
 
-#: includes/class-schr-admin.php:952 includes/class-schr-admin.php:954 includes/class-schr-admin.php:956
+#: includes/class-schr-admin.php:952 includes/class-schr-admin.php:954
+#: includes/class-schr-admin.php:956
 msgid "Show sample items"
 msgstr "Prikaži primjer stavki"
 
@@ -2078,7 +2543,8 @@ msgstr "Pohrana stanja nakon promjene stavke"
 msgid "Snapshot archive"
 msgstr "Arhiva pohrana stanja"
 
-#: includes/class-schr-admin.php:726 includes/class-schr-admin.php:745 includes/class-schr-admin.php:832
+#: includes/class-schr-admin.php:726 includes/class-schr-admin.php:745
+#: includes/class-schr-admin.php:832
 msgid "Snapshot comparison"
 msgstr "Usporedba pohrana stanja"
 
@@ -2087,12 +2553,20 @@ msgid "Snapshot generated:"
 msgstr "Snapshot generiran:"
 
 #: includes/class-schr-admin.php:266
-msgid "Snapshot generation failed. Check the log and write permissions for the uploads directory."
-msgstr "Generiranje pohrane stanja nije uspjelo. Provjeri zapisnik i prava pisanja u uploads mapi."
+msgid ""
+"Snapshot generation failed. Check the log and write permissions for the "
+"uploads directory."
+msgstr ""
+"Generiranje pohrane stanja nije uspjelo. Provjeri zapisnik i prava pisanja u"
+" uploads mapi."
 
 #: includes/class-schr-admin.php:265
-msgid "Snapshot generation is already running in the background. A second parallel run was not started."
-msgstr "Generiranje pohrane stanja već je u tijeku u pozadini. Novi paralelni zapis nije pokrenut."
+msgid ""
+"Snapshot generation is already running in the background. A second parallel "
+"run was not started."
+msgstr ""
+"Generiranje pohrane stanja već je u tijeku u pozadini. Novi paralelni zapis "
+"nije pokrenut."
 
 #: includes/class-schr-admin.php:825
 msgid "Snapshots and automation"
@@ -2126,17 +2600,23 @@ msgstr "Pokreni postavljanje"
 msgid "Starting processing…"
 msgstr "Pokretanje obrade…"
 
-#: includes/class-schr-import-export.php:802 includes/class-schr-import-export.php:821
+#: includes/class-schr-import-export.php:802
+#: includes/class-schr-import-export.php:821
 msgid "Status"
 msgstr "Stanje"
 
-#: includes/class-schr-admin.php:974 includes/class-schr-admin.php:978 includes/class-schr-public-catalog.php:424
+#: includes/class-schr-admin.php:974 includes/class-schr-admin.php:978
+#: includes/class-schr-public-catalog.php:424
 msgid "Storage number"
 msgstr "Broj pohrane"
 
 #: includes/class-schr-admin.php:724
-msgid "Structured Excel reports with multiple worksheets, filters, frozen headers and a summary."
-msgstr "Pregledni Excel izvještaji s više radnih listova, filtrima, zamrznutim zaglavljima i sažetkom."
+msgid ""
+"Structured Excel reports with multiple worksheets, filters, frozen headers "
+"and a summary."
+msgstr ""
+"Pregledni Excel izvještaji s više radnih listova, filtrima, zamrznutim "
+"zaglavljima i sažetkom."
 
 #: includes/class-schr-admin.php:926
 msgid "Subscription/custom types"
@@ -2167,7 +2647,8 @@ msgid "Technical audit dashboard"
 msgstr "Nadzorna ploča tehničke provjere"
 
 #: includes/class-schr-import-export.php:640
-msgid "The CSV contains more than 20,000 rows. Split the import into smaller files."
+msgid ""
+"The CSV contains more than 20,000 rows. Split the import into smaller files."
 msgstr "CSV sadrži više od 20.000 redaka. Podijeli uvoz u manje datoteke."
 
 #: includes/class-schr-import-export.php:645
@@ -2182,7 +2663,8 @@ msgstr "CSV sadrži previše stupaca."
 msgid "The CSV file cannot be opened."
 msgstr "CSV datoteku nije moguće otvoriti."
 
-#: includes/class-schr-import-export.php:102 includes/class-schr-import-export.php:566
+#: includes/class-schr-import-export.php:102
+#: includes/class-schr-import-export.php:566
 msgid "The CSV file is empty."
 msgstr "CSV datoteka je prazna."
 
@@ -2211,28 +2693,49 @@ msgid "The CSV must contain a product_id or sku column."
 msgstr "CSV mora sadržavati stupac product_id ili sku."
 
 #: includes/class-schr-import-export.php:590
-msgid "The CSV must contain sidrena_cijena or uvedeno_nakon_referentnog_datuma."
-msgstr "CSV mora sadržavati sidrena_cijena ili uvedeno_nakon_referentnog_datuma."
+msgid ""
+"The CSV must contain sidrena_cijena or uvedeno_nakon_referentnog_datuma."
+msgstr ""
+"CSV mora sadržavati sidrena_cijena ili uvedeno_nakon_referentnog_datuma."
 
 #: includes/class-schr-onboarding.php:192
-msgid "The Decision requires the outlet type, outlet address and outlet code in the file name. If the outlet is at the registered office address, the plugin can use the address above."
-msgstr "Odluka za naziv datoteke traži oblik objekta, adresu objekta i oznaku objekta. Ako je objekt na istoj adresi kao sjedište, dodatak može koristiti adresu iznad."
+msgid ""
+"The Decision requires the outlet type, outlet address and outlet code in the"
+" file name. If the outlet is at the registered office address, the plugin "
+"can use the address above."
+msgstr ""
+"Odluka za naziv datoteke traži oblik objekta, adresu objekta i oznaku "
+"objekta. Ako je objekt na istoj adresi kao sjedište, dodatak može koristiti "
+"adresu iznad."
 
-#: includes/class-schr-rest.php:231 includes/class-schr-rest.php:318 includes/class-schr-rest.php:406
+#: includes/class-schr-rest.php:231 includes/class-schr-rest.php:318
+#: includes/class-schr-rest.php:406
 msgid "The Digital price list is not fully configured yet."
 msgstr "Digitalni cjenik još nije potpuno konfiguriran."
 
 #: includes/class-schr-rest.php:185
-msgid "The Digital price list is not fully configured yet. Complete the business and outlet details."
-msgstr "Digitalni cjenik još nije potpuno konfiguriran. Dovršite podatke poslovnog subjekta i objekta."
+msgid ""
+"The Digital price list is not fully configured yet. Complete the business "
+"and outlet details."
+msgstr ""
+"Digitalni cjenik još nije potpuno konfiguriran. Dovršite podatke poslovnog "
+"subjekta i objekta."
 
 #: includes/class-schr-admin.php:498
-msgid "The Free overview detects technically incomplete items, but does not provide direct issue resolution here."
-msgstr "Pregled besplatne verzije detektira da postoje tehnički nepotpune stavke, ali ovdje ne vodi izravno na rješavanje pojedinog problema."
+msgid ""
+"The Free overview detects technically incomplete items, but does not provide"
+" direct issue resolution here."
+msgstr ""
+"Pregled besplatne verzije detektira da postoje tehnički nepotpune stavke, "
+"ali ovdje ne vodi izravno na rješavanje pojedinog problema."
 
 #: includes/class-schr-admin.php:705
-msgid "The Free version provides the core functionality. PRO adds automation, advanced control and a more professional workspace."
-msgstr "Besplatna verzija rješava osnovnu funkciju. PRO dodaje automatizaciju, naprednu kontrolu i profesionalnije radno okruženje."
+msgid ""
+"The Free version provides the core functionality. PRO adds automation, "
+"advanced control and a more professional workspace."
+msgstr ""
+"Besplatna verzija rješava osnovnu funkciju. PRO dodaje automatizaciju, "
+"naprednu kontrolu i profesionalnije radno okruženje."
 
 #: includes/class-schr-admin.php:719
 msgid "The Free version remains fully functional."
@@ -2251,8 +2754,12 @@ msgid "The WooCommerce ID does not exist."
 msgstr "WooCommerce ID ne postoji."
 
 #: includes/class-schr-import-export.php:66
-msgid "The WooCommerce regular or sale price is not imported. Columns with current prices are present only as a verification aid."
-msgstr "Ne uvozi se regularna ni akcijska WooCommerce cijena. Stupci s aktualnim cijenama postoje samo kao pomoć pri provjeri."
+msgid ""
+"The WooCommerce regular or sale price is not imported. Columns with current "
+"prices are present only as a verification aid."
+msgstr ""
+"Ne uvozi se regularna ni akcijska WooCommerce cijena. Stupci s aktualnim "
+"cijenama postoje samo kao pomoć pri provjeri."
 
 #: includes/class-schr-admin.php:808
 msgid "The WooCommerce regular product price."
@@ -2260,7 +2767,8 @@ msgstr "WooCommerce regularna cijena proizvoda."
 
 #: includes/class-schr-admin.php:809
 msgid "The WooCommerce sale price currently in effect while a sale is active."
-msgstr "WooCommerce snižena cijena koja trenutačno vrijedi kada je akcija aktivna."
+msgstr ""
+"WooCommerce snižena cijena koja trenutačno vrijedi kada je akcija aktivna."
 
 #: includes/class-schr-i18n.php:187
 msgid "The action failed."
@@ -2275,16 +2783,25 @@ msgid "The anchor price is not a valid number."
 msgstr "Sidrena cijena nije valjani broj."
 
 #: includes/class-schr-import-export.php:723
-msgid "The anchor price or the flag that the item was introduced after the reference date is missing."
-msgstr "Nedostaje sidrena cijena ili oznaka da je stavka uvedena nakon referentnog datuma."
+msgid ""
+"The anchor price or the flag that the item was introduced after the "
+"reference date is missing."
+msgstr ""
+"Nedostaje sidrena cijena ili oznaka da je stavka uvedena nakon referentnog "
+"datuma."
 
 #: includes/class-schr-admin.php:755
-msgid "The annual license is valid for 12 months and does not renew automatically."
+msgid ""
+"The annual license is valid for 12 months and does not renew automatically."
 msgstr "Godišnja licenca vrijedi 12 mjeseci i ne obnavlja se automatski."
 
 #: includes/class-schr-import-export.php:259
-msgid "The backup for the started import is missing. Continuation was rejected; do not create a new initial backup from modified data."
-msgstr "Backup započetog uvoza nedostaje. Nastavak je odbijen; ne stvarajte novu početnu kopiju iz izmijenjenih podataka."
+msgid ""
+"The backup for the started import is missing. Continuation was rejected; do "
+"not create a new initial backup from modified data."
+msgstr ""
+"Backup započetog uvoza nedostaje. Nastavak je odbijen; ne stvarajte novu "
+"početnu kopiju iz izmijenjenih podataka."
 
 #: includes/class-schr-import-export.php:371
 msgid "The backup has expired or is unavailable."
@@ -2299,28 +2816,50 @@ msgid "The backup was not saved. The import has not started."
 msgstr "Sigurnosna kopija nije spremljena. Uvoz nije započet."
 
 #: includes/class-schr-import-export.php:271
-msgid "The batch is unconfirmed or the mode has changed. Stop the import and use rollback."
-msgstr "Paket nije potvrđen ili je način promijenjen. Zaustavite uvoz i koristite povrat."
+msgid ""
+"The batch is unconfirmed or the mode has changed. Stop the import and use "
+"rollback."
+msgstr ""
+"Paket nije potvrđen ili je način promijenjen. Zaustavite uvoz i koristite "
+"povrat."
 
 #: includes/class-schr-import-export.php:864
-msgid "The batch started but is unconfirmed; further application was rejected. Stop the active request before rollback."
-msgstr "Paket je započet, ali nije potvrđen; nastavak primjene je odbijen. Zaustavite aktivni zahtjev prije povrata."
+msgid ""
+"The batch started but is unconfirmed; further application was rejected. Stop"
+" the active request before rollback."
+msgstr ""
+"Paket je započet, ali nije potvrđen; nastavak primjene je odbijen. "
+"Zaustavite aktivni zahtjev prije povrata."
 
 #: includes/class-schr-onboarding.php:238
-msgid "The current Decision sets 10.09.2026 as the standard date. Only certain product categories covered by the earlier decision retain 02.05.2025."
-msgstr "Trenutačna Odluka propisuje 10.09.2026. kao standardni datum. Datum 02.05.2025. zadržavaju samo određene ranije obuhvaćene kategorije proizvoda."
+msgid ""
+"The current Decision sets 10.09.2026 as the standard date. Only certain "
+"product categories covered by the earlier decision retain 02.05.2025."
+msgstr ""
+"Trenutačna Odluka propisuje 10.09.2026. kao standardni datum. Datum "
+"02.05.2025. zadržavaju samo određene ranije obuhvaćene kategorije proizvoda."
 
 #: includes/class-schr-admin.php:952
-msgid "The current final retail price will be saved as the historical anchor price. Continue only if you know it applied on the reference date."
-msgstr "Trenutna konačna maloprodajna cijena bit će spremljena kao povijesna sidrena cijena. Nastavi samo ako znaš da je vrijedila na referentni datum."
+msgid ""
+"The current final retail price will be saved as the historical anchor price."
+" Continue only if you know it applied on the reference date."
+msgstr ""
+"Trenutna konačna maloprodajna cijena bit će spremljena kao povijesna sidrena"
+" cijena. Nastavi samo ako znaš da je vrijedila na referentni datum."
 
 #: includes/class-schr-data.php:226
-msgid "The discounted product is missing the lowest price from the previous 30 days."
+msgid ""
+"The discounted product is missing the lowest price from the previous 30 "
+"days."
 msgstr "Za sniženi proizvod nedostaje najniža cijena iz prethodnih 30 dana."
 
 #: includes/class-schr-import-export.php:834
-msgid "The export contains current anchor prices and metadata. The plugin also keeps a temporary copy before import for rollback."
-msgstr "Izvoz sadržava trenutačne sidrene cijene i metapodatke. Dodatak dodatno čuva privremenu kopiju prije uvoza radi povrata."
+msgid ""
+"The export contains current anchor prices and metadata. The plugin also "
+"keeps a temporary copy before import for rollback."
+msgstr ""
+"Izvoz sadržava trenutačne sidrene cijene i metapodatke. Dodatak dodatno čuva"
+" privremenu kopiju prije uvoza radi povrata."
 
 #: includes/class-schr-import-export.php:121
 msgid "The file does not appear to be a text CSV."
@@ -2331,8 +2870,12 @@ msgid "The file must have a .csv extension."
 msgstr "Datoteka mora imati .csv ekstenziju."
 
 #: includes/class-schr-admin.php:583
-msgid "The human-readable public page shows product and service price lists separately, depending on what exists in the catalog."
-msgstr "Čovjeku čitljiva javna stranica odvojeno prikazuje cjenik proizvoda i cjenik usluga, ovisno o tome što postoji u katalogu."
+msgid ""
+"The human-readable public page shows product and service price lists "
+"separately, depending on what exists in the catalog."
+msgstr ""
+"Čovjeku čitljiva javna stranica odvojeno prikazuje cjenik proizvoda i cjenik"
+" usluga, ovisno o tome što postoji u katalogu."
 
 #: includes/class-schr-i18n.php:196
 msgid "The import API is unavailable."
@@ -2355,15 +2898,26 @@ msgid "The import start marker was not saved. No changes were applied."
 msgstr "Oznaka započetog uvoza nije spremljena. Nema primjene."
 
 #: includes/class-schr-i18n.php:185
-msgid "The item count could not be calculated. Export scope does not affect reference-price validation."
-msgstr "Broj stavki nije bilo moguće izračunati. Opseg izvoza ne utječe na provjeru referentnih cijena."
+msgid ""
+"The item count could not be calculated. Export scope does not affect "
+"reference-price validation."
+msgstr ""
+"Broj stavki nije bilo moguće izračunati. Opseg izvoza ne utječe na provjeru "
+"referentnih cijena."
 
 #: includes/class-schr-import-export.php:749
-msgid "The item is currently marked as introduced after the reference date. To restore it to an anchor price, enter NE in the uvedeno_nakon_referentnog_datuma column."
-msgstr "Stavka je trenutno označena kao uvedena nakon referentnog datuma. Ako je želite vratiti na sidrenu cijenu, u stupac uvedeno_nakon_referentnog_datuma upišite NE."
+msgid ""
+"The item is currently marked as introduced after the reference date. To "
+"restore it to an anchor price, enter NE in the "
+"uvedeno_nakon_referentnog_datuma column."
+msgstr ""
+"Stavka je trenutno označena kao uvedena nakon referentnog datuma. Ako je "
+"želite vratiti na sidrenu cijenu, u stupac uvedeno_nakon_referentnog_datuma "
+"upišite NE."
 
 #: includes/class-schr-data.php:221
-msgid "The item is discounted, but the name of the special form of sale is missing."
+msgid ""
+"The item is discounted, but the name of the special form of sale is missing."
 msgstr "Stavka je na sniženju, ali nije upisan naziv posebnog oblika prodaje."
 
 #: includes/class-schr-import-export.php:691
@@ -2371,11 +2925,17 @@ msgid "The item is not published."
 msgstr "Stavka nije objavljena."
 
 #: includes/class-schr-admin.php:653
-msgid "The language of this plugin is independent of the WordPress admin language. Public price labels and the Digital price list remain in Croatian."
-msgstr "Jezik ovog dodatka ne ovisi o jeziku WordPress administracije. Javni nazivi cijena i Digitalni cjenik ostaju na hrvatskom."
+msgid ""
+"The language of this plugin is independent of the WordPress admin language. "
+"Public price labels and the Digital price list remain in Croatian."
+msgstr ""
+"Jezik ovog dodatka ne ovisi o jeziku WordPress administracije. Javni nazivi "
+"cijena i Digitalni cjenik ostaju na hrvatskom."
 
 #: includes/class-schr-import-export.php:867
-msgid "The legacy backup has no confirmed progress and is available for rollback only."
+msgid ""
+"The legacy backup has no confirmed progress and is available for rollback "
+"only."
 msgstr "Starija kopija nema potvrđeni napredak; dostupna je samo za povrat."
 
 #: includes/class-schr-i18n.php:178
@@ -2387,32 +2947,59 @@ msgid "The lowest price in the previous 30 days is not a valid number."
 msgstr "Najniža cijena u prethodnih 30 dana nije valjani broj."
 
 #: includes/class-schr-admin.php:822
-msgid "The plugin can show the anchor price below the WooCommerce price in the catalog, categories and on the individual product page."
-msgstr "Dodatak može prikazati sidrenu cijenu ispod WooCommerce cijene u katalogu, kategorijama i na pojedinačnoj stranici."
+msgid ""
+"The plugin can show the anchor price below the WooCommerce price in the "
+"catalog, categories and on the individual product page."
+msgstr ""
+"Dodatak može prikazati sidrenu cijenu ispod WooCommerce cijene u katalogu, "
+"kategorijama i na pojedinačnoj stranici."
 
 #: includes/class-schr-price-history.php:201
-msgid "The plugin does not yet have enough history. For a discount, enter the verified lowest price from the previous 30 days."
-msgstr "Dodatak još nema dovoljno povijesti. Kod sniženja unesite provjerenu najnižu cijenu prethodnih 30 dana."
+msgid ""
+"The plugin does not yet have enough history. For a discount, enter the "
+"verified lowest price from the previous 30 days."
+msgstr ""
+"Dodatak još nema dovoljno povijesti. Kod sniženja unesite provjerenu najnižu"
+" cijenu prethodnih 30 dana."
 
 #: includes/class-schr-import-export.php:64
-msgid "The plugin first uses the WooCommerce ID, then the SKU if the ID is unavailable."
-msgstr "Dodatak prvo koristi WooCommerce ID, a zatim SKU ako ID nije dostupan."
+msgid ""
+"The plugin first uses the WooCommerce ID, then the SKU if the ID is "
+"unavailable."
+msgstr ""
+"Dodatak prvo koristi WooCommerce ID, a zatim SKU ako ID nije dostupan."
 
 #: includes/class-schr-admin.php:862
-msgid "The plugin technically assists with data handling but does not replace legal interpretation."
-msgstr "Dodatak tehnički pomaže u radu s podacima, ali ne zamjenjuje pravno tumačenje."
+msgid ""
+"The plugin technically assists with data handling but does not replace legal"
+" interpretation."
+msgstr ""
+"Dodatak tehnički pomaže u radu s podacima, ali ne zamjenjuje pravno "
+"tumačenje."
 
 #: includes/class-schr-admin.php:795
-msgid "The plugin uses existing WooCommerce prices as current prices. The anchor price is stored separately."
-msgstr "Dodatak koristi postojeće WooCommerce cijene kao aktualne cijene. Sidrena cijena sprema se zasebno."
+msgid ""
+"The plugin uses existing WooCommerce prices as current prices. The anchor "
+"price is stored separately."
+msgstr ""
+"Dodatak koristi postojeće WooCommerce cijene kao aktualne cijene. Sidrena "
+"cijena sprema se zasebno."
 
 #: includes/class-schr-onboarding.php:262
-msgid "The plugin will not assume a historical price. Here you choose how to proceed only if some reference prices are missing."
-msgstr "Dodatak neće sam pretpostaviti povijesnu cijenu. Ovdje birate način nastavka samo ako neke referentne cijene nedostaju."
+msgid ""
+"The plugin will not assume a historical price. Here you choose how to "
+"proceed only if some reference prices are missing."
+msgstr ""
+"Dodatak neće sam pretpostaviti povijesnu cijenu. Ovdje birate način nastavka"
+" samo ako neke referentne cijene nedostaju."
 
 #: includes/class-schr-onboarding.php:274
-msgid "The plugin will not change prices; you will first review items that need attention."
-msgstr "Dodatak neće mijenjati cijene; najprije ćete pregledati stavke koje traže pažnju."
+msgid ""
+"The plugin will not change prices; you will first review items that need "
+"attention."
+msgstr ""
+"Dodatak neće mijenjati cijene; najprije ćete pregledati stavke koje traže "
+"pažnju."
 
 #: includes/class-schr-i18n.php:171
 msgid "The pre-import state was restored for %1$s."
@@ -2423,27 +3010,46 @@ msgid "The price list is temporarily unavailable. Please try again."
 msgstr "Cjenik je privremeno nedostupan. Pokušajte ponovno."
 
 #: includes/class-schr-product-fields.php:64
-msgid "The price that applied on the relevant reference date, excluding special forms of sale. It is not auto-filled when saving."
-msgstr "Cijena koja je bila primjenjiva na relevantni referentni datum, bez posebnih oblika prodaje. Ne popunjava se automatski pri spremanju."
+msgid ""
+"The price that applied on the relevant reference date, excluding special "
+"forms of sale. It is not auto-filled when saving."
+msgstr ""
+"Cijena koja je bila primjenjiva na relevantni referentni datum, bez posebnih"
+" oblika prodaje. Ne popunjava se automatski pri spremanju."
 
 #: includes/class-schr-data.php:218
-msgid "The product reference date is not one of the currently prescribed dates (10.09.2026. or, only for previously covered product categories, 02.05.2025.)."
-msgstr "Referentni datum proizvoda nije jedan od trenutačno propisanih datuma (10.09.2026. ili, samo za ranije obuhvaćene kategorije proizvoda, 02.05.2025.)."
+msgid ""
+"The product reference date is not one of the currently prescribed dates "
+"(10.09.2026. or, only for previously covered product categories, "
+"02.05.2025.)."
+msgstr ""
+"Referentni datum proizvoda nije jedan od trenutačno propisanih datuma "
+"(10.09.2026. ili, samo za ranije obuhvaćene kategorije proizvoda, "
+"02.05.2025.)."
 
 #: includes/class-schr-import-export.php:744
-msgid "The product reference date must be 10.09.2026. or, only for applicable previously covered categories, 02.05.2025."
-msgstr "Referentni datum proizvoda mora biti 10.09.2026. ili, samo za odgovarajuće ranije obuhvaćene kategorije, 02.05.2025."
+msgid ""
+"The product reference date must be 10.09.2026. or, only for applicable "
+"previously covered categories, 02.05.2025."
+msgstr ""
+"Referentni datum proizvoda mora biti 10.09.2026. ili, samo za odgovarajuće "
+"ranije obuhvaćene kategorije, 02.05.2025."
 
 #: includes/class-schr-onboarding.php:315
 msgid "The public price list will include"
 msgstr "U javni cjenik bit će uključeno"
 
 #: includes/class-schr-i18n.php:173
-msgid "The public price list will include %1$s. This does not affect reference-price validation; it is performed for all published WooCommerce items."
-msgstr "U javni cjenik bit će uključeno %1$s. Ovo ne utječe na provjeru referentnih cijena; ona se radi za sve objavljene WooCommerce stavke."
+msgid ""
+"The public price list will include %1$s. This does not affect reference-"
+"price validation; it is performed for all published WooCommerce items."
+msgstr ""
+"U javni cjenik bit će uključeno %1$s. Ovo ne utječe na provjeru referentnih "
+"cijena; ona se radi za sve objavljene WooCommerce stavke."
 
 #: includes/class-schr-import-export.php:298
-msgid "The recovery scope and batch start were not saved. No changes were applied."
+msgid ""
+"The recovery scope and batch start were not saved. No changes were applied."
 msgstr "Recovery opseg i početak paketa nisu spremljeni. Nema primjene."
 
 #: includes/class-schr-import-export.php:718
@@ -2455,52 +3061,88 @@ msgid "The reference date was not recognized."
 msgstr "Referentni datum nije prepoznat."
 
 #: includes/class-schr-admin.php:485
-msgid "The reference price is not a monthly average and does not move automatically."
+msgid ""
+"The reference price is not a monthly average and does not move "
+"automatically."
 msgstr "Referentna cijena nije mjesečni prosjek niti se automatski pomiče."
 
 #: includes/class-schr-import-export.php:472
-msgid "The rollback batch was not confirmed. The backup was retained; repeat the same rollback batch."
-msgstr "Povrat paketa nije potvrđen. Backup je zadržan; ponovite isti paket povrata."
+msgid ""
+"The rollback batch was not confirmed. The backup was retained; repeat the "
+"same rollback batch."
+msgstr ""
+"Povrat paketa nije potvrđen. Backup je zadržan; ponovite isti paket povrata."
 
 #: includes/class-schr-import-export.php:423
 msgid "The rollback start was not saved. No changes were applied."
 msgstr "Početak povrata nije spremljen. Nema izmjena."
 
 #: includes/class-schr-import-export.php:726
-msgid "The row contains both an anchor price and a flag that the item was introduced later; review the data."
-msgstr "Redak ima i sidrenu cijenu i oznaku da je stavka uvedena kasnije; provjeri podatke."
+msgid ""
+"The row contains both an anchor price and a flag that the item was "
+"introduced later; review the data."
+msgstr ""
+"Redak ima i sidrenu cijenu i oznaku da je stavka uvedena kasnije; provjeri "
+"podatke."
 
 #: includes/class-schr-import-export.php:60
-msgid "The safest option is to start with the working CSV table generated by this plugin for your existing catalog."
-msgstr "Najsigurnije je krenuti od radne CSV tablice koju generira ovaj dodatak za vaš postojeći katalog."
+msgid ""
+"The safest option is to start with the working CSV table generated by this "
+"plugin for your existing catalog."
+msgstr ""
+"Najsigurnije je krenuti od radne CSV tablice koju generira ovaj dodatak za "
+"vaš postojeći katalog."
 
 #: includes/class-schr-import-export.php:627
 msgid "The same WooCommerce item appears more than once in the CSV."
 msgstr "Ista WooCommerce stavka pojavljuje se više puta u CSV-u."
 
 #: includes/class-schr-import-export.php:47
-msgid "The store installed the plugin after the reference date and today's prices are no longer the same. Download the working CSV table, enter the actual historical values and review them before applying the import."
-msgstr "Web-trgovina instalira dodatak nakon referentnog datuma, a današnje cijene više nisu iste. Preuzmite radnu CSV tablicu, upišite stvarne povijesne vrijednosti i prvo pokrenite pregled prije primjene."
+msgid ""
+"The store installed the plugin after the reference date and today's prices "
+"are no longer the same. Download the working CSV table, enter the actual "
+"historical values and review them before applying the import."
+msgstr ""
+"Web-trgovina instalira dodatak nakon referentnog datuma, a današnje cijene "
+"više nisu iste. Preuzmite radnu CSV tablicu, upišite stvarne povijesne "
+"vrijednosti i prvo pokrenite pregled prije primjene."
 
 #: includes/class-schr-import-export.php:52
-msgid "The templates were created from scratch for Sidrena cijena HR / Web Studio Šime. The instructions in the files include a link to the official HOK information as a reference."
-msgstr "Predlošci su izrađeni od nule za Sidrena cijena HR / Web Studio Šime. Upute u datotekama sadrže poveznicu na službene informacije HOK-a kao referencu."
+msgid ""
+"The templates were created from scratch for Sidrena cijena HR / Web Studio "
+"Šime. The instructions in the files include a link to the official HOK "
+"information as a reference."
+msgstr ""
+"Predlošci su izrađeni od nule za Sidrena cijena HR / Web Studio Šime. Upute "
+"u datotekama sadrže poveznicu na službene informacije HOK-a kao referencu."
 
 #: includes/class-schr-import-export.php:854
-msgid "The temporary backup is available for 7 days. Rollback restores only data managed by this plugin; WooCommerce regular/sale prices were not changed."
-msgstr "Privremena sigurnosna kopija dostupna je 7 dana. Povrat vraća samo podatke kojima upravlja ovaj dodatak; WooCommerce regularne/akcijske cijene nisu bile mijenjane."
+msgid ""
+"The temporary backup is available for 7 days. Rollback restores only data "
+"managed by this plugin; WooCommerce regular/sale prices were not changed."
+msgstr ""
+"Privremena sigurnosna kopija dostupna je 7 dana. Povrat vraća samo podatke "
+"kojima upravlja ovaj dodatak; WooCommerce regularne/akcijske cijene nisu "
+"bile mijenjane."
 
 #: includes/class-schr-admin.php:821
-msgid "The visual storefront display and the public machine-readable price list are different, but they use the same data."
-msgstr "Vizualni prikaz na web-trgovini i javni strojno čitljivi cjenik nisu ista stvar, ali koriste iste podatke."
+msgid ""
+"The visual storefront display and the public machine-readable price list are"
+" different, but they use the same data."
+msgstr ""
+"Vizualni prikaz na web-trgovini i javni strojno čitljivi cjenik nisu ista "
+"stvar, ali koriste iste podatke."
 
 #: includes/class-schr-onboarding.php:217
 msgid "The webshop contains both products and services."
 msgstr "Web-trgovina istodobno sadrži proizvode i usluge."
 
 #: includes/class-schr-public-catalog.php:317
-msgid "There are currently no products or services within the public digital price list scope."
-msgstr "Trenutačno nema proizvoda ni usluga u opsegu javnog digitalnog cjenika."
+msgid ""
+"There are currently no products or services within the public digital price "
+"list scope."
+msgstr ""
+"Trenutačno nema proizvoda ni usluga u opsegu javnog digitalnog cjenika."
 
 #: includes/class-schr-public-catalog.php:419
 msgid "There are no archived price-list versions yet."
@@ -2523,38 +3165,67 @@ msgid "There are no services in the public price list."
 msgstr "Nema usluga u javnom cjeniku."
 
 #: includes/class-schr-onboarding.php:176
-msgid "These details help identify the price-list publisher. The file name uses the sales/service outlet type, outlet address, outlet code, storage number and timestamp."
-msgstr "Ovi podaci pomažu pravilno identificirati izdavatelja cjenika. Naziv datoteke koristi oblik prodajnog/uslužnog objekta, adresu objekta, oznaku objekta, broj pohrane i vremensku oznaku."
+msgid ""
+"These details help identify the price-list publisher. The file name uses the"
+" sales/service outlet type, outlet address, outlet code, storage number and "
+"timestamp."
+msgstr ""
+"Ovi podaci pomažu pravilno identificirati izdavatelja cjenika. Naziv "
+"datoteke koristi oblik prodajnog/uslužnog objekta, adresu objekta, oznaku "
+"objekta, broj pohrane i vremensku oznaku."
 
 #: includes/class-schr-admin.php:936
 msgid "These items require manual review."
 msgstr "Ove stavke traže ručnu provjeru."
 
 #: includes/class-schr-onboarding.php:211
-msgid "This determines the default type for new items. Each product or service can later be changed individually."
-msgstr "Ovo određuje zadanu vrstu novih stavki. Svaki proizvod ili usluga kasnije se može promijeniti pojedinačno."
+msgid ""
+"This determines the default type for new items. Each product or service can "
+"later be changed individually."
+msgstr ""
+"Ovo određuje zadanu vrstu novih stavki. Svaki proizvod ili usluga kasnije se"
+" može promijeniti pojedinačno."
 
 #: includes/class-schr-admin.php:788
-msgid "This guide is also intended for users without technical knowledge. Follow the steps in order and use advanced tools only when needed."
-msgstr "Vodič je namijenjen i korisnicima bez tehničkog znanja. Krenite redom i koristite napredne alate tek kada vam zatrebaju."
+msgid ""
+"This guide is also intended for users without technical knowledge. Follow "
+"the steps in order and use advanced tools only when needed."
+msgstr ""
+"Vodič je namijenjen i korisnicima bez tehničkog znanja. Krenite redom i "
+"koristite napredne alate tek kada vam zatrebaju."
 
 #: includes/class-schr-import-export.php:267
 msgid "This import cannot continue. Use the available rollback."
 msgstr "Nastavak ovog uvoza nije dopušten. Koristite dostupni povrat."
 
 #: includes/class-schr-admin.php:389
-msgid "This is where you change global labels, business details and automation. Historical prices are edited on products or through the safe import tools."
-msgstr "Ovdje se mijenjaju globalne oznake, poslovni podaci i automatika. Povijesne cijene uređuju se na proizvodima ili kroz sigurne alate za uvoz."
+msgid ""
+"This is where you change global labels, business details and automation. "
+"Historical prices are edited on products or through the safe import tools."
+msgstr ""
+"Ovdje se mijenjaju globalne oznake, poslovni podaci i automatika. Povijesne "
+"cijene uređuju se na proizvodima ili kroz sigurne alate za uvoz."
 
 #: includes/class-schr-import-export.php:254
-msgid "This legacy preview has no reliable start marker. Continuation was rejected; check the existing backup before starting a new import."
-msgstr "Stariji pregled nema pouzdanu oznaku početka. Nastavak je odbijen; provjerite postojeći backup prije novog uvoza."
+msgid ""
+"This legacy preview has no reliable start marker. Continuation was rejected;"
+" check the existing backup before starting a new import."
+msgstr ""
+"Stariji pregled nema pouzdanu oznaku početka. Nastavak je odbijen; "
+"provjerite postojeći backup prije novog uvoza."
 
 #: includes/class-schr-admin.php:298
-msgid "This technical tool does not constitute legal advice, a legal opinion, or a guarantee of compliance. The user is responsible for verifying applicable rules, actual historical prices, and official interpretations."
-msgstr "Tehnički alat ne predstavlja pravni savjet, pravno mišljenje niti jamstvo usklađenosti. Korisnik je odgovoran za provjeru primjenjivih propisa, stvarnih povijesnih cijena i službenih tumačenja."
+msgid ""
+"This technical tool does not constitute legal advice, a legal opinion, or a "
+"guarantee of compliance. The user is responsible for verifying applicable "
+"rules, actual historical prices, and official interpretations."
+msgstr ""
+"Tehnički alat ne predstavlja pravni savjet, pravno mišljenje niti jamstvo "
+"usklađenosti. Korisnik je odgovoran za provjeru primjenjivih propisa, "
+"stvarnih povijesnih cijena i službenih tumačenja."
 
-#: includes/class-schr-admin.php:446 includes/class-schr-admin.php:626 includes/class-schr-admin.php:691
+#: includes/class-schr-admin.php:446 includes/class-schr-admin.php:626
+#: includes/class-schr-admin.php:691
 msgid "Time zone"
 msgstr "Vremenska zona"
 
@@ -2567,10 +3238,19 @@ msgid "Time:"
 msgstr "Vrijeme:"
 
 #: includes/class-schr-import-export.php:52
-msgid "To prepare a price list from scratch, you can use the original Web Studio Šime templates for products and services. The first row of the data sheet matches the public price-list structure; after completing it, save the sheet as CSV UTF-8 for machine-readable publication."
-msgstr "Za pripremu cjenika od nule možete koristiti originalne Web Studio Šime predloške za proizvode i usluge. Prvi red podatkovnog lista odgovara strukturi javnog cjenika; nakon popunjavanja list spremite kao CSV UTF-8 za strojno čitljivu objavu."
+msgid ""
+"To prepare a price list from scratch, you can use the original Web Studio "
+"Šime templates for products and services. The first row of the data sheet "
+"matches the public price-list structure; after completing it, save the sheet"
+" as CSV UTF-8 for machine-readable publication."
+msgstr ""
+"Za pripremu cjenika od nule možete koristiti originalne Web Studio Šime "
+"predloške za proizvode i usluge. Prvi red podatkovnog lista odgovara "
+"strukturi javnog cjenika; nakon popunjavanja list spremite kao CSV UTF-8 za "
+"strojno čitljivu objavu."
 
-#: includes/class-schr-dashboard-widget.php:77 includes/class-schr-public-catalog.php:310
+#: includes/class-schr-dashboard-widget.php:77
+#: includes/class-schr-public-catalog.php:310
 msgid "Total items"
 msgstr "Ukupno stavki"
 
@@ -2595,22 +3275,41 @@ msgid "UTC%1$+g (fixed offset)"
 msgstr "UTC%1$+g (fiksni pomak)"
 
 #: includes/class-schr-admin.php:799
-msgid "Under Price display choose the catalog, categories and/or individual product page."
-msgstr "U kartici Prikaz cijene odaberite katalog, kategorije i/ili pojedinačnu stranicu proizvoda."
+msgid ""
+"Under Price display choose the catalog, categories and/or individual product"
+" page."
+msgstr ""
+"U kartici Prikaz cijene odaberite katalog, kategorije i/ili pojedinačnu "
+"stranicu proizvoda."
 
 #: includes/class-schr-admin.php:664
-msgid "Under the Decision, the file name includes the outlet type, outlet address, outlet code, storage number and timestamp. The plugin adds the storage number and timestamp automatically."
-msgstr "Prema Odluci, naziv datoteke uključuje oblik objekta, adresu objekta, oznaku objekta, broj pohrane i vremensku oznaku. Broj pohrane i vremensku oznaku dodatak dodaje automatski."
+msgid ""
+"Under the Decision, the file name includes the outlet type, outlet address, "
+"outlet code, storage number and timestamp. The plugin adds the storage "
+"number and timestamp automatically."
+msgstr ""
+"Prema Odluci, naziv datoteke uključuje oblik objekta, adresu objekta, oznaku"
+" objekta, broj pohrane i vremensku oznaku. Broj pohrane i vremensku oznaku "
+"dodatak dodaje automatski."
 
 #: includes/class-schr-admin.php:486
-msgid "Under the current Decision, the anchor price is the price without a special form of sale that applied on the prescribed reference date. Changing the current price does not change the saved anchor price. It remains the reference until the regulation is amended or repealed."
-msgstr "Prema trenutačnoj Odluci, sidrena cijena je cijena bez posebnog oblika prodaje koja je vrijedila na propisani referentni datum. Promjena aktualne cijene ne mijenja spremljenu sidrenu cijenu. Ona ostaje referentna dok se propis ne izmijeni ili ukine."
+msgid ""
+"Under the current Decision, the anchor price is the price without a special "
+"form of sale that applied on the prescribed reference date. Changing the "
+"current price does not change the saved anchor price. It remains the "
+"reference until the regulation is amended or repealed."
+msgstr ""
+"Prema trenutačnoj Odluci, sidrena cijena je cijena bez posebnog oblika "
+"prodaje koja je vrijedila na propisani referentni datum. Promjena aktualne "
+"cijene ne mijenja spremljenu sidrenu cijenu. Ona ostaje referentna dok se "
+"propis ne izmijeni ili ukine."
 
 #: includes/class-schr-import-export.php:412
 msgid "Unexpected rollback offset."
 msgstr "Offset povrata nije očekivan."
 
-#: includes/class-schr-product-fields.php:135 includes/class-schr-product-fields.php:261
+#: includes/class-schr-product-fields.php:135
+#: includes/class-schr-product-fields.php:261
 msgid "Unit of measure"
 msgstr "Jedinica mjere"
 
@@ -2623,12 +3322,20 @@ msgid "Unknown item"
 msgstr "Nepoznata stavka"
 
 #: includes/class-schr-admin.php:817
-msgid "Use Bulk actions only when you know the data being applied is correct for the selected products."
-msgstr "Koristite Masovne radnje samo kada znate da su podaci koje primjenjujete točni za odabrane proizvode."
+msgid ""
+"Use Bulk actions only when you know the data being applied is correct for "
+"the selected products."
+msgstr ""
+"Koristite Masovne radnje samo kada znate da su podaci koje primjenjujete "
+"točni za odabrane proizvode."
 
 #: includes/class-schr-import-export.php:799
-msgid "Use when the CSV contains verified historical data that should correct existing values."
-msgstr "Koristi kada CSV sadrži provjerene povijesne podatke koji trebaju ispraviti postojeće vrijednosti."
+msgid ""
+"Use when the CSV contains verified historical data that should correct "
+"existing values."
+msgstr ""
+"Koristi kada CSV sadrži provjerene povijesne podatke koji trebaju ispraviti "
+"postojeće vrijednosti."
 
 #: includes/class-schr-product-fields.php:98
 msgid "Used when the WooCommerce item is currently discounted."
@@ -2675,8 +3382,12 @@ msgid "View Sidrena cijena HR PRO"
 msgstr "Pogledaj Sidrena cijena HR PRO"
 
 #: includes/class-schr-admin.php:690
-msgid "WP-Cron is not guaranteed to run at the exact minute when the site has no visits. For strict timing, use a real server cron with the WP-CLI command:"
-msgstr "WP-Cron nije zajamčeno izvršavanje u točnoj minuti ako web nema posjeta. Za strogo vrijeme koristi pravi poslužiteljski cron s WP-CLI naredbom:"
+msgid ""
+"WP-Cron is not guaranteed to run at the exact minute when the site has no "
+"visits. For strict timing, use a real server cron with the WP-CLI command:"
+msgstr ""
+"WP-Cron nije zajamčeno izvršavanje u točnoj minuti ako web nema posjeta. Za "
+"strogo vrijeme koristi pravi poslužiteljski cron s WP-CLI naredbom:"
 
 #: includes/class-schr-import-export.php:794
 msgid "Warnings"
@@ -2727,8 +3438,11 @@ msgid "With errors"
 msgstr "S greškom"
 
 #: includes/class-schr-admin.php:807
-msgid "WooCommerce and Sidrena cijena HR use different data for different purposes."
-msgstr "WooCommerce i Sidrena cijena HR koriste različite podatke za različite svrhe."
+msgid ""
+"WooCommerce and Sidrena cijena HR use different data for different purposes."
+msgstr ""
+"WooCommerce i Sidrena cijena HR koriste različite podatke za različite "
+"svrhe."
 
 #: sidrena-cijena-hr.php:67
 msgid "WooCommerce is required for this plugin."
@@ -2751,12 +3465,20 @@ msgid "WooCommerce tool for anchor prices and machine-readable price lists."
 msgstr "WooCommerce alat za sidrene cijene i strojno čitljive cjenike."
 
 #: includes/class-schr-admin.php:443
-msgid "WordPress cron is disabled. A server cron must be configured for automatic publishing."
-msgstr "WordPress cron je isključen. Za automatsku objavu treba biti konfiguriran poslužiteljski cron."
+msgid ""
+"WordPress cron is disabled. A server cron must be configured for automatic "
+"publishing."
+msgstr ""
+"WordPress cron je isključen. Za automatsku objavu treba biti konfiguriran "
+"poslužiteljski cron."
 
 #: includes/class-schr-plugin.php:383
-msgid "WordPress uses a fixed UTC offset. Because of daylight saving time, the Europe/Zagreb time zone is recommended under Settings → General."
-msgstr "WordPress koristi fiksni UTC pomak. Zbog ljetnog/zimskog računanja vremena preporučuje se zona Europe/Zagreb u Postavke → Općenito."
+msgid ""
+"WordPress uses a fixed UTC offset. Because of daylight saving time, the "
+"Europe/Zagreb time zone is recommended under Settings → General."
+msgstr ""
+"WordPress koristi fiksni UTC pomak. Zbog ljetnog/zimskog računanja vremena "
+"preporučuje se zona Europe/Zagreb u Postavke → Općenito."
 
 #: includes/class-schr-onboarding.php:300
 msgid "XML price list"
@@ -2766,7 +3488,8 @@ msgstr "XML cjenik"
 msgid "YES"
 msgstr "DA"
 
-#: includes/class-schr-bulk.php:290 includes/class-schr-import-export.php:1008 includes/class-schr-import-export.php:1018
+#: includes/class-schr-bulk.php:290 includes/class-schr-import-export.php:1008
+#: includes/class-schr-import-export.php:1018
 msgid "You do not have permission for this action."
 msgstr "Nemaš ovlasti za ovu radnju."
 
@@ -2775,12 +3498,22 @@ msgid "You do not have permission to import."
 msgstr "Nemaš ovlasti za uvoz."
 
 #: includes/class-schr-onboarding.php:373
-msgid "You indicated that prices have changed. Missing historical values must be verified and entered from actual data. After finishing, use the “Import / export” tab for bulk CSV entry."
-msgstr "Naveli ste da su se cijene mijenjale. Nedostajuće povijesne vrijednosti treba provjeriti i unijeti iz stvarnih podataka. Nakon završetka koristi karticu “Uvoz / izvoz” za masovni CSV unos."
+msgid ""
+"You indicated that prices have changed. Missing historical values must be "
+"verified and entered from actual data. After finishing, use the “Import / "
+"export” tab for bulk CSV entry."
+msgstr ""
+"Naveli ste da su se cijene mijenjale. Nedostajuće povijesne vrijednosti "
+"treba provjeriti i unijeti iz stvarnih podataka. Nakon završetka koristi "
+"karticu “Uvoz / izvoz” za masovni CSV unos."
 
 #: includes/class-schr-product-fields.php:39
-msgid "anchor price and reference data are stored per variation. The parent value is not used as the source for the public price list."
-msgstr "sidrena cijena i referentni podaci vode se po svakoj varijaciji. Vrijednost na roditelju nije izvor za javni cjenik."
+msgid ""
+"anchor price and reference data are stored per variation. The parent value "
+"is not used as the source for the public price list."
+msgstr ""
+"sidrena cijena i referentni podaci vode se po svakoj varijaciji. Vrijednost "
+"na roditelju nije izvor za javni cjenik."
 
 #: includes/class-schr-admin.php:720
 msgid "annual license"
@@ -2822,7 +3555,8 @@ msgstr "nema unesenu sidrenu cijenu."
 msgid "item requires review."
 msgstr "stavka traži provjeru."
 
-#: includes/class-schr-admin.php:924 includes/class-schr-admin.php:925 includes/class-schr-onboarding.php:364
+#: includes/class-schr-admin.php:924 includes/class-schr-admin.php:925
+#: includes/class-schr-onboarding.php:364
 msgid "items"
 msgstr "stavki"
 
@@ -2835,8 +3569,12 @@ msgid "items require review."
 msgstr "stavki traži provjeru."
 
 #: includes/class-schr-onboarding.php:315
-msgid "items. This does not affect reference-price validation; it is performed for all published WooCommerce items."
-msgstr "stavki. Ovo ne utječe na provjeru referentnih cijena; ona se radi za sve objavljene WooCommerce stavke."
+msgid ""
+"items. This does not affect reference-price validation; it is performed for "
+"all published WooCommerce items."
+msgstr ""
+"stavki. Ovo ne utječe na provjeru referentnih cijena; ona se radi za sve "
+"objavljene WooCommerce stavke."
 
 #: includes/class-schr-onboarding.php:371
 msgid "missing prices from the current regular price."
@@ -2855,8 +3593,12 @@ msgid "plugin installation and activation"
 msgstr "instalaciju i aktivaciju dodatka"
 
 #: includes/class-schr-admin.php:952
-msgid "price according to the WooCommerce tax configuration. Existing anchor prices are unchanged."
-msgstr "cijenom prema WooCommerce poreznoj konfiguraciji. Postojeće sidrene cijene se ne diraju."
+msgid ""
+"price according to the WooCommerce tax configuration. Existing anchor prices"
+" are unchanged."
+msgstr ""
+"cijenom prema WooCommerce poreznoj konfiguraciji. Postojeće sidrene cijene "
+"se ne diraju."
 
 #: includes/class-schr-i18n.php:180
 msgid "processed"
@@ -2907,8 +3649,10 @@ msgid "subscription parents;"
 msgstr "pretplatničkih roditelja;"
 
 #: includes/class-schr-import-export.php:736
-msgid "tip_stavke is not product/proizvod or service/usluga and will be ignored."
-msgstr "tip_stavke nije product/proizvod ili service/usluga pa će se ignorirati."
+msgid ""
+"tip_stavke is not product/proizvod or service/usluga and will be ignored."
+msgstr ""
+"tip_stavke nije product/proizvod ili service/usluga pa će se ignorirati."
 
 #: includes/class-schr-admin.php:869
 msgid "using existing features"
@@ -2970,7 +3714,8 @@ msgstr "— povijesna cijena za referentni datum."
 msgid "— the most reliable matching method."
 msgstr "— najpouzdanije povezivanje."
 
-#: includes/class-schr-onboarding.php:379 includes/class-schr-onboarding.php:764
+#: includes/class-schr-onboarding.php:379
+#: includes/class-schr-onboarding.php:764
 msgid "← Back"
 msgstr "← Natrag"
 
@@ -2978,3 +3723,55 @@ msgstr "← Natrag"
 msgid "✓ Setup is already complete"
 msgstr "✓ Postavljanje je već završeno"
 
+msgid ""
+"Snapshot generation is busy. Try again after the active operation completes."
+msgstr "Pohrana je zauzeta. Pokušajte ponovno nakon završetka aktivne radnje."
+
+msgid "Unknown: no automatic callback has completed yet."
+msgstr "Nepoznato: još nije završilo nijedno automatsko izvršavanje."
+
+msgid "Last automatic execution"
+msgstr "Posljednje automatsko izvršavanje"
+
+msgid ""
+"Visitor-triggered WP-Cron is disabled. An external runner is required; this "
+"setting alone does not prove whether server cron works. The execution record"
+" shows completed callbacks."
+msgstr ""
+"WP-Cron preko posjeta je isključen. Potreban je vanjski runner; ova postavka"
+" sama ne dokazuje radi li server cron. Zapis izvršavanja prikazuje dovršene "
+"radnje."
+
+msgid ""
+"Morning reconciliation: 06:30, 07:00, 07:30 and 07:50 in the WordPress time "
+"zone. The previous time setting is retained for compatibility. For reliable "
+"timing, run server cron every minute."
+msgstr ""
+"Jutarnja provjera: 06:30, 07:00, 07:30 i 07:50 prema vremenskoj zoni "
+"WordPressa. Prethodna postavka vremena zadržana je radi kompatibilnosti. Za "
+"pouzdano izvršavanje postavite server cron svake minute."
+
+msgid "Web Studio Šime – Sidrena cijena HR for WooCommerce"
+msgstr "Web Studio Šime – Sidrena cijena HR for WooCommerce"
+
+msgid ""
+"Manage anchor and reference prices, safely import/export historical prices, "
+"and publish CSV/XML price lists for WooCommerce."
+msgstr ""
+"Upravljajte sidrenim i referentnim cijenama, sigurno uvozite/izvozite "
+"povijesne cijene i objavite CSV/XML cjenike za WooCommerce."
+
+msgid "Web Studio Šime"
+msgstr "Web Studio Šime"
+
+msgid "https://webstudiosime.hr/"
+msgstr "https://webstudiosime.hr/"
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Automated retrieval"
+msgstr "Automatizirani dohvat"
+
+msgid "Current data is available to software tools in real time."
+msgstr "Aktualni podaci dostupni su softverskim alatima u realnom vremenu."

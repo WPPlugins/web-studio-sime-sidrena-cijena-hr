@@ -34,6 +34,13 @@ final class SCHR_Exporter {
 	private static string $snapshot_lock_owner = '';
 
 	/**
+	 * Safe diagnostic for a failed lock setup, distinct from contention.
+	 *
+	 * @var string
+	 */
+	private static string $snapshot_lock_error = '';
+
+	/**
 	 * Registers exporter and snapshot hooks.
 	 */
 	public static function init(): void {
@@ -51,15 +58,14 @@ final class SCHR_Exporter {
 	 * Generates the scheduled daily snapshot and schedules the next run.
 	 */
 	public static function daily_snapshot(): void {
-		self::generate_snapshot( 'daily' );
-		SCHR_Plugin::schedule_next_daily_snapshot();
+		SCHR_Scheduler::run( 'daily' );
 	}
 
 	/**
 	 * Generates a queued snapshot after a catalog change.
 	 */
 	public static function queued_snapshot(): void {
-		self::generate_snapshot( 'queued' );
+		SCHR_Scheduler::run( 'change' );
 	}
 
 	/**
@@ -89,11 +95,21 @@ final class SCHR_Exporter {
 	 */
 	private static function schedule_queued_snapshot(): void {
 		$settings = SCHR_Plugin::get_settings();
-		if ( 'yes' !== $settings['generate_on_product_save'] ) {
+		$local    = current_datetime();
+		$morning  = $local->format( 'H:i' ) >= '06:00' && $local->format( 'H:i' ) < '08:00';
+		if ( 'yes' !== $settings['generate_on_product_save'] && ! ( $morning && 'yes' === $settings['daily_snapshot_enabled'] ) ) {
 			return;
 		}
-		if ( ! wp_next_scheduled( 'schr_queued_snapshot' ) ) {
-			wp_schedule_single_event( time() + 60, 'schr_queued_snapshot' );
+		// Near the morning deadline, signal immediately rather than crossing 08:00.
+		$delay = $morning ? 0 : 60;
+		$run   = time() + $delay;
+		$next  = wp_next_scheduled( 'schr_queued_snapshot' );
+		if ( $next && $next > $run ) {
+			wp_clear_scheduled_hook( 'schr_queued_snapshot' );
+			$next = false;
+		}
+		if ( ! $next ) {
+			wp_schedule_single_event( $run, 'schr_queued_snapshot' );
 		}
 	}
 
@@ -1121,7 +1137,7 @@ final class SCHR_Exporter {
 	 * @return array|WP_Error
 	 */
 	public static function generate_snapshot( string $trigger = 'manual' ): array|WP_Error {
-		$trigger = in_array( $trigger, array( 'manual', 'queued', 'daily', 'cli' ), true ) ? $trigger : 'manual';
+		$trigger = in_array( $trigger, array( 'manual', 'queued', 'daily', 'cli', 'verification', 'retry' ), true ) ? $trigger : 'manual';
 
 		// A manual snapshot supersedes any delayed save-triggered snapshot that
 		// has not started yet. This prevents a pending cron event from creating
@@ -1133,6 +1149,9 @@ final class SCHR_Exporter {
 
 		$owner = self::acquire_snapshot_lock();
 		if ( false === $owner ) {
+			if ( '' !== self::$snapshot_lock_error ) {
+				return new WP_Error( self::$snapshot_lock_error );
+			}
 			return array(
 				'skipped' => true,
 				'reason'  => 'busy',
@@ -1140,7 +1159,14 @@ final class SCHR_Exporter {
 			);
 		}
 
+		$staging   = '';
+		$published = '';
+		$committed = false;
 		try {
+			$epoch = self::feed_state();
+			if ( is_wp_error( $epoch ) ) {
+				return $epoch;
+			}
 			$upload = wp_upload_dir();
 			if ( ! empty( $upload['error'] ) ) {
 				return new WP_Error( 'schr_upload_dir', $upload['error'] );
@@ -1194,12 +1220,19 @@ final class SCHR_Exporter {
 				} else {
 					$unchanged            = self::snapshot_kind_matches_current( $previous, $fingerprints, $counts, $kind );
 					$daily_due            = 'product' === $kind && $product_day !== $today;
-					$kind_status[ $kind ] = false === $was_nonempty ? 'became_nonempty' : ( $unchanged && ! $daily_due ? 'unchanged' : 'generated' );
+					$kind_status[ $kind ] = false === $was_nonempty ? 'became_nonempty' : ( $unchanged && ! $daily_due && self::snapshot_files_valid( $previous, $kind ) ? 'unchanged' : 'generated' );
 					$write_kinds[ $kind ] = 'unchanged' !== $kind_status[ $kind ];
 				}
 				$record = $record || ! in_array( $kind_status[ $kind ], array( 'unchanged', 'empty_unchanged' ), true );
 			}
 			if ( ! $record ) {
+				// An epoch can change without changing public rows (e.g. a private
+				// setting or save of the same price). Confirm the examined state
+				// separately, without rewriting historical snapshot metadata.
+				self::save_publish_receipt( $last, $epoch );
+				// Repair compatibility mirrors after an interrupted post-commit hook.
+				update_option( 'schr_last_snapshot', $last, false );
+				update_option( 'schr_storage_number', (int) ( $last['sequence'] ?? 0 ), false );
 				return array(
 					'skipped'  => true,
 					'reason'   => 'unchanged',
@@ -1212,6 +1245,9 @@ final class SCHR_Exporter {
 			$local  = current_datetime();
 			$root   = trailingslashit( $upload['basedir'] ) . 'sidrena-cijena-hr';
 			$folder = trailingslashit( $root ) . $local->format( 'Y/m' );
+			if ( is_link( $root ) || is_link( dirname( $folder ) ) || is_link( $folder ) ) {
+				return new WP_Error( 'schr_archive_symlink' );
+			}
 			if ( ! wp_mkdir_p( $folder ) ) {
 				return new WP_Error( 'schr_mkdir', SCHR_I18n::text( static fn() => __( 'Could not create the price-list archive directory.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
 			}
@@ -1219,10 +1255,16 @@ final class SCHR_Exporter {
 			self::protect_directory( dirname( $folder ) );
 			self::protect_directory( $folder );
 
-			$seq = (int) get_option( 'schr_storage_number', 0 ) + 1;
+			$seq       = max( (int) get_option( 'schr_storage_number', 0 ), (int) ( $last['sequence'] ?? 0 ) ) + 1;
+			$token     = wp_generate_uuid4();
+			$staging   = trailingslashit( $folder ) . '.candidate-' . $token;
+			$published = trailingslashit( $folder ) . 'snapshot-' . $seq . '-' . $token;
+			if ( ! wp_mkdir_p( $staging ) ) {
+				return new WP_Error( 'schr_candidate_directory' );
+			}
 
 			$base     = self::filename_base( $settings, $seq, $local );
-			$rel      = 'sidrena-cijena-hr/' . $local->format( 'Y/m' ) . '/';
+			$rel      = 'sidrena-cijena-hr/' . $local->format( 'Y/m' ) . '/' . basename( $published ) . '/';
 			$snapshot = array(
 				'timestamp'           => $now,
 				'created'             => $local->format( DATE_ATOM ),
@@ -1237,6 +1279,7 @@ final class SCHR_Exporter {
 				// stored a hash of the complete CSV file (including header/BOM),
 				// which is not directly comparable with the canonical hash.
 				'fingerprint_version' => 2,
+				'feed_epoch'          => $epoch,
 				'product_fingerprint' => (string) ( $fingerprints['product'] ?? '' ),
 				'service_fingerprint' => (string) ( $fingerprints['service'] ?? '' ),
 			);
@@ -1247,8 +1290,8 @@ final class SCHR_Exporter {
 
 				$slug     = self::kind_slug( $kind );
 				$kindbase = $base . '_' . $slug;
-				$csv_path = trailingslashit( $folder ) . $kindbase . '.csv';
-				$xml_path = trailingslashit( $folder ) . $kindbase . '.xml';
+				$csv_path = trailingslashit( $staging ) . $kindbase . '.csv';
+				$xml_path = trailingslashit( $staging ) . $kindbase . '.xml';
 
 				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- $csv_path is a plugin-generated local archive path under wp_upload_dir().
 				$csv_handle = self::csv_io( static fn() => fopen( $csv_path, 'w' ) );
@@ -1262,17 +1305,19 @@ final class SCHR_Exporter {
 				$csv_ok = $closed && $csv_ok;
 				$xml_ok = self::write_xml_to_file( $xml_path, $kind );
 
-				if ( ! $csv_ok || ! $xml_ok ) {
+				if ( ! $csv_ok || ! $xml_ok || ! self::validate_candidate( $csv_path, $xml_path, $kind, $fingerprints[ $kind ] ) ) {
 					self::safe_unlink_snapshot( $csv_path );
 					self::safe_unlink_snapshot( $xml_path );
 					self::cleanup_partial_snapshot_files( $snapshot );
 					return new WP_Error( 'schr_write', SCHR_I18n::text( static fn() => __( 'Could not write the CSV/XML files.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
 				}
 
-				$snapshot[ $kind . '_csv_url' ]  = trailingslashit( $upload['baseurl'] ) . $rel . rawurlencode( $kindbase ) . '.csv';
-				$snapshot[ $kind . '_xml_url' ]  = trailingslashit( $upload['baseurl'] ) . $rel . rawurlencode( $kindbase ) . '.xml';
-				$snapshot[ $kind . '_csv_path' ] = $csv_path;
-				$snapshot[ $kind . '_xml_path' ] = $xml_path;
+				$snapshot[ $kind . '_csv_url' ]    = trailingslashit( $upload['baseurl'] ) . $rel . rawurlencode( $kindbase ) . '.csv';
+				$snapshot[ $kind . '_xml_url' ]    = trailingslashit( $upload['baseurl'] ) . $rel . rawurlencode( $kindbase ) . '.xml';
+				$snapshot[ $kind . '_csv_path' ]   = trailingslashit( $published ) . basename( $csv_path );
+				$snapshot[ $kind . '_csv_sha256' ] = hash_file( 'sha256', $csv_path );
+				$snapshot[ $kind . '_xml_path' ]   = trailingslashit( $published ) . basename( $xml_path );
+				$snapshot[ $kind . '_xml_sha256' ] = hash_file( 'sha256', $xml_path );
 			}
 
 			// Compatibility aliases are safe only when the catalog contains a
@@ -1289,11 +1334,28 @@ final class SCHR_Exporter {
 				$snapshot['xml_path'] = $snapshot['service_xml_path'];
 			}
 
-			update_option( 'schr_storage_number', $seq, false );
-			$snapshots[] = $snapshot;
+			// A unique directory rename publishes the whole completed pair at once.
+			if ( self::read_feed_epoch() !== $epoch ) {
+				return new WP_Error( 'schr_snapshot_changed' );
+			}
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Same-filesystem directory rename provides atomic visibility; WP_Filesystem::move may copy recursively.
+			if ( ! self::csv_io( static fn() => rename( $staging, $published ) ) ) {
+				return new WP_Error( 'schr_snapshot_publish' );
+			}
+			$staging                  = '';
+			$snapshot['completed_at'] = time();
+			$snapshots[]              = $snapshot;
 			update_option( 'schr_snapshots', $snapshots, false );
-			self::cleanup_old_snapshots_locked();
+			wp_cache_delete( 'schr_snapshots', 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+			if ( get_option( 'schr_snapshots' ) !== $snapshots ) {
+				return new WP_Error( 'schr_index_commit' );
+			}
+			$committed = true;
+			self::save_publish_receipt( $snapshot, $epoch );
+			update_option( 'schr_storage_number', $seq, false );
 			update_option( 'schr_last_snapshot', $snapshot, false );
+			self::cleanup_old_snapshots_locked();
 
 			// A successfully archived current state makes any still-pending
 			// save-triggered snapshot redundant.
@@ -1301,6 +1363,22 @@ final class SCHR_Exporter {
 
 			return $snapshot;
 		} finally {
+			self::remove_candidate( $staging );
+			if ( ! $committed ) {
+				// update_option() callbacks can throw after the database write.
+				// Never delete a directory which the authoritative index owns.
+				wp_cache_delete( 'schr_snapshots', 'options' );
+				wp_cache_delete( 'alloptions', 'options' );
+				$owned = false;
+				foreach ( (array) get_option( 'schr_snapshots', array() ) as $entry ) {
+					foreach ( array( 'product_csv_path', 'service_csv_path' ) as $key ) {
+						$owned = $owned || ( '' !== $published && dirname( (string) ( $entry[ $key ] ?? '' ) ) === $published );
+					}
+				}
+				if ( ! $owned ) {
+					self::remove_candidate( $published );
+				}
+			}
 			self::release_snapshot_lock( $owner );
 		}
 	}
@@ -1416,6 +1494,194 @@ final class SCHR_Exporter {
 	}
 
 	/**
+	 * Checks a completed pair, including its stored integrity hashes.
+	 *
+	 * @param array  $snapshot Authoritative entry.
+	 * @param string $kind Item kind.
+	 * @return bool
+	 */
+	private static function snapshot_files_valid( array $snapshot, string $kind ): bool {
+		if ( empty( $snapshot[ $kind . '_csv_path' ] ) && ! empty( $snapshot[ $kind . '_count' ] ) ) {
+			foreach ( array_reverse( (array) get_option( 'schr_snapshots', array() ) ) as $entry ) {
+				if ( ! empty( $entry[ $kind . '_csv_path' ] ) ) {
+					if ( ( $snapshot[ $kind . '_fingerprint' ] ?? '' ) !== ( $entry[ $kind . '_fingerprint' ] ?? '' ) ) {
+						return false;
+					}
+					$snapshot = $entry;
+					break;
+				}
+			}
+		}
+		foreach ( array( 'csv', 'xml' ) as $format ) {
+			$path = (string) ( $snapshot[ $kind . '_' . $format . '_path' ] ?? '' );
+			if ( '' === $path && empty( $snapshot[ ( 'product' === $kind ? 'service' : 'product' ) . '_count' ] ) ) {
+				$path = (string) ( $snapshot[ $format . '_path' ] ?? '' );
+			}
+			if ( '' === $path || is_link( $path ) || ! is_readable( $path ) || ! is_file( $path ) || filesize( $path ) < 1 ) {
+				return false;
+			}
+			$hash = (string) ( $snapshot[ $kind . '_' . $format . '_sha256' ] ?? '' );
+			if ( '' !== $hash && hash_file( 'sha256', $path ) !== $hash ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Cheap verification: confirmed index, same mutation epoch/day, valid files.
+	 *
+	 * @return array Empty when reconciliation is required.
+	 */
+	public static function confirmed_current(): array {
+		$epoch = self::feed_state();
+		if ( is_wp_error( $epoch ) ) {
+			return array();
+		}
+		wp_cache_delete( 'schr_snapshots', 'options' );
+		$snapshots = (array) get_option( 'schr_snapshots', array() );
+		$last      = $snapshots ? end( $snapshots ) : array();
+		if ( get_option( 'schr_last_snapshot', array() ) !== $last ) {
+			return array();
+		}
+		$receipt         = (array) get_option( 'schr_publish_receipt', array() );
+		$receipt_matches = ( $receipt['epoch'] ?? '' ) === $epoch && (int) ( $receipt['archive_id'] ?? 0 ) === (int) ( $last['sequence'] ?? 0 );
+		if ( ! is_array( $last ) || ( ( $last['feed_epoch'] ?? '' ) !== $epoch && ! $receipt_matches ) ) {
+			return array();
+		}
+		$today = wp_date( 'Y-m-d', time(), wp_timezone() );
+		foreach ( array( 'product', 'service' ) as $kind ) {
+			if ( empty( $last[ $kind . '_count' ] ) ) {
+				continue;
+			}
+			$state = self::last_kind_state( $snapshots, $kind );
+			// A split entry can carry an unchanged kind with no newly written path.
+			if ( empty( $state[ $kind . '_csv_path' ] ) ) {
+				foreach ( array_reverse( $snapshots ) as $entry ) {
+					if ( ! empty( $entry[ $kind . '_csv_path' ] ) ) {
+						$state = $entry;
+						break;
+					}
+				}
+			}
+			if ( ! self::snapshot_files_valid( $state, $kind ) || ( 'product' === $kind && wp_date( 'Y-m-d', (int) $state['timestamp'], wp_timezone() ) !== $today ) ) {
+				return array();
+			}
+		}
+		return $last;
+	}
+
+	/**
+	 * Records a confirmed unchanged state without altering archive metadata.
+	 *
+	 * @param array  $snapshot Last authoritative entry.
+	 * @param string $epoch Mutation epoch examined under the snapshot lock.
+	 */
+	private static function save_publish_receipt( array $snapshot, string $epoch ): void {
+		if ( self::read_feed_epoch() !== $epoch ) {
+			return;
+		}
+		update_option(
+			'schr_publish_receipt',
+			array(
+				'epoch'      => $epoch,
+				'archive_id' => (int) ( $snapshot['sequence'] ?? 0 ),
+			),
+			false
+		);
+	}
+
+	/**
+	 * Validates candidate CSV and XML against the same canonical row fingerprint.
+	 *
+	 * @param string $csv CSV candidate.
+	 * @param string $xml XML candidate.
+	 * @param string $kind Item kind.
+	 * @param string $expected Current public fingerprint.
+	 * @return bool
+	 */
+	private static function validate_candidate( string $csv, string $xml, string $kind, string $expected ): bool {
+		if ( ! class_exists( 'XMLReader' ) || ! is_readable( $csv ) || ! is_readable( $xml ) ) {
+			return false;
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Canonical validation requires a local CSV resource.
+		$fh = self::csv_io( static fn() => fopen( $csv, 'r' ) );
+		if ( ! $fh ) {
+			return false;
+		}
+		$reader = new XMLReader();
+		$errors = libxml_use_internal_errors( true );
+		try {
+			$ctx = hash_init( 'sha256' );
+			hash_update( $ctx, $kind . "\n" );
+			fgetcsv( $fh, 0, ';' );
+			$text_indices = 'service' === $kind ? array( 0, 2, 3 ) : array( 0, 1, 2, 3, 6, 7, 9, 10 );
+			while ( true ) {
+				$row = fgetcsv( $fh, 0, ';' );
+				if ( false === $row ) {
+					break;
+				}
+				foreach ( $text_indices as $index ) {
+					$row[ $index ] = self::csv_safe_text_cell( (string) ( $row[ $index ] ?? '' ), true );
+				}
+				$values = array_map( 'strval', $row );
+				hash_update( $ctx, (string) wp_json_encode( $values, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n" );
+			}
+			if ( hash_final( $ctx ) !== $expected || ! $reader->open( $xml, null, LIBXML_NONET ) ) {
+				return false;
+			}
+			$ctx = hash_init( 'sha256' );
+			hash_update( $ctx, $kind . "\n" );
+			$values = array();
+			$root   = false;
+			while ( $reader->read() ) {
+				// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native XMLReader property name.
+				$node_type = $reader->nodeType;
+				if ( XMLReader::DOC_TYPE === $node_type ) {
+					return false;
+				}
+				if ( XMLReader::ELEMENT === $node_type && 0 === $reader->depth ) {
+					$root = 'cjenik' === $reader->name && self::kind_slug( $kind ) === $reader->getAttribute( 'tip' );
+				} elseif ( XMLReader::ELEMENT === $node_type && 2 === $reader->depth ) {
+					$values[] = $reader->readString();
+				} elseif ( XMLReader::END_ELEMENT === $node_type && 1 === $reader->depth ) {
+					hash_update( $ctx, (string) wp_json_encode( $values, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n" );
+					$values = array();
+				}
+			}
+			return $root && ! libxml_get_errors() && hash_final( $ctx ) === $expected;
+		} finally {
+			$reader->close();
+			libxml_clear_errors();
+			libxml_use_internal_errors( $errors );
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the local CSV validation resource.
+			fclose( $fh );
+		}
+	}
+
+	/**
+	 * Removes only this operation's generated candidate/publish directory.
+	 *
+	 * @param string $directory Unique generated directory; never a user path.
+	 */
+	private static function remove_candidate( string $directory ): void {
+		if ( '' === $directory || ! is_dir( $directory ) || is_link( $directory ) || ! preg_match( '/^(?:\.candidate-|snapshot-)[a-z0-9-]+$/', basename( $directory ) ) ) {
+			return;
+		}
+		$upload = wp_upload_dir();
+		$root   = realpath( trailingslashit( $upload['basedir'] ) . 'sidrena-cijena-hr' );
+		$real   = realpath( $directory );
+		if ( ! $root || ! $real || ! str_starts_with( wp_normalize_path( $real ), trailingslashit( wp_normalize_path( $root ) ) ) ) {
+			return;
+		}
+		foreach ( (array) glob( trailingslashit( $real ) . '*' ) as $path ) {
+			self::safe_unlink_snapshot( $path );
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Only remove the verified, now-empty directory owned by this operation.
+		self::csv_io( static fn() => rmdir( $real ) );
+	}
+
+	/**
 	 * Finds the last recorded state, including explicit zero counts.
 	 *
 	 * @param array  $snapshots Archive index in insertion order.
@@ -1516,19 +1782,28 @@ final class SCHR_Exporter {
 		$snapshots = get_option( 'schr_snapshots', array() );
 		$snapshots = is_array( $snapshots ) ? $snapshots : array();
 		$keep      = array();
+		$expired   = array();
 
 		foreach ( $snapshots as $snapshot ) {
 			if ( empty( $snapshot['timestamp'] ) || (int) $snapshot['timestamp'] >= $cutoff ) {
 				$keep[] = $snapshot;
 				continue;
 			}
+			$expired[] = $snapshot;
+		}
+		update_option( 'schr_snapshots', $keep, false );
+		wp_cache_delete( 'schr_snapshots', 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
+		if ( get_option( 'schr_snapshots' ) !== $keep ) {
+			return;
+		}
+		foreach ( $expired as $snapshot ) {
 			foreach ( array( 'csv_path', 'xml_path', 'product_csv_path', 'product_xml_path', 'service_csv_path', 'service_xml_path' ) as $key ) {
 				if ( ! empty( $snapshot[ $key ] ) ) {
 					self::safe_unlink_snapshot( (string) $snapshot[ $key ] );
 				}
 			}
 		}
-		update_option( 'schr_snapshots', $keep, false );
 	}
 
 	/**
@@ -1537,6 +1812,7 @@ final class SCHR_Exporter {
 	 * @return string|false Unique owner token, or false when unavailable.
 	 */
 	private static function acquire_snapshot_lock(): string|false {
+		self::$snapshot_lock_error = '';
 		if ( is_resource( self::$snapshot_lock_handle ) ) {
 			return false;
 		}
@@ -1545,11 +1821,17 @@ final class SCHR_Exporter {
 		try {
 			$upload = wp_upload_dir();
 			if ( ! empty( $upload['error'] ) ) {
+				self::$snapshot_lock_error = 'schr_upload_dir';
 				return false;
 			}
 			$root   = trailingslashit( $upload['basedir'] ) . 'sidrena-cijena-hr';
 			$folder = $root . '/snapshot-control';
+			if ( is_link( $root ) || is_link( $folder ) ) {
+				self::$snapshot_lock_error = 'schr_lock_symlink';
+				return false;
+			}
 			if ( ! self::csv_io( static fn() => wp_mkdir_p( $folder ) ) ) {
+				self::$snapshot_lock_error = 'schr_lock_directory';
 				return false;
 			}
 			self::csv_io( static fn() => self::protect_directory( $root ) );
@@ -1557,7 +1839,11 @@ final class SCHR_Exporter {
 			// Never truncate, replace or unlink the mutex inode, even after release.
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- A native local resource is required for a process-lifetime flock; WP_Filesystem has no equivalent.
 			$handle = self::csv_io( static fn() => fopen( $folder . '/generation.lock', 'c+b' ) );
-			if ( ! is_resource( $handle ) || ! self::csv_io( static fn() => flock( $handle, LOCK_EX | LOCK_NB ) ) ) {
+			if ( ! is_resource( $handle ) ) {
+				self::$snapshot_lock_error = 'schr_lock_open';
+				return false;
+			}
+			if ( ! self::csv_io( static fn() => flock( $handle, LOCK_EX | LOCK_NB ) ) ) {
 				return false;
 			}
 			$owner = wp_generate_uuid4();
@@ -1570,6 +1856,7 @@ final class SCHR_Exporter {
 			$retained                   = true;
 			return $owner;
 		} catch ( Throwable $error ) {
+			self::$snapshot_lock_error = 'schr_lock_setup';
 			self::log_csv_diagnostic( 'Snapshot mutex could not be acquired.' );
 			return false;
 		} finally {

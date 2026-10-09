@@ -32,6 +32,9 @@ final class SCHR_CLI {
 		if ( is_wp_error( $result ) ) {
 			WP_CLI::error( $result->get_error_message() ); }
 		if ( ! empty( $result['skipped'] ) ) {
+			if ( 'busy' === ( $result['reason'] ?? '' ) ) {
+				WP_CLI::error( SCHR_I18n::text( static fn() => __( 'Snapshot generation is busy. Try again after the active operation completes.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
+			}
 			WP_CLI::success( SCHR_I18n::text( static fn() => __( 'No changes; no duplicate was added to the archive.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
 			return;
 		}

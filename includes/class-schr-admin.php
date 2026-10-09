@@ -439,8 +439,13 @@ final class SCHR_Admin {
 			self::status_row( SCHR_I18n::text( static fn() => __( 'Automatic snapshot', 'web-studio-sime-sidrena-cijena-hr' ) ), true, SCHR_I18n::text( static fn() => __( 'Disabled in settings', 'web-studio-sime-sidrena-cijena-hr' ) ) );
 		}
 		self::status_row( SCHR_I18n::text( static fn() => __( 'Latest snapshot', 'web-studio-sime-sidrena-cijena-hr' ) ), ! empty( $last['timestamp'] ), $last_label );
+		$marker    = (array) get_option( 'schr_execution_marker', array() );
+		$completed = (int) ( $marker['last_completed_at'] ?? 0 );
+		$result    = (string) ( $marker['last_result'] ?? '' );
+		$execution = $completed ? wp_date( 'd.m.Y. H:i:s', $completed, wp_timezone() ) . ' · ' . $result . ' · ' . (string) ( $marker['trigger'] ?? '' ) : SCHR_I18n::text( static fn() => __( 'Unknown: no automatic callback has completed yet.', 'web-studio-sime-sidrena-cijena-hr' ) );
+		self::status_row( SCHR_I18n::text( static fn() => __( 'Last automatic execution', 'web-studio-sime-sidrena-cijena-hr' ) ), $completed > 0 && in_array( $result, array( 'success', 'unchanged', 'already_current' ), true ), $execution );
 		if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-			self::status_row( 'WP-Cron', false, SCHR_I18n::text( static fn() => __( 'WordPress cron is disabled. A server cron must be configured for automatic publishing.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
+			echo '<p>' . esc_html( SCHR_I18n::text( static fn() => __( 'Visitor-triggered WP-Cron is disabled. An external runner is required; this setting alone does not prove whether server cron works. The execution record shows completed callbacks.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
 		}
 		$tz_warning = SCHR_Plugin::timezone_warning();
 		self::status_row( SCHR_I18n::text( static fn() => __( 'Time zone', 'web-studio-sime-sidrena-cijena-hr' ) ), '' === $tz_warning, SCHR_Plugin::site_timezone_label() );
@@ -618,7 +623,8 @@ final class SCHR_Admin {
 		);
 		self::toggle( 'generate_on_product_save', SCHR_I18n::text( static fn() => __( 'Snapshot after item change', 'web-studio-sime-sidrena-cijena-hr' ) ), $settings['generate_on_product_save'], SCHR_I18n::text( static fn() => __( 'Schedules a check about 60 seconds after a change. If the public price list is identical to the latest saved state, a duplicate is not stored.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
 		self::toggle( 'daily_snapshot_enabled', SCHR_I18n::text( static fn() => __( 'Daily automatic snapshot', 'web-studio-sime-sidrena-cijena-hr' ) ), $settings['daily_snapshot_enabled'], SCHR_I18n::text( static fn() => __( 'At most one unchanged saved state per day is kept for products; additional identical states are skipped. For stable exact timing, server cron/WP-CLI is recommended.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
-		self::text_field( SCHR_I18n::text( static fn() => __( 'Daily snapshot time', 'web-studio-sime-sidrena-cijena-hr' ) ), 'snapshot_time', $settings['snapshot_time'], 'time' );
+		self::hidden( 'snapshot_time', $settings['snapshot_time'] );
+		echo '<p>' . esc_html( SCHR_I18n::text( static fn() => __( 'Morning reconciliation: 06:30, 07:00, 07:30 and 07:50 in the WordPress time zone. The previous time setting is retained for compatibility. For reliable timing, run server cron every minute.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
 		self::text_field( SCHR_I18n::text( static fn() => __( 'Archive retention (days)', 'web-studio-sime-sidrena-cijena-hr' ) ), 'retention_days', (string) $settings['retention_days'], 'number', SCHR_I18n::text( static fn() => __( 'Minimum 30 days.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
 		echo '<p><button class="button button-primary">' . esc_html( SCHR_I18n::text( static fn() => __( 'Save price-list settings', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</button></p></form></section>';
 

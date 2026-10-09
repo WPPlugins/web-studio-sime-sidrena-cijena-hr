@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Web Studio Šime – Sidrena cijena HR for WooCommerce
  * Description: Manage anchor and reference prices, safely import/export historical prices, and publish CSV/XML price lists for WooCommerce.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author:      Web Studio Šime
  * Author URI:  https://webstudiosime.hr/
  * Text Domain: web-studio-sime-sidrena-cijena-hr
@@ -11,7 +11,7 @@
  * Requires PHP: 8.0
  * Requires Plugins: woocommerce
  * WC requires at least: 8.0
- * WC tested up to: 11.1
+ * WC tested up to: 11.2
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SCHR_VERSION', '1.0.2' );
+define( 'SCHR_VERSION', '1.0.3' );
 define( 'SCHR_FILE', __FILE__ );
 define( 'SCHR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SCHR_URL', plugin_dir_url( __FILE__ ) );
@@ -34,6 +34,7 @@ require_once SCHR_DIR . 'includes/class-schr-price-history.php';
 require_once SCHR_DIR . 'includes/class-schr-product-fields.php';
 require_once SCHR_DIR . 'includes/class-schr-frontend.php';
 require_once SCHR_DIR . 'includes/class-schr-exporter.php';
+require_once SCHR_DIR . 'includes/class-schr-scheduler.php';
 require_once SCHR_DIR . 'includes/class-schr-rest.php';
 require_once SCHR_DIR . 'includes/class-schr-public-catalog.php';
 require_once SCHR_DIR . 'includes/class-schr-bulk.php';

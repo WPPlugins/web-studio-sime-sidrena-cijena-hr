@@ -317,12 +317,15 @@ final class SCHR_Public_Catalog {
 				<div class="schr-public-card"><h2><?php echo esc_html( SCHR_I18n::text( static fn() => __( 'No items', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></h2><p><?php echo esc_html( SCHR_I18n::text( static fn() => __( 'There are currently no products or services within the public digital price list scope.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></p></div>
 			<?php else : ?>
 				<div class="schr-public-catalog-grid">
+					<div class="schr-public-current-cards">
 					<?php if ( $counts['product'] > 0 ) : ?>
 						<?php echo self::current_kind_card( 'product', $settings, is_array( $last ) ? $last : array(), (int) $counts['product'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php endif; ?>
 					<?php if ( $counts['service'] > 0 ) : ?>
 						<?php echo self::current_kind_card( 'service', $settings, is_array( $last ) ? $last : array(), (int) $counts['service'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php endif; ?>
+					</div>
+					<?php echo self::live_card( $counts ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			<?php endif; ?>
 
@@ -353,16 +356,15 @@ final class SCHR_Public_Catalog {
 		$is_service       = 'service' === $kind;
 		$label            = $is_service ? SCHR_I18n::text( static fn() => __( 'Service price list', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) : SCHR_I18n::text( static fn() => __( 'Product price list', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
 		$slug             = $is_service ? 'usluge' : 'proizvodi';
-		$csv_key          = $kind . '_csv_url';
-		$xml_key          = $kind . '_xml_url';
 		$realtime_csv_url = home_url( '/sidrena-cijena-hr/' . $slug . '.csv' );
 		$realtime_xml_url = home_url( '/sidrena-cijena-hr/' . $slug . '.xml' );
-		$csv_url          = ! empty( $last[ $csv_key ] ) ? (string) $last[ $csv_key ] : $realtime_csv_url;
-		$xml_url          = ! empty( $last[ $xml_key ] ) ? (string) $last[ $xml_key ] : $realtime_xml_url;
+		$csv_url          = add_query_arg( 'schr_download', '1', $realtime_csv_url );
+		$xml_url          = add_query_arg( 'schr_download', '1', $realtime_xml_url );
 
 		ob_start();
 		?>
 		<div class="schr-public-card schr-public-kind-card is-<?php echo esc_attr( $slug ); ?>">
+			<p class="schr-public-status"><span class="schr-public-badge is-live"><?php echo esc_html( SCHR_I18n::text( static fn() => __( 'Live', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></span></p>
 			<div class="schr-public-card-head">
 				<div>
 					<h2><?php echo esc_html( $label ); ?></h2>
@@ -387,6 +389,59 @@ final class SCHR_Public_Catalog {
 	}
 
 	/**
+	 * Lists existing current feeds without introducing new API routes.
+	 *
+	 * @param array $counts Public item counts by kind.
+	 * @return string Escaped card markup.
+	 */
+	private static function live_card( array $counts ): string {
+		ob_start();
+		?>
+		<aside class="schr-public-card schr-public-live" aria-labelledby="schr-public-live-title">
+			<div class="schr-public-card-head">
+				<h2 id="schr-public-live-title"><?php echo esc_html( SCHR_I18n::text( static fn() => __( 'Automated retrieval', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></h2>
+				<span class="schr-public-badge is-live"><?php echo esc_html( SCHR_I18n::text( static fn() => __( 'Live', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></span>
+			</div>
+			<p><?php echo esc_html( SCHR_I18n::text( static fn() => __( 'Current data is available to software tools in real time.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></p>
+			<?php
+			foreach ( array(
+				'product' => 'proizvodi',
+				'service' => 'usluge',
+			) as $kind => $slug ) :
+				?>
+					<?php
+					if ( empty( $counts[ $kind ] ) ) {
+						continue; }
+					?>
+				<h3><?php echo esc_html( 'product' === $kind ? SCHR_I18n::text( static fn() => __( 'Products', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) : SCHR_I18n::text( static fn() => __( 'Services', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></h3>
+					<?php
+					foreach ( array(
+						'CSV'      => home_url( '/sidrena-cijena-hr/' . $slug . '.csv' ),
+						'XML'      => home_url( '/sidrena-cijena-hr/' . $slug . '.xml' ),
+						'JSON API' => rest_url( 'sidrena-cijena-hr/v1/cjenik/' . $slug ),
+					) as $label => $url ) {
+						echo self::live_url_row( $label, $url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					}
+					?>
+			<?php endforeach; ?>
+			<?php echo self::live_url_row( 'Manifest', rest_url( 'sidrena-cijena-hr/v1/manifest' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</aside>
+		<?php
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Renders a labelled, readable endpoint and its matching action.
+	 *
+	 * @param string $label Endpoint format.
+	 * @param string $url   Existing public endpoint.
+	 * @return string Escaped row markup.
+	 */
+	private static function live_url_row( string $label, string $url ): string {
+		return '<div class="schr-public-live-row"><strong>' . esc_html( $label ) . '</strong><code>' . esc_html( $url ) . '</code><a href="' . esc_url( $url ) . '">' . esc_html( SCHR_I18n::text( static fn() => __( 'Open', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ) . '</a></div>';
+	}
+
+	/**
 	 * Builds the public archive table.
 	 *
 	 * @param int $days Number of archive days to display.
@@ -408,6 +463,7 @@ final class SCHR_Public_Catalog {
 		ob_start();
 		?>
 		<div class="schr-public-card schr-public-archive">
+			<p class="schr-public-status"><span class="schr-public-badge"><?php echo esc_html( SCHR_I18n::text( static fn() => __( 'Archive', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></span></p>
 			<div class="schr-public-card-head">
 				<div>
 					<h2><?php echo esc_html( SCHR_I18n::text( static fn() => __( 'Price-list archive', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></h2>

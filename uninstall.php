@@ -16,10 +16,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 ( static function () {
 	global $wpdb;
 
-	foreach ( array( 'schr_daily_snapshot', 'schr_queued_snapshot', 'schr_seed_price_history' ) as $hook ) {
-		wp_clear_scheduled_hook( $hook );
+	foreach ( array( 'schr_daily_snapshot', 'schr_verify_snapshot', 'schr_retry_snapshot', 'schr_queued_snapshot', 'schr_seed_price_history' ) as $hook ) {
+		wp_unschedule_hook( $hook );
 	}
-	foreach ( array( 'schr_rewrite_version', 'schr_public_cache_version', 'schr_feed_epoch', 'schr_onboarding_draft', 'schr_snapshot_generation_lock' ) as $key ) {
+	foreach ( array( 'schr_rewrite_version', 'schr_public_cache_version', 'schr_feed_epoch', 'schr_onboarding_draft', 'schr_snapshot_generation_lock', 'schr_execution_marker', 'schr_retry_state', 'schr_publish_receipt' ) as $key ) {
 		delete_option( $key );
 	}
 

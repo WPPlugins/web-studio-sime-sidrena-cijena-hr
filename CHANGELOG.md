@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3
+- Digitalni cjenik ima zasebnu Live karticu s postojećim CSV/XML, JSON API i Manifest URL-ovima, uz jasno označenu povijesnu arhivu.
+- Jutarnja pohrana u 06:30 i provjere u 07:00, 07:30 i 07:50 prema vremenskoj zoni WordPressa; ograničeni ponovni pokušaji nakon pogreške ili zauzetog zaključavanja.
+- Provjeren upis arhivskog indeksa, validacija CSV/XML para i objava dovršenih datoteka prije potvrde uspjeha. Prethodna valjana arhiva ostaje dostupna nakon neuspjele pohrane.
+- Operativni zapis stvarnih izvršenja odvojen je od zakazanih događaja. Glavni gumbi digitalnog cjenika otvaraju aktualne feedove, arhiva povijesne datoteke.
+- Uklonjen dvostruki sidreni blok pri uzastopnim WooCommerce filtrima cijene pretplate; period naplate ostaje uz aktualnu cijenu.
+- Promjene u jutarnjem razdoblju odmah signaliziraju pohranu. Stvarno izvršenje ovisi o dostupnom WordPress/server cron pokretaču.
+
 ## 1.0.2
 - WordPress.org review fix: uklonjen je generički URI zapis XML-a preko `XMLWriter::openURI()` / `fopen()`. XML se sada generira u memoriji, a lokalni cache i snapshot XML zapisuju se kroz WordPress Filesystem API.
 

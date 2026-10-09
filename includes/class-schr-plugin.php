@@ -41,6 +41,7 @@ final class SCHR_Plugin {
 		SCHR_Product_Fields::init();
 		SCHR_Frontend::init();
 		SCHR_Exporter::init();
+		SCHR_Scheduler::init();
 		SCHR_REST::init();
 		SCHR_Public_Catalog::init();
 		add_action( 'init', array( __CLASS__, 'maybe_flush_rewrite_rules' ), 99 );
@@ -185,7 +186,7 @@ final class SCHR_Plugin {
 
 		update_option( 'schr_settings', $settings, false );
 		update_option( 'schr_db_version', SCHR_VERSION, false );
-		self::schedule_next_daily_snapshot();
+		self::reschedule_daily_snapshot();
 	}
 
 	/**
@@ -224,7 +225,7 @@ final class SCHR_Plugin {
 	 * Clears scheduled plugin events and refreshes rewrite rules on deactivation.
 	 */
 	public static function deactivate(): void {
-		wp_clear_scheduled_hook( 'schr_daily_snapshot' );
+		SCHR_Scheduler::clear();
 		wp_clear_scheduled_hook( 'schr_queued_snapshot' );
 		wp_clear_scheduled_hook( 'schr_seed_price_history' );
 		flush_rewrite_rules( false );
@@ -234,28 +235,12 @@ final class SCHR_Plugin {
 	 * Clears and schedules the next daily snapshot according to current settings.
 	 */
 	public static function reschedule_daily_snapshot(): void {
-		wp_clear_scheduled_hook( 'schr_daily_snapshot' );
-		$settings = self::get_settings();
-		if ( 'yes' !== $settings['daily_snapshot_enabled'] ) {
-			return;
-		}
-		list( $hour, $minute ) = self::parse_time( (string) $settings['snapshot_time'] );
-		wp_schedule_single_event( self::next_local_timestamp( $hour, $minute ), 'schr_daily_snapshot' );
+		SCHR_Scheduler::reset();
 	}
 
-	/**
-	 * Schedules the next daily snapshot when one is not already scheduled.
-	 */
+	/** Ensures the next redundant morning workflow exists. */
 	public static function schedule_next_daily_snapshot(): void {
-		$settings = self::get_settings();
-		if ( 'yes' !== $settings['daily_snapshot_enabled'] ) {
-			return;
-		}
-		if ( wp_next_scheduled( 'schr_daily_snapshot' ) ) {
-			return;
-		}
-		list( $hour, $minute ) = self::parse_time( (string) $settings['snapshot_time'] );
-		wp_schedule_single_event( self::next_local_timestamp( $hour, $minute ), 'schr_daily_snapshot' );
+		SCHR_Scheduler::ensure();
 	}
 
 	/**

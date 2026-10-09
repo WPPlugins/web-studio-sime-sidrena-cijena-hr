@@ -4,6 +4,12 @@
 
 Plugin sprema zasebnu povijesnu sidrenu cijenu po WooCommerce stavci, prikazuje je uz aktualnu cijenu, validira osnovne podatke te generira odvojene javne CSV/XML cjenike proizvoda i usluga te arhivu snapshotova.
 
+## Automatika od 1.0.3
+
+Primarna pohrana zakazana je u 06:30, a provjere u 07:00, 07:30 i 07:50 prema vremenskoj zoni WordPressa. Provjere potvrđuju trenutačno stanje i valjanost datoteka; sam zakazani događaj nije dokaz izvršenja. Nakon pogreške slijedi najviše šest ponovnih pokušaja po danu i verziji kataloga. Gumbi CSV/XML u glavnom digitalnom cjeniku daju aktualne podatke; datoteke u arhivi predstavljaju stanje u trenutku pohrane.
+
+Za pouzdano izvršenje bez posjeta postavite server cron koji često pokreće WordPress cron. Isključeni WP-Cron može biti opravdan kada ga zamjenjuje server cron. Ako hosting ne pokreće PHP, dodatak ne može izvršiti pohranu; provjerite zapis zadnjeg stvarnog izvršenja nakon oporavka. XML validacija zahtijeva proširenje XMLReader. Podaci i postojeći arhivski URL-ovi ostaju sačuvani pri nadogradnji.
+
 ## Važna logika sidrene cijene
 
 Prema Odluci NN 101/2026, za opći režim dodatna/sidrena cijena je cijena bez posebnog oblika prodaje koja je vrijedila 10. rujna 2026. To nije mjesečna ili pomična referenca. Aktualna cijena može se mijenjati, a sidrena ostaje spremljena povijesna vrijednost dok se propis ne izmijeni ili ukine.

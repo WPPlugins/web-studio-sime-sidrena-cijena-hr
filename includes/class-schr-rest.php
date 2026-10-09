@@ -118,6 +118,7 @@ final class SCHR_REST {
 	public static function query_vars( array $vars ): array {
 		$vars[] = 'schr_feed_kind';
 		$vars[] = 'schr_feed_format';
+		$vars[] = 'schr_download';
 		$vars[] = 'schr_legacy_feed';
 		return $vars;
 	}
@@ -137,8 +138,9 @@ final class SCHR_REST {
 			return;
 		}
 
-		$kind = 'usluge' === $kind_slug ? 'service' : 'product';
-		self::serve_kind_feed( $kind, $format );
+		$kind     = 'usluge' === $kind_slug ? 'service' : 'product';
+		$download = get_query_var( 'schr_download' );
+		self::serve_kind_feed( $kind, $format, '1' === $download );
 	}
 
 	/**
@@ -176,8 +178,9 @@ final class SCHR_REST {
 	 *
 	 * @param string $kind   Item kind.
 	 * @param string $format Requested feed format.
+	 * @param bool   $download Whether to download the current feed as an attachment.
 	 */
-	private static function serve_kind_feed( string $kind, string $format ): void {
+	private static function serve_kind_feed( string $kind, string $format, bool $download = false ): void {
 		if ( ! SCHR_Plugin::file_naming_complete() ) {
 			status_header( 503 );
 			nocache_headers();
@@ -201,7 +204,7 @@ final class SCHR_REST {
 
 		if ( 'csv' === $format ) {
 			header( 'Content-Type: text/csv; charset=UTF-8' );
-			header( 'Content-Disposition: inline; filename="' . sanitize_file_name( SCHR_Exporter::public_filename( 'csv', $kind ) ) . '"' );
+			header( 'Content-Disposition: ' . ( $download ? 'attachment' : 'inline' ) . '; filename="' . sanitize_file_name( SCHR_Exporter::public_filename( 'csv', $kind ) ) . '"' );
 			if ( true !== SCHR_Exporter::stream_cached_feed( 'csv', $kind ) ) {
 				if ( ! headers_sent() ) {
 					status_header( 503 );
@@ -211,7 +214,7 @@ final class SCHR_REST {
 		}
 
 		header( 'Content-Type: application/xml; charset=UTF-8' );
-		header( 'Content-Disposition: inline; filename="' . sanitize_file_name( SCHR_Exporter::public_filename( 'xml', $kind ) ) . '"' );
+			header( 'Content-Disposition: ' . ( $download ? 'attachment' : 'inline' ) . '; filename="' . sanitize_file_name( SCHR_Exporter::public_filename( 'xml', $kind ) ) . '"' );
 		if ( true !== SCHR_Exporter::stream_cached_feed( 'xml', $kind ) && ! headers_sent() ) {
 			status_header( 503 );
 		}

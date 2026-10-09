@@ -56,9 +56,15 @@ final class SCHR_Frontend {
 			return $html;
 		}
 		self::$filtering = true;
-		$anchor_html     = self::anchor_html( $product );
-		self::$filtering = false;
-		return $anchor_html ? $html . $anchor_html : $html;
+		try {
+			$anchor_html = self::anchor_html( $product );
+		} finally {
+			self::$filtering = false;
+		}
+		// Subscription renderers can filter the native amount, append the billing
+		// period and filter again. Relocate only our exact markup to the end of
+		// the completed price; preserve all native price and subscription text.
+		return $anchor_html ? str_replace( $anchor_html, '', $html ) . $anchor_html : $html;
 	}
 
 	/**
