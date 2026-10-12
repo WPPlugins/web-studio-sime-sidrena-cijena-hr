@@ -226,6 +226,8 @@ final class SCHR_Plugin {
 	 */
 	public static function deactivate(): void {
 		SCHR_Scheduler::clear();
+		wp_clear_scheduled_hook( 'schr_prepare_current' );
+		wp_clear_scheduled_hook( 'schr_prepare_history' );
 		wp_clear_scheduled_hook( 'schr_queued_snapshot' );
 		wp_clear_scheduled_hook( 'schr_seed_price_history' );
 		flush_rewrite_rules( false );

@@ -38,9 +38,9 @@ final class SCHR_Dashboard_Widget {
 	 * Renders current validation, catalogue and snapshot status.
 	 */
 	public static function render(): void {
-		$validation    = SCHR_Data::validation_summary();
-		$product_count = SCHR_Data::count_export_items_by_kind( 'product' );
-		$service_count = SCHR_Data::count_export_items_by_kind( 'service' );
+		$validation    = SCHR_Exporter::current_public_summary();
+		$product_count = $validation['product'] ?? null;
+		$service_count = $validation['service'] ?? null;
 		$last          = get_option( 'schr_last_snapshot', array() );
 		$settings      = SCHR_Plugin::get_settings();
 		$next          = wp_next_scheduled( 'schr_daily_snapshot' );
@@ -72,12 +72,15 @@ final class SCHR_Dashboard_Widget {
 
 		echo '<div class="schr-dash">';
 		echo '<div class="schr-dash-brand"><img src="' . esc_url( SCHR_URL . 'assets/admin-brand-icon.png' ) . '" alt=""><div><strong>Sidrena cijena HR</strong><span>v' . esc_html( SCHR_VERSION ) . '</span></div></div>';
-		echo '<p class="schr-dash-lead">' . esc_html( SCHR_I18n::text( static fn() => __( 'Quick overview of anchor-price and public price-list status.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
+		echo '<p class="schr-dash-lead">' . esc_html( SCHR_I18n::text( static fn() => __( 'Current public price-list status for the configured catalog scope.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
+		if ( null === $validation ) {
+			echo '<p>' . esc_html( SCHR_I18n::text( static fn() => __( 'Current price-list preparation is pending. Open the overview to check progress.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
+		}
 		echo '<div class="schr-dash-grid">';
-		self::metric( SCHR_I18n::text( static fn() => __( 'Total items', 'web-studio-sime-sidrena-cijena-hr' ) ), (string) (int) ( $validation['total'] ?? 0 ) );
-		self::metric( SCHR_I18n::text( static fn() => __( 'Ready', 'web-studio-sime-sidrena-cijena-hr' ) ), (string) (int) ( $validation['ready'] ?? 0 ), 'ok' );
-		self::metric( SCHR_I18n::text( static fn() => __( 'Needs review', 'web-studio-sime-sidrena-cijena-hr' ) ), (string) (int) ( $validation['review'] ?? 0 ), (int) ( $validation['review'] ?? 0 ) > 0 ? 'warn' : 'ok' );
-		self::metric( SCHR_I18n::text( static fn() => __( 'Products', 'web-studio-sime-sidrena-cijena-hr' ) ) . ' / ' . SCHR_I18n::text( static fn() => __( 'Services', 'web-studio-sime-sidrena-cijena-hr' ) ), (int) $product_count . ' / ' . (int) $service_count );
+		self::metric( SCHR_I18n::text( static fn() => __( 'Public price-list items', 'web-studio-sime-sidrena-cijena-hr' ) ), null === $validation ? '—' : (string) $validation['total'] );
+		self::metric( SCHR_I18n::text( static fn() => __( 'Ready', 'web-studio-sime-sidrena-cijena-hr' ) ), null === $validation ? '—' : (string) $validation['ready'], null === $validation ? 'warn' : 'ok' );
+		self::metric( SCHR_I18n::text( static fn() => __( 'Needs review', 'web-studio-sime-sidrena-cijena-hr' ) ), null === $validation ? '—' : (string) $validation['review'], null === $validation || $validation['review'] > 0 ? 'warn' : 'ok' );
+		self::metric( SCHR_I18n::text( static fn() => __( 'Products', 'web-studio-sime-sidrena-cijena-hr' ) ) . ' / ' . SCHR_I18n::text( static fn() => __( 'Services', 'web-studio-sime-sidrena-cijena-hr' ) ), null === $validation ? '— / —' : $product_count . ' / ' . $service_count );
 		echo '</div>';
 		echo '<div class="schr-dash-meta"><div><span>' . esc_html( SCHR_I18n::text( static fn() => __( 'Latest snapshot', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</span><strong>' . esc_html( $last_label ) . '</strong></div>';
 		echo '<div><span>' . esc_html( SCHR_I18n::text( static fn() => __( 'Automatic snapshot', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</span><strong>' . esc_html( $auto_label ) . '</strong></div>';

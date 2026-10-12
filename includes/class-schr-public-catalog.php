@@ -270,10 +270,14 @@ final class SCHR_Public_Catalog {
 	 * @return string
 	 */
 	public static function content_html(): string {
+		$prepared = SCHR_Exporter::prepare_current_rows();
+		if ( is_wp_error( $prepared ) ) {
+			return '<section class="schr-public-wrap"><div class="schr-public-card" role="status"><p>' . esc_html( $prepared->get_error_message() ) . '</p></div></section>';
+		}
 		$settings   = SCHR_Plugin::get_settings();
 		$title      = SCHR_I18n::normalize_public_catalog_title( trim( (string) ( $settings['public_catalog_title'] ?? SCHR_I18n::text( static fn() => __( 'Digital price list', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ) ) );
 		$title      = '' !== $title ? $title : SCHR_I18n::text( static fn() => __( 'Digital price list', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
-		$counts     = SCHR_Exporter::kind_counts();
+		$counts     = $prepared['counts'];
 		$row_count  = (int) $counts['product'] + (int) $counts['service'];
 		$last       = get_option( 'schr_last_snapshot', array() );
 		$last_label = SCHR_I18n::text( static fn() => __( 'Not generated yet', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );

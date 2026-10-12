@@ -73,8 +73,10 @@ final class SCHR_Scheduler {
 		$prior   = (array) get_option( 'schr_execution_marker', array() );
 		$result  = new WP_Error( 'schr_unexpected' );
 		try {
-			if ( 'daily' === $trigger ) {
-				SCHR_Price_History::record_all_products();
+			$history = SCHR_Exporter::prepare_history();
+			if ( true !== $history ) {
+				$result = is_wp_error( $history ) ? $history : new WP_Error( 'schr_history_preparing' );
+				return;
 			}
 			$result = SCHR_Exporter::confirmed_current();
 			if ( ! $result ) {

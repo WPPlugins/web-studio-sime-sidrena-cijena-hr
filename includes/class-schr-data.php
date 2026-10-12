@@ -24,6 +24,103 @@ final class SCHR_Data {
 	public const SCAN_BATCH_SIZE        = 100;
 
 	/**
+	 * Prime a bounded batch without constructing all catalog objects.
+	 *
+	 * Woo custom metadata needs meta IDs, which the WP metadata cache omits.
+	 * Raw records are passed through the native data-store filter per object.
+	 *
+	 * @param array $ids Current batch of product identifiers.
+	 * @return array
+	 * @throws RuntimeException When the metadata batch cannot be read.
+	 */
+	private static function prime_export_batch( array $ids ): array {
+		global $wpdb;
+		$ids = array_values( array_filter( array_map( 'absint', $ids ) ) );
+		if ( ! $ids ) {
+			return array();
+		}
+		// A direct Woo metadata save may leave a modern cached product instance stale.
+		// Reload the native object before preserving any metadata changed by its read hooks.
+		$cache_class   = \Automattic\WooCommerce\Internal\Caches\ProductCache::class;
+		$product_cache = class_exists( $cache_class ) ? wc_get_container()->get( $cache_class ) : null;
+		if ( null !== $product_cache ) {
+			foreach ( $ids as $id ) {
+				$product_cache->remove( (int) $id );
+			}
+		}
+		_prime_post_caches( $ids, true, true );
+		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Only literal integer placeholders are assembled; table and all IDs are prepared. Request-local native Woo metadata hydration avoids N+1 reads and stale persistent caches.
+		$records = $wpdb->get_results( $wpdb->prepare( "SELECT post_id,meta_id,meta_key,meta_value FROM %i WHERE post_id IN ($placeholders) ORDER BY meta_id", array_merge( array( $wpdb->postmeta ), $ids ) ) );
+		if ( ! is_array( $records ) ) {
+			throw new RuntimeException( 'schr_metadata_read' );
+		}
+		$out = array();
+		foreach ( (array) $records as $record ) {
+			$out[ (int) $record->post_id ][] = $record;
+		}
+		return $out;
+	}
+
+	/**
+	 * Hydrate through native Woo filtering; custom non-CPT stores read normally.
+	 *
+	 * @param WC_Product|false|null $product Loaded native object.
+	 * @param array                 $records Bounded raw metadata collection.
+	 */
+	private static function hydrate_export_meta( $product, array $records ): void {
+		if ( ! $product instanceof WC_Product || ! isset( $records[ $product->get_id() ] ) ) {
+			return;
+		}
+		$store = $product->get_data_store();
+		if ( ! is_a( $store->get_current_class_name(), 'WC_Product_Data_Store_CPT', true ) ) {
+			return;
+		}
+		// A read hook may already have loaded/changed metadata. Never overwrite it.
+		// This closure only inspects the inherited WC_Data field, without mutation.
+		static $inspect = null;
+		if ( null === $inspect ) {
+			$inspect = Closure::bind(
+				static function ( WC_Data $product_data ): bool {
+					$data = get_object_vars( $product_data );
+					return ! array_key_exists( 'meta_data', $data ) || null !== $data['meta_data'];
+				},
+				null,
+				WC_Data::class
+			);
+		}
+		if ( $inspect( $product ) ) {
+			return;
+		}
+		$product->init_meta_data( $store->filter_raw_meta_data( $product, $records[ $product->get_id() ] ) );
+	}
+
+	/**
+	 * Drop only processed batch cache entries, never flush a site's object cache.
+	 *
+	 * @param array $ids Processed product identifiers.
+	 */
+	private static function release_export_batch( array $ids ): void {
+		$cache_class   = \Automattic\WooCommerce\Internal\Caches\ProductCache::class;
+		$product_cache = class_exists( $cache_class ) ? wc_get_container()->get( $cache_class ) : null;
+		foreach ( $ids as $id ) {
+			if ( null !== $product_cache ) {
+				$product_cache->remove( (int) $id );
+			}
+			wp_cache_delete( (int) $id, 'posts' );
+			wp_cache_delete( (int) $id, 'post_meta' );
+			foreach ( array_unique( array_merge( get_object_taxonomies( 'product' ), get_object_taxonomies( 'product_variation' ) ) ) as $taxonomy ) {
+				$terms = wp_cache_get( (int) $id, $taxonomy . '_relationships' );
+				foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
+					wp_cache_delete( (int) $term_id, 'terms' );
+					wp_cache_delete( (int) $term_id, 'term_meta' );
+				}
+				wp_cache_delete( (int) $id, $taxonomy . '_relationships' );
+			}
+		}
+	}
+
+	/**
 	 * Returns the plugin item type for a WooCommerce product.
 	 *
 	 * @param WC_Product $product WooCommerce product.
@@ -404,9 +501,11 @@ final class SCHR_Data {
 			if ( empty( $ids ) ) {
 				break; }
 			++$pages;
+			$raw_meta = self::prime_export_batch( $ids );
 
 			foreach ( $ids as $id ) {
 				$product = wc_get_product( (int) $id );
+				self::hydrate_export_meta( $product, $raw_meta );
 				if ( ! $product ) {
 					continue; }
 				if ( $product instanceof WC_Product_Variation || $product->is_type( 'variation' ) ) {
@@ -415,6 +514,7 @@ final class SCHR_Data {
 					continue; }
 				++$parents;
 				if ( false === $callback( $product ) ) {
+					self::release_export_batch( $ids );
 					return array(
 						'parents' => $parents,
 						'pages'   => $pages,
@@ -422,6 +522,7 @@ final class SCHR_Data {
 					);
 				}
 			}
+			self::release_export_batch( $ids );
 
 			if ( $page >= $max_pages ) {
 				break; }
@@ -460,17 +561,23 @@ final class SCHR_Data {
 					return true; }
 
 				if ( self::is_variable_like( $product ) ) {
-					foreach ( $product->get_children() as $variation_id ) {
-						$variation = wc_get_product( $variation_id );
-						if ( ! $variation || ! self::is_publicly_exposable_product( $variation ) ) {
-							continue; }
-						if ( ! apply_filters( 'schr_include_managed_product', true, $variation, $scope ) ) {
-							continue; }
-						$rows++;
-						if ( false === $callback( $variation ) ) {
-							$stopped = true;
-							return false;
+					foreach ( array_chunk( $product->get_children(), self::SCAN_BATCH_SIZE ) as $variation_ids ) {
+						$variation_meta = self::prime_export_batch( $variation_ids );
+						foreach ( $variation_ids as $variation_id ) {
+							$variation = wc_get_product( $variation_id );
+							self::hydrate_export_meta( $variation, $variation_meta );
+							if ( ! $variation || ! self::is_publicly_exposable_product( $variation ) ) {
+								continue; }
+							if ( ! apply_filters( 'schr_include_managed_product', true, $variation, $scope ) ) {
+								continue; }
+							$rows++;
+							if ( false === $callback( $variation ) ) {
+								$stopped = true;
+								self::release_export_batch( $variation_ids );
+								return false;
+							}
 						}
+						self::release_export_batch( $variation_ids );
 					}
 					return true;
 				}
@@ -493,6 +600,148 @@ final class SCHR_Data {
 			'pages'   => (int) ( $parent_stats['pages'] ?? 0 ),
 			'stopped' => $stopped || ! empty( $parent_stats['stopped'] ),
 		);
+	}
+
+	/**
+	 * Resumes a bounded export scan without replaying previously completed rows.
+	 *
+	 * Cursor checkpoints are committed together with derivative spool lengths.
+	 * Parent query ordering and every existing public/scope filter are preserved.
+	 *
+	 * @param array    $cursor Last committed scan cursor.
+	 * @param callable $callback Receives each authoritative Woo product.
+	 * @return array Updated cursor, completion and processed row count.
+	 * @throws RuntimeException When the derivative consumer cannot commit a row.
+	 */
+	public static function export_chunk( array $cursor, callable $callback ): array {
+		$page     = max( 1, (int) ( $cursor['page'] ?? 1 ) );
+		$offset   = max( 0, (int) ( $cursor['offset'] ?? 0 ) );
+		$child    = max( 0, (int) ( $cursor['child'] ?? 0 ) );
+		$settings = SCHR_Plugin::get_settings();
+		$scope    = self::normalize_scope( (string) $settings['catalog_scope'] );
+		$result   = wc_get_products(
+			array(
+				'status'   => 'publish',
+				'limit'    => 100,
+				'page'     => $page,
+				'paginate' => true,
+				'return'   => 'ids',
+				'orderby'  => 'ID',
+				'order'    => 'ASC',
+			)
+		);
+		$ids      = is_object( $result ) ? (array) $result->products : (array) $result;
+		$more     = is_object( $result ) ? $page < (int) $result->max_num_pages : count( $ids ) === 100;
+		$raw      = self::prime_export_batch( $ids );
+		$start    = microtime( true );
+		$rows     = 0;
+		$total    = count( $ids );
+		try {
+			while ( $offset < $total ) {
+				$product = wc_get_product( (int) $ids[ $offset ] );
+				self::hydrate_export_meta( $product, $raw );
+				if ( ! $product || $product instanceof WC_Product_Variation || ! self::is_publicly_exposable_product( $product ) || $product->is_type( 'grouped' ) || ! self::is_in_scope( $product, $scope ) ) {
+					++$offset;
+					$child = 0;
+					continue;
+				}
+				if ( self::is_variable_like( $product ) ) {
+					$children = $product->get_children();
+					$batch    = array_slice( $children, $child, min( 100, 200 - $rows ) );
+					$meta     = self::prime_export_batch( $batch );
+					try {
+						foreach ( $batch as $id ) {
+							$variation = wc_get_product( $id );
+							self::hydrate_export_meta( $variation, $meta );
+							if ( $variation && self::is_publicly_exposable_product( $variation ) && apply_filters( 'schr_include_managed_product', true, $variation, $scope ) ) {
+								if ( false === $callback( $variation ) ) {
+									throw new RuntimeException( 'schr_derivative_write' );
+								}
+								++$rows;
+							}
+							++$child;
+							if ( $rows >= 200 || microtime( true ) - $start >= 3.0 ) {
+								break;
+							}
+						}
+					} finally {
+						self::release_export_batch( $batch );
+					}
+					if ( $child >= count( $children ) ) {
+						++$offset;
+						$child = 0;
+					}
+				} else {
+					if ( apply_filters( 'schr_include_managed_product', true, $product, $scope ) ) {
+						if ( false === $callback( $product ) ) {
+							throw new RuntimeException( 'schr_derivative_write' );
+						}
+						++$rows;
+					}
+					++$offset;
+				}
+				if ( $rows >= 200 || microtime( true ) - $start >= 3.0 ) {
+					break;
+				}
+			}
+		} finally {
+			self::release_export_batch( $ids );
+		}
+		$done = $offset >= count( $ids ) && ! $more;
+		if ( $offset >= count( $ids ) && $more ) {
+			++$page;
+			$offset = 0;
+			$child  = 0;
+		}
+		return array(
+			'page'   => $page,
+			'offset' => $offset,
+			'child'  => $child,
+			'done'   => $done,
+			'rows'   => $rows,
+		);
+	}
+
+	/**
+	 * Revalidates a previously exported identity through Woo and scope filters.
+	 *
+	 * @param int $id Existing exported product or variation ID.
+	 * @return array|null Current row, or null requiring full membership reconciliation.
+	 */
+	public static function current_export_row( int $id ): ?array {
+		$rows = self::current_export_rows( array( $id ) );
+		return $rows[ $id ] ?? null;
+	}
+
+	/** Revalidates a bounded set of identities with native metadata priming.
+	 *
+	 * @param array $ids Existing product or variation identities.
+	 * @return array|null Current rows, or null requiring membership reconciliation.
+	 */
+	public static function current_export_rows( array $ids ): ?array {
+		$rows     = array();
+		$settings = SCHR_Plugin::get_settings();
+		$scope    = self::normalize_scope( (string) $settings['catalog_scope'] );
+		foreach ( array_chunk( array_map( 'absint', $ids ), 100 ) as $batch ) {
+			$raw = self::prime_export_batch( $batch );
+			try {
+				foreach ( $batch as $id ) {
+					$product = wc_get_product( $id );
+					self::hydrate_export_meta( $product, $raw );
+					if ( ! $product || ! self::is_publicly_exposable_product( $product ) || $product->is_type( 'grouped' ) || self::is_variable_like( $product ) ) {
+						return null;
+					}
+					$parent = $product->get_parent_id() ? wc_get_product( $product->get_parent_id() ) : $product;
+					if ( ! $parent || ! self::is_in_scope( $parent, $scope ) || ! apply_filters( 'schr_include_managed_product', true, $product, $scope ) ) {
+						return null;
+					}
+					$rows[ $id ] = self::row_from_product( $product );
+				}
+			} finally {
+				self::release_export_batch( $batch );
+			}
+		}
+		return $rows;
 	}
 
 	/**

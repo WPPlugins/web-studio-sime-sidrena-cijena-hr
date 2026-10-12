@@ -82,23 +82,26 @@ final class SCHR_Price_History {
 	 * Records current prices for all export-managed products.
 	 */
 	public static function record_all_products(): void {
-		if ( ! class_exists( 'SCHR_Data' ) ) {
-			return; }
-		SCHR_Data::walk_export_products(
-			static function ( WC_Product $product ) {
-				self::sync_sale_start( $product );
-				self::record_product( $product );
-				return true;
-			}
-		);
+		SCHR_Exporter::prepare_history();
+	}
+
+	/**
+	 * Records one current authoritative product during resumable reconciliation.
+	 *
+	 * @param WC_Product $product Product being reconciled.
+	 */
+	public static function reconcile_product( WC_Product $product ): void {
+		self::sync_sale_start( $product );
+		self::record_product( $product );
 	}
 
 	/**
 	 * Seeds the price-history store with current product prices.
 	 */
 	public static function seed_current_prices(): void {
-		self::record_all_products();
-		update_option( 'schr_price_history_seeded_v1', time(), false );
+		if ( true === SCHR_Exporter::prepare_history() ) {
+			update_option( 'schr_price_history_seeded_v1', time(), false );
+		}
 	}
 
 	/**

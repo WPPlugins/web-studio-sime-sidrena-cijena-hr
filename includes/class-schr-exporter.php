@@ -19,6 +19,621 @@ final class SCHR_Exporter {
 	 */
 	private const FEED_CACHE_MAX_AGE = 300;
 
+
+	/**
+	 * Request-scoped reader or bounded PRO writer lease.
+	 *
+	 * @var resource|null
+	 */
+	private static $pro_lease = null;
+
+	/**
+	 * Holds a shared read lease until request shutdown. PRO writers never wait
+	 * for readers; a reader waits only for an already running bounded batch.
+	 * External Woo saves still use epoch validation and are never suppressed.
+	 *
+	 * @return bool The request can prepare or serve a consistent current view.
+	 */
+	public static function acquire_current_reader(): bool {
+		if ( is_resource( self::$pro_lease ) ) {
+			return true;
+		}
+		$folder = self::derivative_folder();
+		if ( is_wp_error( $folder ) ) {
+			return false;
+		}
+		$started = microtime( true );
+		do {
+			$intent = self::feed_lock( $folder . '/reader-intent.lock', LOCK_SH );
+			if ( ! is_wp_error( $intent ) ) {
+				break;
+			}
+			if ( 'schr_feed_busy' !== $intent->get_error_code() || microtime( true ) - $started >= 8.0 ) {
+				return false;
+			}
+			usleep( 10000 );
+		} while ( true );
+		// A waiting FREE reader prevents another PRO batch from overtaking it.
+		// Allow the current native Woo save and deferred parent sync to finish.
+		try {
+			do {
+				$lease = self::feed_lock( $folder . '/pro-write.lock', LOCK_SH );
+				if ( ! is_wp_error( $lease ) ) {
+					self::$pro_lease = $lease;
+					register_shutdown_function( array( __CLASS__, 'release_pro_lease' ) );
+					return true;
+				}
+				if ( 'schr_feed_busy' !== $lease->get_error_code() ) {
+					return false;
+				}
+				usleep( 10000 );
+			} while ( microtime( true ) - $started < 8.0 );
+			return false;
+		} finally {
+			self::release_feed_lock( $intent );
+		}
+	}
+
+	/**
+	 * Attempts a writer lease for one cooperative PRO step, never the whole job.
+	 * Shared readers win: callers yield without changing data if it is busy.
+	 *
+	 * @return bool Writer lease acquired.
+	 */
+	public static function acquire_pro_writer(): bool {
+		self::release_pro_lease();
+		$folder = self::derivative_folder();
+		if ( is_wp_error( $folder ) ) {
+			return false;
+		}
+		$intent = self::feed_lock( $folder . '/reader-intent.lock', LOCK_EX );
+		if ( is_wp_error( $intent ) ) {
+			return false;
+		}
+		try {
+			$lease = self::feed_lock( $folder . '/pro-write.lock', LOCK_EX );
+		} finally {
+			self::release_feed_lock( $intent );
+		}
+		if ( is_wp_error( $lease ) ) {
+			return false;
+		}
+		self::$pro_lease = $lease;
+		register_shutdown_function( array( __CLASS__, 'release_pro_lease' ) );
+		return true;
+	}
+
+	/**
+	 * Signals waiting FREE readers to an already running cooperative writer.
+	 *
+	 * @return bool Finish the current item and native sync, then yield.
+	 */
+	public static function pro_should_yield(): bool {
+		$folder = self::derivative_folder();
+		if ( is_wp_error( $folder ) ) {
+			return true;
+		}
+		$intent = self::feed_lock( $folder . '/reader-intent.lock', LOCK_EX );
+		if ( is_wp_error( $intent ) ) {
+			return true;
+		}
+		self::release_feed_lock( $intent );
+		return false;
+	}
+
+	/** Releases only this process's lease, including after a PHP fatal/shutdown. */
+	public static function release_pro_lease(): void {
+		if ( is_resource( self::$pro_lease ) ) {
+			self::release_feed_lock( self::$pro_lease );
+			self::$pro_lease = null;
+		}
+	}
+
+	/** Returns a site-specific private derivative workspace outside the web root.
+	 *
+	 * @return string|WP_Error
+	 */
+	private static function derivative_folder(): string|WP_Error {
+		$base = wp_normalize_path( (string) realpath( sys_get_temp_dir() ) );
+		$root = trailingslashit( wp_normalize_path( (string) realpath( ABSPATH ) ) );
+		if ( '' === $base || str_starts_with( trailingslashit( $base ), $root ) ) {
+			return self::feed_error( 'private_storage' );
+		}
+		$folder = trailingslashit( $base ) . 'schr-' . hash( 'sha256', $root . get_current_blog_id() . wp_salt( 'auth' ) );
+		if ( ! self::csv_io( static fn() => wp_mkdir_p( $folder ) ) ) {
+			return self::feed_error( 'private_storage' );
+		}
+		// Private OS directory permissions protect derivative business data on shared hosts.
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Restrict private OS workspace independently of WP upload-file modes; a failed restriction aborts generation.
+		if ( ! self::csv_io( static fn() => chmod( $folder, 0700 ) ) ) {
+			return self::feed_error( 'private_storage' );
+		}
+		return $folder;
+	}
+
+	/** Atomically replaces a generation checkpoint.
+	 *
+	 * @param string $path Owned checkpoint path.
+	 * @param array  $state Verified state.
+	 * @return bool
+	 */
+	private static function derivative_checkpoint( string $path, array $state ): bool {
+		unset( $state['_integrity'] );
+		$payload = wp_json_encode( $state );
+		if ( ! is_string( $payload ) ) {
+			return false;
+		}
+		$state['_integrity'] = hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) );
+		$bytes               = wp_json_encode( $state );
+		if ( ! is_string( $bytes ) ) {
+			return false;
+		}
+		$tmp = $path . '.tmp-' . wp_generate_uuid4();
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Exact byte check and same-filesystem atomic checkpoint replacement require local I/O.
+		$ok = self::csv_io( static fn() => file_put_contents( $tmp, $bytes, LOCK_EX ) ) === strlen( $bytes );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Partial checkpoint must never be authoritative.
+		$ok = $ok && self::csv_io( static fn() => rename( $tmp, $path ) );
+		if ( ! $ok ) {
+			wp_delete_file( $tmp );
+		}
+		return (bool) $ok;
+	}
+
+	/** Reclaims old owned derivative files without touching price-list archives.
+	 *
+	 * @param string $folder Private generation workspace.
+	 * @param string $active Prefix of the current generation files.
+	 */
+	private static function derivative_cleanup( string $folder, string $active ): void {
+		$started = microtime( true );
+		$removed = 0;
+		foreach ( new DirectoryIterator( $folder ) as $entry ) {
+			$name = $entry->getFilename();
+			if ( ! $entry->isFile() || ! preg_match( '/^(catalog|lineage)-[a-f0-9]{64}\.(json|rows)(\.tmp-[a-f0-9-]+)?$/D', $name ) || str_starts_with( wp_normalize_path( $entry->getPathname() ), wp_normalize_path( $active ) . '.' ) || $entry->getMTime() >= time() - 15 * MINUTE_IN_SECONDS ) {
+				continue;
+			}
+			// An open Windows reader may retain an old file; later cleanup retries it.
+			self::csv_io( static fn() => wp_delete_file( $entry->getPathname() ) );
+			++$removed;
+			if ( $removed >= 20 || microtime( true ) - $started >= 0.05 ) {
+				break;
+			}
+		}
+	}
+
+	/** Reads a small owned derivative checkpoint.
+	 *
+	 * @param string $path Local checkpoint.
+	 * @return array
+	 */
+	private static function derivative_read( string $path ): array {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Private, bounded JSON checkpoint, not the catalog payload.
+		$json  = is_file( $path ) ? self::csv_io( static fn() => file_get_contents( $path ) ) : false;
+		$value = is_string( $json ) ? json_decode( $json, true ) : null;
+		if ( ! is_array( $value ) || ! is_string( $value['_integrity'] ?? null ) ) {
+			return array();
+		}
+		$integrity = $value['_integrity'];
+		unset( $value['_integrity'] );
+		$payload = wp_json_encode( $value );
+		return is_string( $payload ) && hash_equals( $integrity, hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) ) ) ? $value : array();
+	}
+
+	/** Refreshes existing identities only when a complete mutation chain is proven.
+	 * New/deleted membership falls back to the full resumable scan.
+	 *
+	 * @param string $folder Private workspace.
+	 * @param string $path New epoch candidate prefix.
+	 * @param string $epoch Current verified epoch.
+	 * @return array|null Complete new derivative, or null requiring reconciliation.
+	 */
+	private static function derivative_delta( string $folder, string $path, string $epoch ): ?array {
+		$old = self::derivative_read( $folder . '/complete.json' );
+		if ( empty( $old['complete'] ) || ( $old['day'] ?? '' ) !== wp_date( 'Y-m-d', time(), wp_timezone() ) || ! is_readable( (string) ( $old['path'] ?? '' ) ) ) {
+			return null;
+		}
+		$old_hash = self::csv_io( static fn() => hash_file( 'sha256', $old['path'] ) );
+		if ( ! is_string( $old_hash ) || ! hash_equals( (string) ( $old['hash'] ?? '' ), $old_hash ) ) {
+			return null;
+		}
+		$cursor = $epoch;
+		$ids    = array();
+		for ( $step = 0; $step < 128 && $cursor !== $old['epoch']; ++$step ) {
+			$link = self::derivative_read( $folder . '/lineage-' . hash( 'sha256', $cursor ) . '.json' );
+			if ( ! $link || ! empty( $link['full'] ) || empty( $link['previous'] ) || count( $ids ) > 500 ) {
+				return null;
+			}
+			$ids    = array_unique( array_merge( $ids, (array) $link['ids'] ) );
+			$cursor = $link['previous'];
+		}
+		if ( $cursor !== $old['epoch'] || ! $ids || count( $ids ) > 500 ) {
+			return null;
+		}
+		$containers = array();
+		foreach ( $ids as $id ) {
+			$product = wc_get_product( (int) $id );
+			if ( $product && SCHR_Data::is_variable_like( $product ) ) {
+				// Native deferred parent sync also invalidates its inherited name,
+				// SKU and metadata. Revalidate every child, never suppress that save.
+				$children = $product->get_children();
+				if ( ! $children ) {
+					return null;
+				}
+				$containers[ $id ] = true;
+				$ids               = array_unique( array_merge( $ids, $children ) );
+				if ( count( array_diff( $ids, array_keys( $containers ) ) ) > 500 ) {
+					return null;
+				}
+			}
+		}
+		$ids          = array_diff( $ids, array_keys( $containers ) );
+		$replacements = SCHR_Data::current_export_rows( $ids );
+		if ( ! $replacements ) {
+			return null;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Stream a proven complete private derivative to a separate unpublished candidate.
+		$input = self::csv_io( static fn() => fopen( $old['path'], 'rb' ) );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- New candidate never changes the prior complete derivative.
+		$output = self::csv_io( static fn() => fopen( $path . '.rows', 'wb' ) );
+		$counts = array(
+			'product' => 0,
+			'service' => 0,
+		);
+		$found  = array();
+		try {
+			if ( ! $input || ! $output ) {
+				return null;
+			}
+			while ( ! feof( $input ) ) {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgets -- One bounded private derivative record.
+				$line = self::csv_io( static fn() => fgets( $input ) );
+				if ( false === $line ) {
+					if ( ! feof( $input ) ) {
+						return null;
+					}
+					break;
+				}
+				$row = json_decode( $line, true );
+				if ( ! is_array( $row ) || ! isset( $row['id'], $row['item_kind'] ) ) {
+					return null;
+				}
+				if ( isset( $containers[ $row['id'] ] ) ) {
+					return null;
+				}
+				if ( isset( $replacements[ $row['id'] ] ) ) {
+					$found[ $row['id'] ] = true;
+					$row                 = $replacements[ $row['id'] ];
+					$line                = wp_json_encode( $row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n";
+				}
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Exact candidate byte count; incomplete data never publishes.
+				if ( self::csv_io( static fn() => fwrite( $output, $line ) ) !== strlen( $line ) ) {
+					return null;
+				}
+				++$counts[ $row['item_kind'] ];
+			}
+			if ( count( $found ) !== count( $replacements ) || array_sum( $counts ) !== array_sum( $old['counts'] ) || ! self::csv_io( static fn() => fflush( $output ) ) || self::feed_state() !== $epoch ) {
+				return null;
+			}
+			$state = array(
+				'epoch'    => $epoch,
+				'cursor'   => array(),
+				'length'   => self::csv_io( static fn() => ftell( $output ) ),
+				'counts'   => $counts,
+				'complete' => true,
+				'hash'     => self::csv_io( static fn() => hash_file( 'sha256', $path . '.rows' ) ),
+			);
+			return self::derivative_checkpoint( $path . '.json', $state ) ? $state : null;
+		} finally {
+			foreach ( array( $input, $output ) as $handle ) {
+				if ( is_resource( $handle ) ) {
+					// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Deterministic closure of owned candidate and source streams.
+					self::csv_io( static fn() => fclose( $handle ) );
+				}
+			}
+		}
+	}
+
+	/** Discards an untrusted derived checkpoint; authoritative archives are untouched.
+	 *
+	 * @param string $path Owned derivative generation prefix.
+	 * @param string $epoch Current catalog epoch.
+	 */
+	private static function derivative_reset( string $path, string $epoch ): void {
+		$empty = array(
+			'epoch'    => $epoch,
+			'cursor'   => array(),
+			'length'   => 0,
+			'counts'   => array(
+				'product' => 0,
+				'service' => 0,
+			),
+			'complete' => false,
+		);
+		if ( self::derivative_checkpoint( $path . '.json', $empty ) && ! wp_next_scheduled( 'schr_prepare_current' ) ) {
+			wp_schedule_single_event( time() + 1, 'schr_prepare_current' );
+		}
+	}
+
+	/** Prepares one bounded current-catalog batch; incomplete work is never LIVE.
+	 *
+	 * @return array|WP_Error Complete private derivative or explicit retry/error.
+	 */
+	public static function prepare_current_rows(): array|WP_Error {
+		if ( ! self::acquire_current_reader() ) {
+			return self::feed_error( 'busy' );
+		}
+		$epoch  = self::feed_state();
+		$folder = self::derivative_folder();
+		if ( is_wp_error( $epoch ) || is_wp_error( $folder ) ) {
+			return is_wp_error( $epoch ) ? $epoch : $folder;
+		}
+		$key          = hash( 'sha256', $epoch . wp_date( 'Y-m-d', time(), wp_timezone() ) );
+		$path         = $folder . '/catalog-' . $key;
+		$lock_started = microtime( true );
+		do {
+			$lock = self::feed_lock( $folder . '/generation.lock', LOCK_EX );
+			if ( ! is_wp_error( $lock ) || 'schr_feed_busy' !== $lock->get_error_code() ) {
+				break;
+			}
+			usleep( 10000 );
+		} while ( microtime( true ) - $lock_started < 4.0 );
+		if ( is_wp_error( $lock ) ) {
+			return $lock;
+		}
+		$stream = false;
+		try {
+			$state = self::derivative_read( $path . '.json' );
+			if ( ! $state && is_file( $path . '.json' ) ) {
+				self::derivative_reset( $path, $epoch );
+				return self::feed_error( 'derivative_integrity' );
+			}
+			if ( ( $state['epoch'] ?? '' ) !== $epoch ) {
+				$state = self::derivative_delta( $folder, $path, $epoch );
+				if ( ! is_array( $state ) ) {
+					$state = array(
+						'epoch'    => $epoch,
+						'cursor'   => array(),
+						'length'   => 0,
+						'counts'   => array(
+							'product' => 0,
+							'service' => 0,
+						),
+						'complete' => false,
+					);
+				}
+			}
+			if ( ! isset( $state['length'], $state['counts']['product'], $state['counts']['service'], $state['cursor'], $state['complete'] ) || ! is_int( $state['length'] ) || $state['length'] < 0 || ! is_bool( $state['complete'] ) || ! is_array( $state['cursor'] ) ) {
+				self::derivative_reset( $path, $epoch );
+				return self::feed_error( 'derivative_integrity' );
+			}
+
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Exclusively locked private resumable derivative stream.
+			$stream = self::csv_io( static fn() => fopen( $path . '.rows', 'c+b' ) );
+			if ( ! $stream ) {
+				return self::feed_error( 'derivative_io' );
+			}
+			$stat = self::csv_io( static fn() => fstat( $stream ) );
+			if ( ! is_array( $stat ) || $stat['size'] < $state['length'] ) {
+				self::derivative_reset( $path, $epoch );
+				return self::feed_error( 'derivative_integrity' );
+			}
+			if ( ! $state['complete'] ) {
+				if ( ! self::csv_io( static fn() => ftruncate( $stream, (int) $state['length'] ) ) || 0 !== self::csv_io( static fn() => fseek( $stream, (int) $state['length'] ) ) ) {
+					return self::feed_error( 'derivative_io' );
+				}
+				if ( $state['length'] > 0 ) {
+					$prefix_hash = self::csv_io( static fn() => hash_file( 'sha256', $path . '.rows' ) );
+					if ( ! is_string( $prefix_hash ) || ! hash_equals( (string) ( $state['hash'] ?? '' ), $prefix_hash ) ) {
+						self::derivative_reset( $path, $epoch );
+						return self::feed_error( 'derivative_integrity' );
+					}
+				}
+				$batch_started = microtime( true );
+				do {
+					$cursor          = SCHR_Data::export_chunk(
+						(array) $state['cursor'],
+						static function ( WC_Product $product ) use ( $stream, &$state ): bool {
+							$row     = SCHR_Data::row_from_product( $product );
+							$encoded = wp_json_encode( $row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+							if ( ! is_string( $encoded ) ) {
+								return false;
+							}
+							$line = $encoded . "\n";
+						// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Check exact bytes before checkpointing.
+							if ( self::csv_io( static fn() => fwrite( $stream, $line ) ) !== strlen( $line ) ) {
+								return false;
+							}
+							++$state['counts'][ $row['item_kind'] ];
+							return true;
+						}
+					);
+					$state['cursor'] = $cursor;
+				} while ( empty( $cursor['done'] ) && microtime( true ) - $batch_started < 3.0 );
+				if ( ! self::csv_io( static fn() => fflush( $stream ) ) || self::feed_state() !== $epoch ) {
+					return self::feed_error( 'epoch_changed' );
+				}
+				$state['cursor']   = $cursor;
+				$state['length']   = self::csv_io( static fn() => ftell( $stream ) );
+				$state['complete'] = ! empty( $cursor['done'] );
+				$state['hash']     = self::csv_io( static fn() => hash_file( 'sha256', $path . '.rows' ) );
+				if ( ! self::derivative_checkpoint( $path . '.json', $state ) ) {
+					return self::feed_error( 'derivative_checkpoint' );
+				}
+			}
+			if ( self::feed_state() !== $epoch ) {
+				return self::feed_error( 'epoch_changed' );
+			}
+			if ( ! $state['complete'] ) {
+				if ( ! wp_next_scheduled( 'schr_prepare_current' ) ) {
+					wp_schedule_single_event( time() + 1, 'schr_prepare_current' );
+				}
+				return new WP_Error( 'schr_preparing', SCHR_I18n::text( static fn() => __( 'Current price list preparation is incomplete. Please try again shortly.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
+			}
+			$stat = self::csv_io( static fn() => fstat( $stream ) );
+			$hash = self::csv_io( static fn() => hash_file( 'sha256', $path . '.rows' ) );
+			if ( ! is_array( $stat ) || $stat['size'] !== $state['length'] || ! is_string( $hash ) || ! hash_equals( (string) ( $state['hash'] ?? '' ), $hash ) ) {
+				self::derivative_reset( $path, $epoch );
+				return self::feed_error( 'derivative_integrity' );
+			}
+			$state['path'] = $path . '.rows';
+			$state['day']  = wp_date( 'Y-m-d', time(), wp_timezone() );
+			if ( self::derivative_checkpoint( $folder . '/complete.json', $state ) ) {
+				self::derivative_cleanup( $folder, $path );
+			}
+			return $state;
+		} catch ( Throwable $error ) {
+			self::log_csv_diagnostic( 'Current catalog preparation failed; prior checkpoint retained.' );
+			return self::feed_error( 'derivative_failed' );
+		} finally {
+			if ( is_resource( $stream ) ) {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close owned stream on all exits.
+				self::csv_io( static fn() => fclose( $stream ) );
+			}
+			self::release_feed_lock( $lock );
+		}
+	}
+
+	/** Reconciles price history in bounded, idempotent batches.
+	 *
+	 * @return bool|WP_Error True only after all managed rows have been reconciled.
+	 */
+	public static function prepare_history(): bool|WP_Error {
+		if ( ! self::acquire_current_reader() ) {
+			return self::feed_error( 'busy' );
+		}
+		$folder = self::derivative_folder();
+		if ( is_wp_error( $folder ) ) {
+			return $folder;
+		}
+		$lock = self::feed_lock( $folder . '/history.lock', LOCK_EX );
+		if ( is_wp_error( $lock ) ) {
+			return $lock;
+		}
+		try {
+			$day   = wp_date( 'Y-m-d', time(), wp_timezone() );
+			$path  = $folder . '/history-' . $day . '.json';
+			$state = self::derivative_read( $path );
+			if ( ! $state ) {
+				// Revoke derived feeds before daily history can change a row's reference.
+				self::invalidate_feed_cache();
+				$state = array(
+					'cursor'   => array(),
+					'complete' => false,
+				);
+				if ( ! self::derivative_checkpoint( $path, $state ) ) {
+					return self::feed_error( 'history_checkpoint' );
+				}
+			}
+			if ( ! $state['complete'] ) {
+				$started = microtime( true );
+				do {
+					$state['cursor'] = SCHR_Data::export_chunk(
+						(array) $state['cursor'],
+						static function ( WC_Product $product ): bool {
+							SCHR_Price_History::reconcile_product( $product );
+							return true;
+						}
+					);
+				} while ( empty( $state['cursor']['done'] ) && microtime( true ) - $started < 3.0 );
+				$state['complete'] = ! empty( $state['cursor']['done'] );
+				if ( ! self::derivative_checkpoint( $path, $state ) ) {
+					return self::feed_error( 'history_checkpoint' );
+				}
+			}
+			if ( ! $state['complete'] ) {
+				if ( ! wp_next_scheduled( 'schr_prepare_history' ) ) {
+					wp_schedule_single_event( time() + 1, 'schr_prepare_history' );
+				}
+				return new WP_Error( 'schr_history_preparing', SCHR_I18n::text( static fn() => __( 'Price history reconciliation is still in progress.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
+			}
+			return true;
+		} catch ( Throwable $error ) {
+			return self::feed_error( 'history_failed' );
+		} finally {
+			self::release_feed_lock( $lock );
+		}
+	}
+
+	/** Continues history preparation and retries archive reconciliation after completion. */
+	public static function history_background(): void {
+		if ( true === self::prepare_history() ) {
+			update_option( 'schr_price_history_seeded_v1', time(), false );
+			SCHR_Scheduler::run( 'retry' );
+		}
+	}
+
+	/** Resumes preparation; scheduler records success only after archive commit. */
+	public static function prepare_background(): void {
+		$prepared = self::prepare_current_rows();
+		if ( ! is_wp_error( $prepared ) ) {
+			SCHR_Scheduler::run( 'retry' );
+		}
+	}
+
+	/** Replays only a complete current derivative with bounded memory.
+	 *
+	 * @param string   $kind Item kind.
+	 * @param callable $callback Normalized row consumer.
+	 * @return bool
+	 */
+	private static function walk_export_rows( string $kind, callable $callback ): bool {
+		$prepared = self::prepare_current_rows();
+		if ( is_wp_error( $prepared ) ) {
+			return false;
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Stream one row at a time from a complete private derivative.
+		$stream = self::csv_io( static fn() => fopen( $prepared['path'], 'rb' ) );
+		if ( ! $stream ) {
+			return false;
+		}
+		try {
+			while ( true ) {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgets -- Bounded JSONL record reader.
+				$line = self::csv_io( static fn() => fgets( $stream ) );
+				if ( false === $line ) {
+					return feof( $stream ) && self::feed_state() === $prepared['epoch'];
+				}
+				$row = json_decode( $line, true );
+				if ( ! is_array( $row ) || ( $row['item_kind'] === $kind && false === $callback( $row ) ) ) {
+					return false;
+				}
+			}
+		} finally {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close owned reader.
+			self::csv_io( static fn() => fclose( $stream ) );
+		}
+	}
+
+	/** Summarizes the current public derivative without hydrating the catalog again.
+	 *
+	 * @return array|null Public-scope totals, or null while preparation is incomplete.
+	 */
+	public static function current_public_summary(): ?array {
+		$summary = array(
+			'total'   => 0,
+			'ready'   => 0,
+			'review'  => 0,
+			'product' => 0,
+			'service' => 0,
+		);
+		foreach ( array( 'product', 'service' ) as $kind ) {
+			$complete = self::walk_export_rows(
+				$kind,
+				static function ( array $row ) use ( &$summary, $kind ): bool {
+					++$summary['total'];
+					++$summary[ $kind ];
+					++$summary[ empty( $row['validation'] ) ? 'ready' : 'review' ];
+					return true;
+				}
+			);
+			if ( ! $complete ) {
+				return null;
+			}
+		}
+		return $summary;
+	}
+
 	/**
 	 * Snapshot mutex owned by this PHP process; its persistent file is never deleted.
 	 *
@@ -44,6 +659,8 @@ final class SCHR_Exporter {
 	 * Registers exporter and snapshot hooks.
 	 */
 	public static function init(): void {
+		add_action( 'schr_prepare_history', array( __CLASS__, 'history_background' ) );
+		add_action( 'schr_prepare_current', array( __CLASS__, 'prepare_background' ) );
 		add_action( 'schr_daily_snapshot', array( __CLASS__, 'daily_snapshot' ) );
 		add_action( 'schr_queued_snapshot', array( __CLASS__, 'queued_snapshot' ) );
 		add_action( 'woocommerce_update_product', array( __CLASS__, 'queue_snapshot' ) );
@@ -51,6 +668,7 @@ final class SCHR_Exporter {
 		add_action( 'woocommerce_delete_product', array( __CLASS__, 'queue_snapshot' ) );
 		add_action( 'woocommerce_save_product_variation', array( __CLASS__, 'queue_snapshot' ) );
 		add_action( 'woocommerce_new_product_variation', array( __CLASS__, 'queue_snapshot' ) );
+		add_action( 'woocommerce_update_product_variation', array( __CLASS__, 'queue_snapshot' ) );
 		add_action( 'woocommerce_delete_product_variation', array( __CLASS__, 'queue_snapshot' ) );
 	}
 
@@ -70,24 +688,90 @@ final class SCHR_Exporter {
 
 	/**
 	 * Invalidates feed caches and queues a delayed snapshot when enabled.
+	 *
+	 * @param int $product_id Changed product identity, zero means full reconciliation.
 	 */
-	public static function queue_snapshot(): void {
-		self::invalidate_feed_cache();
+	public static function queue_snapshot( int $product_id = 0 ): void {
+		self::invalidate_feed_cache( $product_id );
 		self::schedule_queued_snapshot();
 	}
 
 	/**
-	 * Invalidates all plugin caches after direct metadata mutations.
+	 * Invalidates plugin caches after direct metadata mutations.
+	 *
+	 * @param int $product_id Saved identity; zero retains full reconciliation.
 	 *
 	 * Import, rollback and bulk tools use save_meta_data(), which does not fire
 	 * the WooCommerce product hooks used by the normal cache invalidators.
 	 */
-	public static function after_direct_data_change(): void {
-		self::invalidate_feed_cache();
+	public static function after_direct_data_change( int $product_id = 0 ): void {
+		self::invalidate_feed_cache( $product_id );
 		SCHR_Data::invalidate_count_cache();
 		SCHR_Data::invalidate_validation_cache();
 		SCHR_REST::invalidate_public_cache();
 		self::schedule_queued_snapshot();
+	}
+
+
+	/**
+	 * Gives derived current data and due automation priority over PRO steps.
+	 * Never suppresses invalidation or treats an incomplete derivative as current.
+	 * A caller yields without holding FREE locks when this returns false.
+	 *
+	 * @return bool Current data is complete and due automation has committed.
+	 */
+	public static function prepare_before_pro_step(): bool {
+		$settings = SCHR_Plugin::get_settings();
+		$due      = false;
+		$ran      = false;
+		$local    = current_datetime()->format( 'H:i' );
+		if ( 'yes' === $settings['daily_snapshot_enabled'] ) {
+			$due    = $local >= '06:20' && $local < '08:05';
+			$events = array(
+				array( 'schr_daily_snapshot', array() ),
+				array( 'schr_queued_snapshot', array() ),
+				array( 'schr_retry_snapshot', array() ),
+			);
+			foreach ( array( '07:00', '07:30', '07:50' ) as $slot ) {
+				$events[] = array( 'schr_verify_snapshot', array( $slot ) );
+			}
+			foreach ( $events as $event ) {
+				list( $hook, $args ) = $event;
+				$next                = wp_next_scheduled( $hook, $args );
+				if ( $next && $next <= time() ) {
+					$due = true;
+					// Claim the exact due event like WP-Cron before its callback.
+					// Leaving it overdue would re-archive every following Bulk batch.
+					$removed = wp_unschedule_event( $next, $hook, $args, true );
+					if ( true !== $removed ) {
+						return false;
+					}
+					if ( 'schr_verify_snapshot' === $hook ) {
+						do_action( 'schr_verify_snapshot', $args[0] );
+					} elseif ( 'schr_daily_snapshot' === $hook ) {
+						do_action( 'schr_daily_snapshot' );
+					} elseif ( 'schr_queued_snapshot' === $hook ) {
+						do_action( 'schr_queued_snapshot' );
+					} elseif ( 'schr_retry_snapshot' === $hook ) {
+						do_action( 'schr_retry_snapshot' );
+					}
+					$ran = true;
+				}
+			}
+		}
+		if ( $due ) {
+			if ( ! $ran ) {
+				SCHR_Scheduler::run( 'verification' );
+			}
+			if ( ! self::confirmed_current() ) {
+				return false;
+			}
+		}
+		if ( is_wp_error( self::prepare_current_rows() ) ) {
+			return false;
+		}
+		// Reserve the morning window after progressing FREE work, not before it.
+		return ! ( $local >= '06:20' && $local < '08:05' );
 	}
 
 	/**
@@ -310,15 +994,15 @@ final class SCHR_Exporter {
 		if ( ! self::write_csv_record( $fh, self::csv_headers( $kind ) ) ) {
 			return false;
 		}
-		$ok = true;
-		SCHR_Data::walk_export_items_by_kind(
+		$ok       = true;
+		$complete = self::walk_export_rows(
 			$kind,
-			static function ( WC_Product $product ) use ( $fh, $kind, &$ok ) {
-				$ok = self::write_csv_record( $fh, self::csv_row( SCHR_Data::row_from_product( $product ), $kind ) );
+			static function ( array $row ) use ( $fh, $kind, &$ok ) {
+				$ok = self::write_csv_record( $fh, self::csv_row( $row, $kind ) );
 				return $ok;
 			}
 		);
-		return $ok && self::csv_io( static fn() => fflush( $fh ) );
+		return $ok && $complete && self::csv_io( static fn() => fflush( $fh ) );
 	}
 
 	/**
@@ -422,24 +1106,6 @@ final class SCHR_Exporter {
 	}
 
 	/**
-	 * Writes one public item to an XML writer.
-	 *
-	 * @param XMLWriter $xml  XML writer instance.
-	 * @param array     $r    Internal catalog row.
-	 * @param string    $kind Item kind.
-	 */
-	private static function write_xml_item( XMLWriter $xml, array $r, string $kind ): void {
-		$kind   = self::normalize_kind( $kind );
-		$fields = self::public_row( $r, $kind );
-		$xml->startElement( 'service' === $kind ? 'usluga' : 'proizvod' );
-		foreach ( $fields as $key => $value ) {
-			$xml_key = 'naziv' === $key ? ( 'service' === $kind ? 'naziv_usluge' : 'naziv_proizvoda' ) : $key;
-			$xml->writeElement( $xml_key, $value );
-		}
-		$xml->endElement();
-	}
-
-	/**
 	 * Builds the complete public XML price-list payload in memory.
 	 *
 	 * @param string $kind Item kind.
@@ -447,53 +1113,55 @@ final class SCHR_Exporter {
 	 * @return string
 	 */
 	private static function build_xml_string( string $kind = 'product' ): string {
-		$kind      = self::normalize_kind( $kind );
-		$generated = current_datetime()->format( DATE_ATOM );
-		$type      = self::kind_slug( $kind );
-
-		if ( class_exists( 'XMLWriter' ) ) {
-			$xml = new XMLWriter();
-			if ( ! $xml->openMemory() ) {
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Owned spool; legacy callers explicitly request the final string.
+		$fh = self::csv_io( static fn() => fopen( 'php://temp/maxmemory:1048576', 'w+b' ) );
+		if ( ! $fh ) {
+			return ''; }
+		try {
+			if ( ! self::write_xml_to_handle( $fh, $kind ) || ! self::csv_io( static fn() => rewind( $fh ) ) ) {
 				return ''; }
-			$xml->startDocument( '1.0', 'UTF-8' );
-			$xml->setIndent( true );
-			$xml->startElement( 'cjenik' );
-			$xml->writeAttribute( 'tip', $type );
-			$xml->writeAttribute( 'generirano', $generated );
-			$xml->writeAttribute( 'valuta', get_woocommerce_currency() );
-			SCHR_Data::walk_export_items_by_kind(
-				$kind,
-				static function ( WC_Product $product ) use ( $xml, $kind ) {
-					self::write_xml_item( $xml, SCHR_Data::row_from_product( $product ), $kind );
-					return true;
-				}
-			);
-			$xml->endElement();
-			$xml->endDocument();
-			return $xml->outputMemory();
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_stream_get_contents -- Compatibility string API only; HTTP/archive generation stays bounded.
+			$payload = self::csv_io( static fn() => stream_get_contents( $fh ) );
+			return is_string( $payload ) ? $payload : '';
+		} finally {
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Owned spool closure.
+			self::csv_io( static fn() => fclose( $fh ) );
 		}
+	}
 
-		$e        = static function ( $value ): string {
-			return htmlspecialchars( (string) $value, ENT_XML1 | ENT_COMPAT, 'UTF-8' );
+	/**
+	 * Write XML one row at a time to a checked unpublished spool.
+	 *
+	 * @param resource $fh Writable stream.
+	 * @param string   $kind Requested item kind.
+	 * @return bool
+	 */
+	public static function write_xml_to_handle( $fh, string $kind = 'product' ): bool {
+		if ( ! is_resource( $fh ) ) {
+			return false; }
+		$kind  = self::normalize_kind( $kind );
+		$write = static function ( string $bytes ) use ( $fh ): bool {
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Exact byte counts are required before integrity validation.
+			return self::csv_io( static fn() => fwrite( $fh, $bytes ) ) === strlen( $bytes );
 		};
-		$payload  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-		$payload .= '<cjenik tip="' . $e( $type ) . '" generirano="' . $e( $generated ) . '" valuta="' . $e( get_woocommerce_currency() ) . '">' . "\n";
-		SCHR_Data::walk_export_items_by_kind(
+		$e     = static fn( $value ): string => htmlspecialchars( (string) $value, ENT_XML1 | ENT_COMPAT, 'UTF-8' );
+		$head  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<cjenik tip="' . $e( self::kind_slug( $kind ) ) . '" generirano="' . $e( current_datetime()->format( DATE_ATOM ) ) . '" valuta="' . $e( get_woocommerce_currency() ) . '">' . "\n";
+		if ( ! $write( $head ) ) {
+			return false; }
+		$complete = self::walk_export_rows(
 			$kind,
-			static function ( WC_Product $product ) use ( &$payload, $e, $kind ) {
-				$fields   = self::public_row( SCHR_Data::row_from_product( $product ), $kind );
-				$tag      = 'service' === $kind ? 'usluga' : 'proizvod';
-				$payload .= '  <' . $tag . '>' . "\n";
-				foreach ( $fields as $key => $value ) {
-					$xml_key  = 'naziv' === $key ? ( 'service' === $kind ? 'naziv_usluge' : 'naziv_proizvoda' ) : $key;
-					$payload .= '    <' . $xml_key . '>' . $e( $value ) . '</' . $xml_key . '>' . "\n";
+			static function ( array $row ) use ( $kind, $write, $e ): bool {
+				$tag  = 'service' === $kind ? 'usluga' : 'proizvod';
+				$part = '  <' . $tag . '>' . "\n";
+				foreach ( self::public_row( $row, $kind ) as $key => $value ) {
+					$xml_key = 'naziv' === $key ? ( 'service' === $kind ? 'naziv_usluge' : 'naziv_proizvoda' ) : $key;
+					$part   .= '    <' . $xml_key . '>' . $e( $value ) . '</' . $xml_key . '>' . "\n";
 				}
-				$payload .= '  </' . $tag . '>' . "\n";
-				return true;
+				return $write( $part . '  </' . $tag . '>' . "\n" );
 			}
 		);
-		$payload .= '</cjenik>' . "\n";
-		return $payload;
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fflush -- Flush the complete spool before validation/publish.
+		return $complete && $write( '</cjenik>' . "\n" ) && self::csv_io( static fn() => fflush( $fh ) );
 	}
 
 	/**
@@ -507,14 +1175,17 @@ final class SCHR_Exporter {
 	private static function write_xml_to_file( string $path, string $kind = 'product' ): bool {
 		if ( '' === $path || wp_is_stream( $path ) ) {
 			return false; }
-		$payload = self::build_xml_string( $kind );
-		if ( '' === $payload ) {
-			return false; }
 		$filesystem = self::filesystem();
-		if ( ! $filesystem ) {
+		$mode       = defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644;
+		if ( ! $filesystem || ! $filesystem->put_contents( $path, '', $mode ) ) {
 			return false; }
-		$mode = defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644;
-		return $filesystem->put_contents( $path, $payload, $mode );
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Owned unpublished candidate under uploads, just like CSV; never served as complete before validation.
+		$fh = self::csv_io( static fn() => fopen( $path, 'wb' ) );
+		if ( ! $fh ) {
+			return false; }
+		$ok = self::write_xml_to_handle( $fh, $kind );
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Check candidate closure before atomic commit.
+		return self::csv_io( static fn() => fclose( $fh ) ) && $ok;
 	}
 
 	/**
@@ -847,9 +1518,33 @@ final class SCHR_Exporter {
 				return self::feed_error( 'state_io' );
 			}
 			if ( $force || ! empty( $pending ) || '' === $epoch ) {
+				$previous_epoch = $epoch;
+				$changed_ids    = array();
+				$full           = empty( $pending );
+				foreach ( $pending as $intent ) {
+					// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Small captured intent, never trusted unless its positive ID is valid.
+					$payload = self::csv_io( static fn() => file_get_contents( $intent ) );
+					$change  = is_string( $payload ) ? json_decode( $payload, true ) : null;
+					$id      = is_array( $change ) ? absint( $change['id'] ?? 0 ) : 0;
+					$full    = $full || ! $id;
+					if ( $id ) {
+						$changed_ids[] = $id;
+					}
+				}
 				$epoch = self::rotate_feed_epoch();
 				if ( is_wp_error( $epoch ) ) {
 					return $epoch;
+				}
+				$private = self::derivative_folder();
+				if ( ! is_wp_error( $private ) ) {
+					self::derivative_checkpoint(
+						$private . '/lineage-' . hash( 'sha256', $epoch ) . '.json',
+						array(
+							'previous' => $previous_epoch,
+							'ids'      => array_values( array_unique( $changed_ids ) ),
+							'full'     => $full,
+						)
+					);
 				}
 				foreach ( $pending as $marker ) {
 					// Only the captured intents are covered by this confirmed rotation.
@@ -880,8 +1575,12 @@ final class SCHR_Exporter {
 		return $initial === $epoch ? $epoch : self::feed_error( 'epoch_changed' );
 	}
 
-	/** Records an intent before attempting the nonblocking state transition. */
-	public static function invalidate_feed_cache(): void {
+	/**
+	 * Records an intent before attempting the nonblocking state transition.
+	 *
+	 * @param int $product_id Known changed identity, zero means full reconciliation.
+	 */
+	public static function invalidate_feed_cache( int $product_id = 0 ): void {
 		$folder = self::feed_control_folder();
 		if ( is_wp_error( $folder ) ) {
 			// No filesystem journal: attempt an atomic revocation directly in the DB.
@@ -891,9 +1590,9 @@ final class SCHR_Exporter {
 			return;
 		}
 		$marker = $folder . '/pending-' . wp_generate_uuid4();
-		// Even an empty/short file is an intent; its payload is never interpreted.
+		// Empty, partial or unknown intents always force full reconciliation.
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- The local recovery journal must share the flock filesystem; even an empty partial local file is an intent.
-		self::csv_io( static fn() => file_put_contents( $marker, 'pending' ) );
+		self::csv_io( static fn() => file_put_contents( $marker, wp_json_encode( array( 'id' => $product_id ) ) ) );
 		clearstatcache( true, $marker );
 		if ( ! file_exists( $marker ) ) {
 			// No durable intent to recover: revoke directly, without waiting for a lock.
@@ -1080,9 +1779,7 @@ final class SCHR_Exporter {
 				if ( 'csv' === $format ) {
 					$ok = self::write_csv_to_handle( $fh, $kind );
 				} else {
-					$payload = self::build_xml_string( $kind );
-					// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Verify exact bytes written to the prepared spool; WP_Filesystem does not expose stream resources or byte counts.
-					$ok = '' !== $payload && self::csv_io( static fn() => fwrite( $fh, $payload ) ) === strlen( $payload ) && self::csv_io( static fn() => fflush( $fh ) );
+					$ok = self::write_xml_to_handle( $fh, $kind );
 				}
 				if ( ! $ok ) {
 					return self::feed_error( 'generation_failed' );
@@ -1137,6 +1834,11 @@ final class SCHR_Exporter {
 	 * @return array|WP_Error
 	 */
 	public static function generate_snapshot( string $trigger = 'manual' ): array|WP_Error {
+		// Establish the consistent catalog view before capturing its epoch or
+		// acquiring the separate archive commit lock.
+		if ( ! self::acquire_current_reader() ) {
+			return self::feed_error( 'busy' );
+		}
 		$trigger = in_array( $trigger, array( 'manual', 'queued', 'daily', 'cli', 'verification', 'retry' ), true ) ? $trigger : 'manual';
 
 		// A manual snapshot supersedes any delayed save-triggered snapshot that
@@ -1180,7 +1882,11 @@ final class SCHR_Exporter {
 				);
 			}
 
-			$counts = self::kind_counts();
+			$prepared = self::prepare_current_rows();
+			if ( is_wp_error( $prepared ) ) {
+				return $prepared;
+			}
+			$counts = $prepared['counts'];
 
 			$fingerprints = self::current_fingerprints( $counts );
 			$snapshots    = get_option( 'schr_snapshots', array() );
@@ -1415,17 +2121,17 @@ final class SCHR_Exporter {
 		$ctx  = hash_init( 'sha256' );
 		hash_update( $ctx, $kind . "\n" );
 
-		SCHR_Data::walk_export_items_by_kind(
+		$complete = self::walk_export_rows(
 			$kind,
-			static function ( WC_Product $product ) use ( $ctx, $kind ) {
-				$values = array_map( 'strval', array_values( self::public_row( SCHR_Data::row_from_product( $product ), $kind ) ) );
+			static function ( array $row ) use ( $ctx, $kind ) {
+				$values = array_map( 'strval', array_values( self::public_row( $row, $kind ) ) );
 				$json   = wp_json_encode( $values, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 				hash_update( $ctx, ( is_string( $json ) ? $json : '' ) . "\n" );
 				return true;
 			}
 		);
 
-		return hash_final( $ctx );
+		return $complete ? hash_final( $ctx ) : '';
 	}
 
 	/**

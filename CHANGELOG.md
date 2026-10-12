@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4
+
+- Retain bounded current CSV/XML preparation, native cache invalidation and private publication coordination.
+- Preserve archive/index integrity, bounded retries and truthful execution evidence.
+- Prioritize current public reads and morning publication alongside PRO background work.
+- Support the existing product/service/variation model without an artificial 1,000-product limit.
+- Preserve plugin identity, business prices, reference dates and archived files.
+
 ## 1.0.3
 - Digitalni cjenik ima zasebnu Live karticu s postojećim CSV/XML, JSON API i Manifest URL-ovima, uz jasno označenu povijesnu arhivu.
 - Jutarnja pohrana u 06:30 i provjere u 07:00, 07:30 i 07:50 prema vremenskoj zoni WordPressa; ograničeni ponovni pokušaji nakon pogreške ili zauzetog zaključavanja.

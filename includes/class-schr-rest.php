@@ -149,7 +149,16 @@ final class SCHR_REST {
 	 * @param string $format Requested feed format.
 	 */
 	private static function serve_legacy_feed( string $format ): void {
-		$counts = SCHR_Exporter::kind_counts();
+		$prepared = SCHR_Exporter::prepare_current_rows();
+		if ( is_wp_error( $prepared ) ) {
+			status_header( 503 );
+			nocache_headers();
+			header( 'Retry-After: 2' );
+			header( 'Content-Type: text/plain; charset=UTF-8' );
+			echo esc_html( $prepared->get_error_code() );
+			exit;
+		}
+		$counts = $prepared['counts'];
 		if ( $counts['product'] > 0 && 0 === $counts['service'] ) {
 			wp_safe_redirect( home_url( '/sidrena-cijena-hr/proizvodi.' . $format ), 301 );
 			exit;
@@ -189,7 +198,16 @@ final class SCHR_REST {
 			exit;
 		}
 
-		if ( SCHR_Data::count_export_items_by_kind( $kind ) < 1 ) {
+		$prepared = SCHR_Exporter::prepare_current_rows();
+		if ( is_wp_error( $prepared ) ) {
+			status_header( 503 );
+			nocache_headers();
+			header( 'Retry-After: 2' );
+			header( 'Content-Type: text/plain; charset=UTF-8' );
+			echo esc_html( $prepared->get_error_code() );
+			exit;
+		}
+		if ( $prepared['counts'][ $kind ] < 1 ) {
 			status_header( 404 );
 			nocache_headers();
 			header( 'Content-Type: text/plain; charset=UTF-8' );
@@ -236,7 +254,13 @@ final class SCHR_REST {
 				503
 			);
 		}
-		$counts = SCHR_Exporter::kind_counts();
+		$prepared = SCHR_Exporter::prepare_current_rows();
+		if ( is_wp_error( $prepared ) ) {
+			$response = new WP_REST_Response( array( 'code' => $prepared->get_error_code() ), 503 );
+			$response->header( 'Retry-After', '2' );
+			return $response;
+		}
+		$counts = $prepared['counts'];
 		return new WP_REST_Response(
 			array(
 				'generated' => current_datetime()->format( DATE_ATOM ),
@@ -314,6 +338,9 @@ final class SCHR_REST {
 	 * @return WP_REST_Response
 	 */
 	private static function catalog_json_kind( WP_REST_Request $request, string $kind ): WP_REST_Response {
+		if ( ! SCHR_Exporter::acquire_current_reader() ) {
+			return new WP_REST_Response( array( 'code' => 'schr_feed_busy' ), 503 );
+		}
 		if ( ! SCHR_Plugin::file_naming_complete() ) {
 			return new WP_REST_Response(
 				array(

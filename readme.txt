@@ -4,7 +4,7 @@ Tags: woocommerce, prices, croatia, csv, xml
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,6 +123,13 @@ No. The plugin provides technical tools for recording and publishing data. The s
 * Croatian Official Gazette NN 101/2026 — decision concerning publication of product and service price lists: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1213.html
 
 == Changelog ==
+
+= 1.0.4 =
+* Bounded current CSV/XML preparation, cache invalidation and recovery for small catalogues.
+* Preserve atomic archive/index commits and truthful execution markers.
+* Coordinate public reads and morning publication with PRO background work.
+* Tested locally with 30, 500 and 1,000 items including services and variations; no artificial product-count limit.
+* Preserve existing prices, reference dates, settings and archive data.
 
 = 1.0.3 =
 * Added a separate Live automated retrieval card with existing CSV, XML, JSON API and manifest URLs, and clearly labelled historical archives.
