@@ -4,7 +4,7 @@ Tags: woocommerce, prices, croatia, csv, xml
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,10 +119,22 @@ No. The plugin provides technical tools for recording and publishing data. The s
 
 == Legal References ==
 
+* Croatian Consumer Protection Act amendments NN 59/2026: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_06_59_728.html
+
+The automatic reference concerns the standard preceding-30-day rule and uninterrupted reductions. Missing pre-installation history is not invented. Special legal regimes, including perishable goods, require the merchant to verify applicability and the correct reference; the plugin does not infer these from Woo product types. The anchor/reference date is a separate concept from the 30-day sale reference. Media-X Lowest Price 2.1.5 co-installation is not supported because its price HTML may replace the anchor output or duplicate the 30-day reference.
+
+
 * Croatian Official Gazette NN 101/2026 — decision concerning additional price display: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1212.html
 * Croatian Official Gazette NN 101/2026 — decision concerning publication of product and service price lists: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1213.html
 
 == Changelog ==
+
+= 1.0.5 =
+* Include the price effective at the start of the preceding 30-day window, including unchanged prices recorded earlier.
+* Do not publish an unverified numeric reference when automatic history is incomplete; preserve manually verified references.
+* Match the 30-day reference to WooCommerce storefront tax display without changing stored prices or public feeds.
+* Display the 30-day reference independently of the anchor price, including variations and subscription price output.
+* Revalidate older automatic references and preserve history, archives, scheduling and public CSV/XML schemas.
 
 = 1.0.4 =
 * Bounded current CSV/XML preparation, cache invalidation and recovery for small catalogues.

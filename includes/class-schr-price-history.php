@@ -24,6 +24,7 @@ final class SCHR_Price_History {
 	private const META_HISTORY_BASIS = '_schr_price_history_basis';
 	private const WINDOW_DAYS        = 30;
 	private const RETENTION_DAYS     = 40;
+	private const REFERENCE_VERSION  = 2;
 
 	/**
 	 * Registers WooCommerce and scheduled price-history hooks.
@@ -60,6 +61,17 @@ final class SCHR_Price_History {
 		$old_retail_price = SCHR_Data::public_retail_price( $product, $old_price );
 		if ( '' !== $old_retail_price ) {
 			self::append_history( $id, (float) $old_retail_price, time() - 1 );
+		}
+		// A price rise interrupts progressive reductions even when Woo retains
+		// the same sale dates. Begin a new reference window, not the old campaign.
+		if ( $product->is_on_sale() && '' !== $old_price && (float) $product->get_sale_price() > (float) $old_price && (int) get_post_meta( $id, self::META_SALE_STARTED, true ) > 0 ) {
+			update_post_meta( $id, self::META_SALE_STARTED, time() );
+			delete_post_meta( $id, self::META_AUTO_REFERENCE );
+		}
+		$from = $product->get_date_on_sale_from();
+		if ( $product->is_on_sale() && $from && $from->getTimestamp() !== (int) get_post_meta( $id, '_sale_price_dates_from', true ) ) {
+			update_post_meta( $id, self::META_SALE_STARTED, $from->getTimestamp() );
+			delete_post_meta( $id, self::META_AUTO_REFERENCE );
 		}
 
 		self::sync_sale_start( $product );
@@ -127,7 +139,7 @@ final class SCHR_Price_History {
 	 */
 	public static function manual_price( WC_Product $product ): string {
 		$value = (string) $product->get_meta( self::META_MANUAL, true );
-		return ( '' !== $value && is_numeric( $value ) ) ? wc_format_decimal( $value, wc_get_price_decimals() ) : '';
+		return ( '' !== $value && is_numeric( $value ) && is_finite( (float) $value ) && (float) $value >= 0 ) ? wc_format_decimal( $value, wc_get_price_decimals() ) : '';
 	}
 
 	/**
@@ -156,7 +168,7 @@ final class SCHR_Price_History {
 		// could eventually remove the historical entries that defined it.
 		if ( $product->is_on_sale() ) {
 			$snapshot = get_post_meta( (int) $product->get_id(), self::META_AUTO_REFERENCE, true );
-			if ( is_array( $snapshot ) && (int) ( $snapshot['sale_start'] ?? 0 ) === $end ) {
+			if ( is_array( $snapshot ) && self::REFERENCE_VERSION === (int) ( $snapshot['version'] ?? 0 ) && (int) ( $snapshot['sale_start'] ?? 0 ) === $end ) {
 				return array(
 					'value'         => (string) ( $snapshot['value'] ?? '' ),
 					'source'        => (string) ( $snapshot['source'] ?? 'none' ),
@@ -178,7 +190,34 @@ final class SCHR_Price_History {
 	 */
 	public static function lowest_price( WC_Product $product ): string {
 		$state = self::state( $product );
-		return (string) $state['value'];
+		return $state['complete'] ? (string) $state['value'] : '';
+	}
+
+	/**
+	 * Converts the stored base-location retail reference to Woo's storefront basis.
+	 *
+	 * History and manually verified references remain gross retail amounts. Reverse
+	 * only the base tax when Woo stores net prices, then let Woo apply the visitor's
+	 * display rules, including tax exemption, location and inclusive/exclusive mode.
+	 *
+	 * @param WC_Product $product Product whose tax class applies.
+	 * @param string     $retail  Verified retail reference.
+	 * @param string     $context Woo display context: shop or cart.
+	 * @return float
+	 */
+	public static function display_price( WC_Product $product, string $retail, string $context = 'shop' ): float {
+		$raw = (float) $retail;
+		if ( wc_tax_enabled() && $product->is_taxable() && ! wc_prices_include_tax() ) {
+			$rates = WC_Tax::get_base_tax_rates( $product->get_tax_class( 'unfiltered' ) );
+			$raw  -= array_sum( WC_Tax::calc_tax( $raw, $rates, true ) );
+		}
+		return (float) wc_get_price_to_display(
+			$product,
+			array(
+				'price'           => $raw,
+				'display_context' => $context,
+			)
+		);
 	}
 
 	/**
@@ -222,7 +261,8 @@ final class SCHR_Price_History {
 		}
 
 		$from       = $product->get_date_on_sale_from();
-		$sale_start = $from ? $from->getTimestamp() : (int) get_post_meta( $id, self::META_SALE_STARTED, true );
+		$stored     = (int) get_post_meta( $id, self::META_SALE_STARTED, true );
+		$sale_start = $stored > 0 ? $stored : ( $from ? $from->getTimestamp() : 0 );
 		if ( $sale_start <= 0 ) {
 			$sale_start = time(); }
 
@@ -323,12 +363,12 @@ final class SCHR_Price_History {
 	 */
 	private static function reference_end_timestamp( WC_Product $product ): int {
 		if ( $product->is_on_sale() ) {
+			$stored = (int) get_post_meta( (int) $product->get_id(), self::META_SALE_STARTED, true );
+			if ( $stored > 0 ) {
+				return $stored; }
 			$from = $product->get_date_on_sale_from();
 			if ( $from ) {
 				return $from->getTimestamp(); }
-			$stored = (int) $product->get_meta( self::META_SALE_STARTED, true );
-			if ( $stored > 0 ) {
-				return $stored; }
 		}
 		return time();
 	}
@@ -341,13 +381,14 @@ final class SCHR_Price_History {
 	 */
 	private static function freeze_reference_if_needed( int $product_id, int $sale_start ): void {
 		$existing = get_post_meta( $product_id, self::META_AUTO_REFERENCE, true );
-		if ( is_array( $existing ) && (int) ( $existing['sale_start'] ?? 0 ) === $sale_start ) {
+		if ( is_array( $existing ) && self::REFERENCE_VERSION === (int) ( $existing['version'] ?? 0 ) && (int) ( $existing['sale_start'] ?? 0 ) === $sale_start ) {
 			return; }
 		$state = self::calculate_from_history( $product_id, $sale_start );
 		update_post_meta(
 			$product_id,
 			self::META_AUTO_REFERENCE,
 			array(
+				'version'       => self::REFERENCE_VERSION,
 				'sale_start'    => $sale_start,
 				'value'         => (string) $state['value'],
 				'source'        => (string) $state['source'],
@@ -366,20 +407,31 @@ final class SCHR_Price_History {
 	 * @return array{value:string,source:string,complete:bool,coverage_days:int}
 	 */
 	private static function calculate_from_history( int $product_id, int $end ): array {
-		$start             = $end - ( self::WINDOW_DAYS * DAY_IN_SECONDS );
+		$end_date          = ( new DateTimeImmutable( '@' . $end ) )->setTimezone( wp_timezone() );
+		$start             = $end_date->modify( '-30 days' )->getTimestamp();
 		$history           = self::history( $product_id );
 		$prices            = array();
 		$oldest_before_end = 0;
+		$carry             = null;
 
 		foreach ( $history as $entry ) {
 			$ts    = isset( $entry['ts'] ) ? (int) $entry['ts'] : 0;
 			$price = isset( $entry['price'] ) ? (float) $entry['price'] : -1;
-			if ( $ts <= 0 || $price < 0 || $ts >= $end ) {
+			if ( $ts <= 0 || ! is_finite( $price ) || $price < 0 || $ts >= $end ) {
 				continue; }
 			if ( 0 === $oldest_before_end || $ts < $oldest_before_end ) {
 				$oldest_before_end = $ts; }
-			if ( $ts >= $start ) {
+			// The latest event at/before the boundary remains in force until the
+			// next recorded change. An earlier lower price superseded before the
+			// boundary must not participate in this window.
+			if ( $ts <= $start ) {
+				$carry = $price;
+			}
+			if ( $ts > $start ) {
 				$prices[] = $price; }
+		}
+		if ( null !== $carry ) {
+			$prices[] = $carry;
 		}
 
 		if ( ! $prices ) {
@@ -391,11 +443,12 @@ final class SCHR_Price_History {
 			);
 		}
 
-		$coverage = $oldest_before_end ? min( self::WINDOW_DAYS, max( 0, (int) floor( ( $end - $oldest_before_end ) / DAY_IN_SECONDS ) ) ) : 0;
+		$complete = null !== $carry;
+		$coverage = $complete ? self::WINDOW_DAYS : ( $oldest_before_end ? min( self::WINDOW_DAYS - 1, max( 0, (int) floor( ( $end - $oldest_before_end ) / DAY_IN_SECONDS ) ) ) : 0 );
 		return array(
 			'value'         => wc_format_decimal( min( $prices ), wc_get_price_decimals() ),
-			'source'        => $coverage >= self::WINDOW_DAYS ? 'auto' : 'auto_partial',
-			'complete'      => $coverage >= self::WINDOW_DAYS,
+			'source'        => $complete ? 'auto' : 'auto_partial',
+			'complete'      => $complete,
 			'coverage_days' => $coverage,
 		);
 	}
@@ -408,7 +461,7 @@ final class SCHR_Price_History {
 	 * @param int   $timestamp  History timestamp.
 	 */
 	private static function append_history( int $product_id, float $price, int $timestamp ): void {
-		if ( $product_id <= 0 || $price < 0 || $timestamp <= 0 ) {
+		if ( $product_id <= 0 || ! is_finite( $price ) || $price < 0 || $timestamp <= 0 ) {
 			return; }
 		$history = self::history( $product_id );
 		$last    = $history ? end( $history ) : null;
@@ -420,8 +473,20 @@ final class SCHR_Price_History {
 			'ts'    => $timestamp,
 			'price' => $price,
 		);
-		$cutoff    = time() - ( self::RETENTION_DAYS * DAY_IN_SECONDS );
-		$history   = array_values( array_filter( $history, static fn( $e ) => is_array( $e ) && (int) ( $e['ts'] ?? 0 ) >= $cutoff ) );
+		usort( $history, static fn( $a, $b ) => (int) ( $a['ts'] ?? 0 ) <=> (int) ( $b['ts'] ?? 0 ) );
+		$cutoff = time() - ( self::RETENTION_DAYS * DAY_IN_SECONDS );
+		$carry  = null;
+		$recent = array();
+		foreach ( $history as $entry ) {
+			if ( (int) $entry['ts'] < $cutoff ) {
+				$carry = $entry;
+			} else {
+				$recent[] = $entry;
+			}
+		}
+		// Keep the final carry-in event as evidence of an unchanged price. The
+		// bounded entry cap still makes truncated dense history explicitly partial.
+		$history = null === $carry ? $recent : array_merge( array( $carry ), $recent );
 		if ( count( $history ) > 180 ) {
 			$history = array_slice( $history, -180 ); }
 		update_post_meta( $product_id, self::META_HISTORY, $history );
@@ -438,7 +503,8 @@ final class SCHR_Price_History {
 		$history = get_post_meta( $product_id, self::META_HISTORY, true );
 		if ( ! is_array( $history ) ) {
 			return array(); }
-		usort( $history, static fn( $a, $b ) => (int) ( $a['ts'] ?? 0 ) <=> (int) ( $b['ts'] ?? 0 ) );
+		$history = array_values( array_filter( $history, static fn( $entry ) => is_array( $entry ) && isset( $entry['ts'], $entry['price'] ) && is_numeric( $entry['ts'] ) && is_numeric( $entry['price'] ) && is_finite( (float) $entry['price'] ) && (float) $entry['price'] >= 0 && (int) $entry['ts'] > 0 ) );
+		usort( $history, static fn( $a, $b ) => (int) $a['ts'] <=> (int) $b['ts'] );
 		return $history;
 	}
 }

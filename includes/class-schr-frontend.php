@@ -118,8 +118,8 @@ final class SCHR_Frontend {
 		if ( '' !== $lowest_30d ) {
 			$item_data[] = array(
 				'key'     => SCHR_I18n::text( static fn() => __( 'Lowest price in the previous 30 days', 'web-studio-sime-sidrena-cijena-hr' ) ),
-				'value'   => wp_strip_all_tags( wc_price( (float) $lowest_30d ) ),
-				'display' => wc_price( (float) $lowest_30d ),
+				'value'   => wp_strip_all_tags( wc_price( SCHR_Price_History::display_price( $product, $lowest_30d, 'cart' ) ) ),
+				'display' => wc_price( SCHR_Price_History::display_price( $product, $lowest_30d, 'cart' ) ),
 			);
 		}
 		if ( '' === $anchor ) {
@@ -202,30 +202,41 @@ final class SCHR_Frontend {
 					$dates[]  = SCHR_Data::anchor_date( $variation );
 				}
 			}
-			if ( ! $prices ) {
-				return ''; }
-			$min        = min( $prices );
-			$max        = max( $prices );
-			$price_html = $min === $max ? wc_price( $min ) : wc_price( $min ) . ' – ' . wc_price( $max );
-			$date_text  = '';
-			if ( 'yes' === $settings['show_anchor_date'] ) {
-				$date_text = count( array_unique( $dates ) ) === 1 ? ' (' . esc_html( self::format_date( $dates[0] ) ) . ')' : esc_html( SCHR_I18n::text( static fn() => ' ' . __( '(different dates)', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) );
+			$inner = '';
+			if ( $prices ) {
+				$min        = min( $prices );
+				$max        = max( $prices );
+				$price_html = $min === $max ? wc_price( $min ) : wc_price( $min ) . ' – ' . wc_price( $max );
+				$date_text  = '';
+				if ( 'yes' === $settings['show_anchor_date'] ) {
+					$date_text = count( array_unique( $dates ) ) === 1 ? ' (' . esc_html( self::format_date( $dates[0] ) ) . ')' : esc_html( SCHR_I18n::text( static fn() => ' ' . __( '(different dates)', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) );
+				}
+				$inner = '<span class="schr-anchor-line"><span class="schr-anchor-label">' . esc_html( (string) $settings['frontend_label'] ) . $date_text . ':</span> <strong>' . wp_kses_post( $price_html ) . '</strong></span>';
 			}
-			$inner         = '<span class="schr-anchor-line"><span class="schr-anchor-label">' . esc_html( (string) $settings['frontend_label'] ) . $date_text . ':</span> <strong>' . wp_kses_post( $price_html ) . '</strong></span>';
 			$lowest_prices = array();
+			$incomplete    = false;
 			foreach ( $product->get_children() as $variation_id ) {
 				$variation = wc_get_product( $variation_id );
 				if ( ! $variation || ! $variation->is_on_sale() ) {
 					continue; }
 				$lowest = SCHR_Price_History::lowest_price( $variation );
 				if ( '' !== $lowest ) {
-					$lowest_prices[] = (float) $lowest; }
+					$lowest_prices[] = SCHR_Price_History::display_price( $variation, $lowest );
+				} else {
+					$incomplete = true;
+				}
 			}
-			if ( $lowest_prices ) {
+			if ( $lowest_prices && ! $incomplete ) {
 				$lowest_min  = min( $lowest_prices );
 				$lowest_max  = max( $lowest_prices );
 				$lowest_html = $lowest_min === $lowest_max ? wc_price( $lowest_min ) : wc_price( $lowest_min ) . ' – ' . wc_price( $lowest_max );
 				$inner      .= '<span class="schr-lowest30-line"><span>' . esc_html( SCHR_I18n::text( static fn() => __( 'Lowest price in the previous 30 days', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . ':</span> <strong>' . wp_kses_post( $lowest_html ) . '</strong></span>';
+			}
+			if ( $incomplete ) {
+				$inner .= self::incomplete_history_html();
+			}
+			if ( '' === $inner ) {
+				return '';
 			}
 			return '<span class="schr-anchor-price schr-style-' . esc_attr( $style ) . '" data-schr-variable-anchor="1" data-schr-product-id="' . esc_attr( (string) $product->get_id() ) . '">' . $inner . '</span>';
 		}
@@ -244,9 +255,7 @@ final class SCHR_Frontend {
 	 * @return string
 	 */
 	public static function anchor_inner_html( WC_Product $product ): string {
-		$anchor = SCHR_Data::anchor_price( $product );
-		if ( '' === $anchor ) {
-			return ''; }
+		$anchor    = SCHR_Data::anchor_price( $product );
 		$settings  = SCHR_Plugin::get_settings();
 		$label     = esc_html( (string) $settings['frontend_label'] );
 		$date_text = 'yes' === $settings['show_anchor_date'] ? ' (' . esc_html( self::format_date( SCHR_Data::anchor_date( $product ) ) ) . ')' : '';
@@ -254,12 +263,25 @@ final class SCHR_Frontend {
 		if ( $product->is_on_sale() ) {
 			$lowest_30d = SCHR_Price_History::lowest_price( $product );
 			if ( '' !== $lowest_30d ) {
-				$html .= '<span class="schr-lowest30-line"><span>' . esc_html( SCHR_I18n::text( static fn() => __( 'Lowest price in the previous 30 days', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . ':</span> <strong>' . wp_kses_post( wc_price( (float) $lowest_30d ) ) . '</strong></span>';
+				$html .= '<span class="schr-lowest30-line"><span>' . esc_html( SCHR_I18n::text( static fn() => __( 'Lowest price in the previous 30 days', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . ':</span> <strong>' . wp_kses_post( wc_price( SCHR_Price_History::display_price( $product, $lowest_30d ) ) ) . '</strong></span>';
+			} else {
+				$html .= self::incomplete_history_html();
 			}
 		}
-		$html    .= '<span class="schr-anchor-line"><span class="schr-anchor-label">' . $label . $date_text . ':</span> <strong>' . wp_kses_post( wc_price( (float) $anchor ) ) . '</strong></span>';
+		if ( '' !== $anchor ) {
+			$html .= '<span class="schr-anchor-line"><span class="schr-anchor-label">' . $label . $date_text . ':</span> <strong>' . wp_kses_post( wc_price( (float) $anchor ) ) . '</strong></span>';
+		}
 		$filtered = (string) apply_filters( 'schr_anchor_inner_html', $html, $product, $anchor, $settings );
 		return wp_kses_post( $filtered );
+	}
+
+	/**
+	 * Explains an unavailable reference without publishing an unverified number.
+	 *
+	 * @return string
+	 */
+	private static function incomplete_history_html(): string {
+		return '<span class="schr-lowest30-notice">' . esc_html( SCHR_I18n::text( static fn() => __( 'The lowest price for the previous 30 days has not been verified.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</span>';
 	}
 
 	/**

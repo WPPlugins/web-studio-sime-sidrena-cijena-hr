@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.5
+
+- Correct carry-in price intervals and calendar-day boundaries in Europe/Zagreb.
+- Retain a bounded carry-in history entry and revalidate older frozen automatic references.
+- Omit unverified numeric references, preserving verified manual data and independent anchor output.
+- Convert the stored retail reference through WooCommerce tax display APIs.
+- Preserve subscription periods and existing CSV/XML, archive, scheduler and PRO contracts.
+
+
 ## 1.0.4
 
 - Retain bounded current CSV/XML preparation, native cache invalidation and private publication coordination.

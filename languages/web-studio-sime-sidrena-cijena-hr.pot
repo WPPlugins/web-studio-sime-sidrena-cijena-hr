@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Web Studio Šime – Sidrena cijena HR for WooCommerce 1.0.4\n"
+"Project-Id-Version: Web Studio Šime – Sidrena cijena HR for WooCommerce 1.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/web-studio-sime-sidrena-cijena-hr\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-12T09:24:58+00:00\n"
+"POT-Creation-Date: 2026-10-15T22:23:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: web-studio-sime-sidrena-cijena-hr\n"
@@ -1211,8 +1211,8 @@ msgstr ""
 
 #: includes/class-schr-admin.php:818
 #: includes/class-schr-frontend.php:120
-#: includes/class-schr-frontend.php:228
-#: includes/class-schr-frontend.php:257
+#: includes/class-schr-frontend.php:233
+#: includes/class-schr-frontend.php:266
 msgid "Lowest price in the previous 30 days"
 msgstr ""
 
@@ -1958,6 +1958,10 @@ msgstr ""
 
 #: includes/class-schr-frontend.php:212
 msgid "(different dates)"
+msgstr ""
+
+#: includes/class-schr-frontend.php:284
+msgid "The lowest price for the previous 30 days has not been verified."
 msgstr ""
 
 #. translators: Numbered placeholders contain the processed counts or the localized item count.
@@ -2978,23 +2982,23 @@ msgstr ""
 msgid "WordPress uses a fixed UTC offset. Because of daylight saving time, the Europe/Zagreb time zone is recommended under Settings → General."
 msgstr ""
 
-#: includes/class-schr-price-history.php:194
+#: includes/class-schr-price-history.php:233
 msgid "A manually verified value is being used."
 msgstr ""
 
 #. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
-#: includes/class-schr-price-history.php:198
+#: includes/class-schr-price-history.php:237
 #, php-format
 msgid "Automatic calculation from the full 30-day history: %1$s"
 msgstr ""
 
 #. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
-#: includes/class-schr-price-history.php:202
+#: includes/class-schr-price-history.php:241
 #, php-format
 msgid "Automatic history currently covers %1$d days. For a discount, verify the value or enter it manually."
 msgstr ""
 
-#: includes/class-schr-price-history.php:204
+#: includes/class-schr-price-history.php:243
 msgid "The plugin does not yet have enough history. For a discount, enter the verified lowest price from the previous 30 days."
 msgstr ""
 

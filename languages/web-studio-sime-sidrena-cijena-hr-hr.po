@@ -3,7 +3,7 @@
 # This file is distributed under GPL-2.0-or-later, the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sidrena cijena HR 1.0.4\n"
+"Project-Id-Version: Sidrena cijena HR 1.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/web-studio-sime-sidrena-cijena-hr/\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
@@ -3782,3 +3782,6 @@ msgstr "Priprema aktualnog cjenika još traje. Pokušajte ponovno uskoro."
 
 msgid "Price history reconciliation is still in progress."
 msgstr "Provjera povijesti cijena još traje."
+
+msgid "The lowest price for the previous 30 days has not been verified."
+msgstr "Najniža cijena za prethodnih 30 dana nije potvrđena."
