@@ -3,7 +3,7 @@
 # This file is distributed under GPL-2.0-or-later, the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sidrena cijena HR 1.0.5\n"
+"Project-Id-Version: Sidrena cijena HR 1.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/web-studio-sime-sidrena-cijena-hr/\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
@@ -3785,3 +3785,21 @@ msgstr "Provjera povijesti cijena još traje."
 
 msgid "The lowest price for the previous 30 days has not been verified."
 msgstr "Najniža cijena za prethodnih 30 dana nije potvrđena."
+
+msgid "Saved date"
+msgstr "Spremljeni datum"
+
+msgid "Date first listed for sale"
+msgstr "Datum prvog uvrštenja u prodaju"
+
+msgid "Select only if the item did not exist on the reference date, then enter its verified first listing date below. The anchor price must be its price at first listing."
+msgstr "Označite samo ako stavka nije postojala na referentni datum pa ispod unesite potvrđeni datum prvog uvrštenja u prodaju. Sidrena cijena mora biti cijena pri prvom uvrštenju."
+
+msgid "Enter the actual first listing date, not the date of a later price change. The existing anchor price is not changed automatically."
+msgstr "Unesite stvarni datum prvog uvrštenja, a ne datum kasnije promjene cijene. Postojeća sidrena cijena ne mijenja se automatski."
+
+msgid "The first listing date must be a real date after 10.09.2026. and not in the future. The previous date and introduced-later flag were preserved."
+msgstr "Datum prvog uvrštenja mora biti stvaran datum nakon 10.09.2026. i ne smije biti u budućnosti. Prethodni datum i oznaka naknadnog uvrštenja sačuvani su."
+
+msgid "Verify the first listing date for the item introduced after the reference date."
+msgstr "Provjerite datum prvog uvrštenja stavke uvedene nakon referentnog datuma."

@@ -49,11 +49,23 @@
     var show=select.value==='product';
     root.querySelectorAll('.schr-product-only').forEach(function(el){el.style.display=show?'':'none';});
   }
+  function toggleFirstListing(checkbox){
+    var root=checkbox.closest('.woocommerce_variation') || checkbox.closest('.options_group');
+    if(!root) return;
+    root.querySelectorAll('.schr-first-listing-date').forEach(function(row){
+      var input=row.querySelector('input');
+      row.hidden=!checkbox.checked;
+      row.style.display=checkbox.checked?'':'none';
+      if(input){input.disabled=!checkbox.checked;input.required=checkbox.checked;}
+    });
+  }
   function initProductFields(){
     document.querySelectorAll('select[name="_schr_item_kind"], select[name^="_schr_item_kind["]').forEach(toggleGroup);
+    document.querySelectorAll('input[name="_schr_introduced_later"], input[name^="_schr_introduced_later["]').forEach(toggleFirstListing);
   }
   document.addEventListener('change', function(e){
     if(e.target.matches('select[name="_schr_item_kind"], select[name^="_schr_item_kind["]')) toggleGroup(e.target);
+    if(e.target.matches('input[name="_schr_introduced_later"], input[name^="_schr_introduced_later["]')) toggleFirstListing(e.target);
   });
   document.addEventListener('DOMContentLoaded', initProductFields);
   if(window.jQuery){ window.jQuery(document.body).on('woocommerce_variations_loaded woocommerce_variations_added', initProductFields); }

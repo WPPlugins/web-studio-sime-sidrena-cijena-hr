@@ -712,6 +712,8 @@ final class SCHR_Import_Export {
 			$anchor_date = self::normalize_date( $date_raw );
 			if ( '' === $anchor_date ) {
 				$errors[] = SCHR_I18n::text( static fn() => __( 'The reference date was not recognized.', 'web-studio-sime-sidrena-cijena-hr' ) ); }
+		} elseif ( $product && '' !== (string) $product->get_meta( SCHR_Data::META_ANCHOR_DATE, true ) ) {
+			$anchor_date = (string) $product->get_meta( SCHR_Data::META_ANCHOR_DATE, true );
 		} elseif ( '' !== $anchor_price ) {
 			$settings    = SCHR_Plugin::get_settings();
 			$anchor_date = (string) $settings['default_anchor_date'];
@@ -722,7 +724,7 @@ final class SCHR_Import_Export {
 		if ( '' === $anchor_price && true !== $introduced ) {
 			$errors[] = SCHR_I18n::text( static fn() => __( 'The anchor price or the flag that the item was introduced after the reference date is missing.', 'web-studio-sime-sidrena-cijena-hr' ) );
 		}
-		if ( '' !== $anchor_price && true === $introduced ) {
+		if ( '' !== $anchor_price && true === $introduced && ! SCHR_Data::is_first_listing_date( $anchor_date ) ) {
 			$warnings[] = SCHR_I18n::text( static fn() => __( 'The row contains both an anchor price and a flag that the item was introduced later; review the data.', 'web-studio-sime-sidrena-cijena-hr' ) );
 		}
 
@@ -737,8 +739,13 @@ final class SCHR_Import_Export {
 		}
 
 		if ( '' !== $anchor_date ) {
-			$effective_kind = '' !== $item_kind ? $item_kind : ( $product ? SCHR_Data::item_kind( $product ) : (string) ( SCHR_Plugin::get_settings()['default_item_kind'] ?? 'service' ) );
-			if ( 'service' === $effective_kind && '2026-09-10' !== $anchor_date ) {
+			$effective_kind       = '' !== $item_kind ? $item_kind : ( $product ? SCHR_Data::item_kind( $product ) : (string) ( SCHR_Plugin::get_settings()['default_item_kind'] ?? 'service' ) );
+			$effective_introduced = true === $introduced || ( null === $introduced && $product && 'yes' === $product->get_meta( SCHR_Data::META_INTRODUCED_LATER, true ) );
+			if ( $effective_introduced ) {
+				if ( ! SCHR_Data::is_first_listing_date( $anchor_date ) ) {
+					$errors[] = SCHR_I18n::text( static fn() => __( 'Verify the first listing date for the item introduced after the reference date.', 'web-studio-sime-sidrena-cijena-hr' ) );
+				}
+			} elseif ( 'service' === $effective_kind && '2026-09-10' !== $anchor_date ) {
 				$errors[] = SCHR_I18n::text( static fn() => __( 'For a service, the reference date must be 10.09.2026.', 'web-studio-sime-sidrena-cijena-hr' ) );
 			} elseif ( 'product' === $effective_kind && ! in_array( $anchor_date, array( '2026-09-10', '2025-05-02' ), true ) ) {
 				$errors[] = SCHR_I18n::text( static fn() => __( 'The product reference date must be 10.09.2026. or, only for applicable previously covered categories, 02.05.2025.', 'web-studio-sime-sidrena-cijena-hr' ) );

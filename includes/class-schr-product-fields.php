@@ -70,10 +70,7 @@ final class SCHR_Product_Fields {
 				'id'          => SCHR_Data::META_ANCHOR_DATE,
 				'label'       => SCHR_I18n::text( static fn() => __( 'Reference date', 'web-studio-sime-sidrena-cijena-hr' ) ),
 				'value'       => SCHR_Data::anchor_date( $product ),
-				'options'     => array(
-					'2026-09-10' => SCHR_I18n::text( static fn() => __( '10.09.2026. — standard', 'web-studio-sime-sidrena-cijena-hr' ) ),
-					'2025-05-02' => SCHR_I18n::text( static fn() => __( '02.05.2025. — only product categories already covered by the earlier decision', 'web-studio-sime-sidrena-cijena-hr' ) ),
-				),
+				'options'     => self::date_options( $product ),
 				'desc_tip'    => true,
 				'description' => SCHR_I18n::text( static fn() => __( 'For services use 10.09.2026.; use 02.05.2025. only for the applicable product categories already covered by the earlier decision.', 'web-studio-sime-sidrena-cijena-hr' ) ),
 			)
@@ -84,9 +81,11 @@ final class SCHR_Product_Fields {
 				'id'          => SCHR_Data::META_INTRODUCED_LATER,
 				'label'       => SCHR_I18n::text( static fn() => __( 'Introduced after reference date', 'web-studio-sime-sidrena-cijena-hr' ) ),
 				'value'       => $product->get_meta( SCHR_Data::META_INTRODUCED_LATER, true ),
-				'description' => SCHR_I18n::text( static fn() => __( 'Select only if the item did not exist on the reference date. This is an informational flag; verify the legal treatment of such items separately.', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				'description' => SCHR_I18n::text( static fn() => __( 'Select only if the item did not exist on the reference date, then enter its verified first listing date below. The anchor price must be its price at first listing.', 'web-studio-sime-sidrena-cijena-hr' ) ),
 			)
 		);
+
+		self::first_listing_field( $product );
 
 		woocommerce_wp_text_input(
 			array(
@@ -210,10 +209,7 @@ final class SCHR_Product_Fields {
 				'name'          => SCHR_Data::META_ANCHOR_DATE . $suffix,
 				'label'         => SCHR_I18n::text( static fn() => __( 'Reference date', 'web-studio-sime-sidrena-cijena-hr' ) ),
 				'value'         => SCHR_Data::anchor_date( $product ),
-				'options'       => array(
-					'2026-09-10' => SCHR_I18n::text( static fn() => __( '10.09.2026. — standard', 'web-studio-sime-sidrena-cijena-hr' ) ),
-					'2025-05-02' => SCHR_I18n::text( static fn() => __( '02.05.2025. — only product categories already covered by the earlier decision', 'web-studio-sime-sidrena-cijena-hr' ) ),
-				),
+				'options'       => self::date_options( $product ),
 				'wrapper_class' => 'form-row form-row-first',
 			)
 		);
@@ -282,6 +278,7 @@ final class SCHR_Product_Fields {
 				'wrapper_class' => 'form-row form-row-full',
 			)
 		);
+		self::first_listing_field( $product, $suffix );
 	}
 
 	/**
@@ -308,6 +305,7 @@ final class SCHR_Product_Fields {
 			SCHR_Data::META_UNIT,
 			SCHR_Data::META_UNIT_PRICE,
 			SCHR_Data::META_INTRODUCED_LATER,
+			'_schr_first_listing_date',
 		) as $key ) {
 			// can_save_variation_request() verifies WooCommerce's save-variations nonce first.
     		// phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -334,10 +332,7 @@ final class SCHR_Product_Fields {
 			}
 		}
 
-		if ( isset( $source[ SCHR_Data::META_ANCHOR_DATE ] ) ) {
-			$date = self::sanitize_date( (string) wp_unslash( $source[ SCHR_Data::META_ANCHOR_DATE ] ) );
-			$product->update_meta_data( SCHR_Data::META_ANCHOR_DATE, $date );
-		}
+		self::save_date_fields( $product, $source );
 
 		$limits = array(
 			SCHR_Data::META_SPECIAL_SALE_NAME => 160,
@@ -367,7 +362,6 @@ final class SCHR_Product_Fields {
 			}
 		}
 
-		$product->update_meta_data( SCHR_Data::META_INTRODUCED_LATER, isset( $source[ SCHR_Data::META_INTRODUCED_LATER ] ) ? 'yes' : 'no' );
 		$product->save_meta_data();
 
 		// These plugin-specific fields are saved after WooCommerce's core product
@@ -434,16 +428,82 @@ final class SCHR_Product_Fields {
 	}
 
 	/**
-	 * Sanitizes a supported statutory reference date.
+	 * Include an existing date so simply opening and saving never substitutes it.
 	 *
-	 * @param string $value Submitted date value.
-	 *
-	 * @return string
+	 * @param WC_Product $product Product being edited.
+	 * @return array
 	 */
-	private static function sanitize_date( string $value ): string {
-		$value = trim( sanitize_text_field( $value ) );
-		if ( '' === $value ) {
-			return ''; }
-		return in_array( $value, array( '2026-09-10', '2025-05-02' ), true ) ? $value : '';
+	private static function date_options( WC_Product $product ): array {
+		$options = array(
+			'2026-09-10' => SCHR_I18n::text( static fn() => __( '10.09.2026. — standard', 'web-studio-sime-sidrena-cijena-hr' ) ),
+			'2025-05-02' => SCHR_I18n::text( static fn() => __( '02.05.2025. — only product categories already covered by the earlier decision', 'web-studio-sime-sidrena-cijena-hr' ) ),
+		);
+
+		$date = SCHR_Data::anchor_date( $product );
+		if ( '' !== $date && ! isset( $options[ $date ] ) ) {
+			$options[ $date ] = $date . ' — ' . SCHR_I18n::text( static fn() => __( 'Saved date', 'web-studio-sime-sidrena-cijena-hr' ) );
+		}
+		return $options;
+	}
+
+	/**
+	 * Render a first listing editor for the existing authoritative anchor date.
+	 *
+	 * @param WC_Product $product Product or variation being edited.
+	 * @param string     $suffix Variation field suffix, if any.
+	 */
+	private static function first_listing_field( WC_Product $product, string $suffix = '' ): void {
+		$date = (string) $product->get_meta( SCHR_Data::META_ANCHOR_DATE, true );
+		woocommerce_wp_text_input(
+			array(
+				'id'                => '_schr_first_listing_date' . $suffix,
+				'name'              => '_schr_first_listing_date' . $suffix,
+				'label'             => SCHR_I18n::text( static fn() => __( 'Date first listed for sale', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				'type'              => 'date',
+				'value'             => in_array( $date, array( '2026-09-10', '2025-05-02' ), true ) ? '' : $date,
+				'wrapper_class'     => 'form-row form-row-full schr-first-listing-date',
+				'description'       => SCHR_I18n::text( static fn() => __( 'Enter the actual first listing date, not the date of a later price change. The existing anchor price is not changed automatically.', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				'custom_attributes' => array(
+					'min' => '2026-09-11',
+					'max' => wp_date( 'Y-m-d' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Persist an explicit valid date; never erase or reset dates on bad input.
+	 *
+	 * The first-listing field edits META_ANCHOR_DATE directly. There is no second
+	 * competing metadata value and no migration of historical prices or dates.
+	 *
+	 * @param WC_Product $product Product or variation being saved.
+	 * @param array      $source Nonce-verified request fields.
+	 */
+	private static function save_date_fields( WC_Product $product, array $source ): void {
+		$stored     = (string) $product->get_meta( SCHR_Data::META_ANCHOR_DATE, true );
+		$introduced = isset( $source[ SCHR_Data::META_INTRODUCED_LATER ] ) && is_scalar( $source[ SCHR_Data::META_INTRODUCED_LATER ] ) && in_array( (string) $source[ SCHR_Data::META_INTRODUCED_LATER ], array( 'yes', '1', 'on' ), true );
+		$has_first  = isset( $source['_schr_first_listing_date'] ) && is_scalar( $source['_schr_first_listing_date'] );
+		$first      = $has_first ? trim( sanitize_text_field( wp_unslash( (string) $source['_schr_first_listing_date'] ) ) ) : '';
+		if ( $introduced ) {
+			if ( '' === $first && SCHR_Data::is_first_listing_date( $stored ) ) {
+				// Preserve dates entered before this field existed, including stale forms.
+				$product->update_meta_data( SCHR_Data::META_INTRODUCED_LATER, 'yes' );
+				return;
+			}
+			if ( ! SCHR_Data::is_first_listing_date( $first ) ) {
+				WC_Admin_Meta_Boxes::add_error( SCHR_I18n::text( static fn() => __( 'The first listing date must be a real date after 10.09.2026. and not in the future. The previous date and introduced-later flag were preserved.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
+				return;
+			}
+			$product->update_meta_data( SCHR_Data::META_ANCHOR_DATE, $first );
+		} elseif ( isset( $source[ SCHR_Data::META_ANCHOR_DATE ] ) && is_scalar( $source[ SCHR_Data::META_ANCHOR_DATE ] ) ) {
+			$date = trim( sanitize_text_field( wp_unslash( (string) $source[ SCHR_Data::META_ANCHOR_DATE ] ) ) );
+			// Keep an unset historical date unset when the UI shows its default.
+			$unchanged_default = '' === $stored && SCHR_Data::anchor_date( $product ) === $date;
+			if ( ! $unchanged_default && ( $date === $stored || in_array( $date, array( '2026-09-10', '2025-05-02' ), true ) ) ) {
+				$product->update_meta_data( SCHR_Data::META_ANCHOR_DATE, $date );
+			}
+		}
+		$product->update_meta_data( SCHR_Data::META_INTRODUCED_LATER, $introduced ? 'yes' : 'no' );
 	}
 }

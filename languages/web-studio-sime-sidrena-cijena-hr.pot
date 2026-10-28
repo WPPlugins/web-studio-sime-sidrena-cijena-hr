@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Web Studio Šime – Sidrena cijena HR for WooCommerce 1.0.5\n"
+"Project-Id-Version: Web Studio Šime – Sidrena cijena HR for WooCommerce 1.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/web-studio-sime-sidrena-cijena-hr\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-15T22:23:17+00:00\n"
+"POT-Creation-Date: 2026-10-20T18:47:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: web-studio-sime-sidrena-cijena-hr\n"
@@ -203,7 +203,7 @@ msgstr ""
 
 #: includes/class-schr-admin.php:426
 #: includes/class-schr-dashboard-widget.php:81
-#: includes/class-schr-import-export.php:808
+#: includes/class-schr-import-export.php:815
 msgid "Ready"
 msgstr ""
 
@@ -873,7 +873,7 @@ msgstr ""
 #: includes/class-schr-onboarding.php:219
 #: includes/class-schr-onboarding.php:358
 #: includes/class-schr-product-fields.php:48
-#: includes/class-schr-product-fields.php:191
+#: includes/class-schr-product-fields.php:190
 msgid "Service"
 msgstr ""
 
@@ -881,7 +881,7 @@ msgstr ""
 #: includes/class-schr-onboarding.php:219
 #: includes/class-schr-onboarding.php:358
 #: includes/class-schr-product-fields.php:49
-#: includes/class-schr-product-fields.php:192
+#: includes/class-schr-product-fields.php:191
 msgid "Product"
 msgstr ""
 
@@ -890,14 +890,12 @@ msgid "Default reference date"
 msgstr ""
 
 #: includes/class-schr-admin.php:690
-#: includes/class-schr-product-fields.php:74
-#: includes/class-schr-product-fields.php:214
+#: includes/class-schr-product-fields.php:438
 msgid "10.09.2026. — standard"
 msgstr ""
 
 #: includes/class-schr-admin.php:691
-#: includes/class-schr-product-fields.php:75
-#: includes/class-schr-product-fields.php:215
+#: includes/class-schr-product-fields.php:439
 msgid "02.05.2025. — only product categories already covered by the earlier decision"
 msgstr ""
 
@@ -1199,7 +1197,7 @@ msgstr ""
 
 #. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
 #: includes/class-schr-admin.php:817
-#: includes/class-schr-product-fields.php:201
+#: includes/class-schr-product-fields.php:200
 msgid "Anchor price"
 msgstr ""
 
@@ -1726,8 +1724,8 @@ msgid "Bulk processing progress"
 msgstr ""
 
 #: includes/class-schr-admin.php:965
-#: includes/class-schr-import-export.php:839
-#: includes/class-schr-import-export.php:871
+#: includes/class-schr-import-export.php:846
+#: includes/class-schr-import-export.php:878
 msgid "Preparing…"
 msgstr ""
 
@@ -1778,8 +1776,8 @@ msgid "Unknown bulk action."
 msgstr ""
 
 #: includes/class-schr-bulk.php:290
-#: includes/class-schr-import-export.php:1008
-#: includes/class-schr-import-export.php:1018
+#: includes/class-schr-import-export.php:1015
+#: includes/class-schr-import-export.php:1025
 msgid "You do not have permission for this action."
 msgstr ""
 
@@ -1876,51 +1874,56 @@ msgstr ""
 msgid "Open overview"
 msgstr ""
 
-#: includes/class-schr-data.php:303
+#: includes/class-schr-data.php:316
 msgid "A valid retail price is missing."
 msgstr ""
 
-#: includes/class-schr-data.php:307
+#: includes/class-schr-data.php:320
 msgid "Anchor price is missing. The item is marked as introduced after the reference date; verify that this flag is correct."
 msgstr ""
 
-#: includes/class-schr-data.php:309
+#: includes/class-schr-data.php:322
 msgid "Anchor price is missing."
 msgstr ""
 
-#: includes/class-schr-data.php:313
-msgid "For a service, the reference date under the current Decision should be 10.09.2026."
-msgstr ""
-
-#: includes/class-schr-data.php:315
-msgid "The product reference date is not one of the currently prescribed dates (10.09.2026. or, only for previously covered product categories, 02.05.2025.)."
-msgstr ""
-
-#: includes/class-schr-data.php:318
-msgid "The item is discounted, but the name of the special form of sale is missing."
-msgstr ""
-
-#: includes/class-schr-data.php:323
-msgid "The discounted product is missing the lowest price from the previous 30 days."
-msgstr ""
-
-#: includes/class-schr-data.php:325
-msgid "Automatic price history does not yet cover a full 30 days; verify or enter the value manually."
+#: includes/class-schr-data.php:327
+#: includes/class-schr-import-export.php:746
+msgid "Verify the first listing date for the item introduced after the reference date."
 msgstr ""
 
 #: includes/class-schr-data.php:330
-msgid "Product SKU is missing."
+msgid "For a service, the reference date under the current Decision should be 10.09.2026."
 msgstr ""
 
 #: includes/class-schr-data.php:332
+msgid "The product reference date is not one of the currently prescribed dates (10.09.2026. or, only for previously covered product categories, 02.05.2025.)."
+msgstr ""
+
+#: includes/class-schr-data.php:335
+msgid "The item is discounted, but the name of the special form of sale is missing."
+msgstr ""
+
+#: includes/class-schr-data.php:340
+msgid "The discounted product is missing the lowest price from the previous 30 days."
+msgstr ""
+
+#: includes/class-schr-data.php:342
+msgid "Automatic price history does not yet cover a full 30 days; verify or enter the value manually."
+msgstr ""
+
+#: includes/class-schr-data.php:347
+msgid "Product SKU is missing."
+msgstr ""
+
+#: includes/class-schr-data.php:349
 msgid "Product brand is missing."
 msgstr ""
 
-#: includes/class-schr-data.php:336
+#: includes/class-schr-data.php:353
 msgid "A unit price is entered, but the unit of measure is missing."
 msgstr ""
 
-#: includes/class-schr-data.php:338
+#: includes/class-schr-data.php:355
 msgid "A unit of measure is entered, but the unit price is missing."
 msgstr ""
 
@@ -2360,220 +2363,220 @@ msgstr ""
 msgid "The reference date was not recognized."
 msgstr ""
 
-#: includes/class-schr-import-export.php:718
+#: includes/class-schr-import-export.php:720
 msgid "The reference date is missing; the default date will be used"
 msgstr ""
 
-#: includes/class-schr-import-export.php:723
+#: includes/class-schr-import-export.php:725
 msgid "The anchor price or the flag that the item was introduced after the reference date is missing."
 msgstr ""
 
-#: includes/class-schr-import-export.php:726
+#: includes/class-schr-import-export.php:728
 msgid "The row contains both an anchor price and a flag that the item was introduced later; review the data."
 msgstr ""
 
-#: includes/class-schr-import-export.php:736
+#: includes/class-schr-import-export.php:738
 msgid "tip_stavke is not product/proizvod or service/usluga and will be ignored."
 msgstr ""
 
-#: includes/class-schr-import-export.php:742
+#: includes/class-schr-import-export.php:749
 msgid "For a service, the reference date must be 10.09.2026."
 msgstr ""
 
-#: includes/class-schr-import-export.php:744
+#: includes/class-schr-import-export.php:751
 msgid "The product reference date must be 10.09.2026. or, only for applicable previously covered categories, 02.05.2025."
 msgstr ""
 
-#: includes/class-schr-import-export.php:749
+#: includes/class-schr-import-export.php:756
 msgid "The item is currently marked as introduced after the reference date. To restore it to an anchor price, enter NE in the uvedeno_nakon_referentnog_datuma column."
 msgstr ""
 
-#: includes/class-schr-import-export.php:789
+#: includes/class-schr-import-export.php:796
 msgid "2. Preview before importing"
 msgstr ""
 
-#: includes/class-schr-import-export.php:789
+#: includes/class-schr-import-export.php:796
 msgid "File:"
 msgstr ""
 
-#: includes/class-schr-import-export.php:789
+#: includes/class-schr-import-export.php:796
 msgid ". Nothing has been changed yet."
 msgstr ""
 
-#: includes/class-schr-import-export.php:791
+#: includes/class-schr-import-export.php:798
 msgid "Rows"
 msgstr ""
 
-#: includes/class-schr-import-export.php:792
+#: includes/class-schr-import-export.php:799
 msgid "Valid"
 msgstr ""
 
-#: includes/class-schr-import-export.php:793
+#: includes/class-schr-import-export.php:800
 msgid "With errors"
 msgstr ""
 
-#: includes/class-schr-import-export.php:794
+#: includes/class-schr-import-export.php:801
 msgid "Warnings"
 msgstr ""
 
-#: includes/class-schr-import-export.php:797
+#: includes/class-schr-import-export.php:804
 msgid "Application mode"
 msgstr ""
 
-#: includes/class-schr-import-export.php:798
+#: includes/class-schr-import-export.php:805
 msgid "Fill only empty fields"
 msgstr ""
 
-#: includes/class-schr-import-export.php:798
+#: includes/class-schr-import-export.php:805
 msgid "Safest option. Already saved historical values remain untouched."
 msgstr ""
 
-#: includes/class-schr-import-export.php:799
+#: includes/class-schr-import-export.php:806
 msgid "Replace existing values with CSV values"
 msgstr ""
 
-#: includes/class-schr-import-export.php:799
+#: includes/class-schr-import-export.php:806
 msgid "Use when the CSV contains verified historical data that should correct existing values."
 msgstr ""
 
-#: includes/class-schr-import-export.php:802
+#: includes/class-schr-import-export.php:809
 msgid "Preview rows before importing reference prices"
 msgstr ""
 
-#: includes/class-schr-import-export.php:802
-#: includes/class-schr-import-export.php:818
+#: includes/class-schr-import-export.php:809
+#: includes/class-schr-import-export.php:825
 msgid "Row"
 msgstr ""
 
-#: includes/class-schr-import-export.php:802
-#: includes/class-schr-import-export.php:818
+#: includes/class-schr-import-export.php:809
+#: includes/class-schr-import-export.php:825
 msgid "Item"
 msgstr ""
 
-#: includes/class-schr-import-export.php:802
-#: includes/class-schr-import-export.php:819
+#: includes/class-schr-import-export.php:809
+#: includes/class-schr-import-export.php:826
 msgid "Current anchor price"
 msgstr ""
 
-#: includes/class-schr-import-export.php:802
-#: includes/class-schr-import-export.php:820
+#: includes/class-schr-import-export.php:809
+#: includes/class-schr-import-export.php:827
 msgid "Import"
 msgstr ""
 
-#: includes/class-schr-import-export.php:802
-#: includes/class-schr-import-export.php:821
+#: includes/class-schr-import-export.php:809
+#: includes/class-schr-import-export.php:828
 msgid "Status"
 msgstr ""
 
-#: includes/class-schr-import-export.php:808
+#: includes/class-schr-import-export.php:815
 msgid "Error"
 msgstr ""
 
-#: includes/class-schr-import-export.php:808
+#: includes/class-schr-import-export.php:815
 msgid "Review"
 msgstr ""
 
-#: includes/class-schr-import-export.php:810
+#: includes/class-schr-import-export.php:817
 msgid "Unknown item"
 msgstr ""
 
-#: includes/class-schr-import-export.php:815
+#: includes/class-schr-import-export.php:822
 msgid "Introduced later"
 msgstr ""
 
-#: includes/class-schr-import-export.php:819
+#: includes/class-schr-import-export.php:826
 msgid "· regular price"
 msgstr ""
 
-#: includes/class-schr-import-export.php:823
+#: includes/class-schr-import-export.php:830
 msgid "Details"
 msgstr ""
 
-#: includes/class-schr-import-export.php:831
+#: includes/class-schr-import-export.php:838
 msgid "Showing the first 100 of"
 msgstr ""
 
-#: includes/class-schr-import-export.php:831
+#: includes/class-schr-import-export.php:838
 msgid "rows. All rows will be processed."
 msgstr ""
 
-#: includes/class-schr-import-export.php:834
+#: includes/class-schr-import-export.php:841
 msgid "Download a backup before applying."
 msgstr ""
 
-#: includes/class-schr-import-export.php:834
+#: includes/class-schr-import-export.php:841
 msgid "The export contains current anchor prices and metadata. The plugin also keeps a temporary copy before import for rollback."
 msgstr ""
 
-#: includes/class-schr-import-export.php:834
+#: includes/class-schr-import-export.php:841
 msgid "Download backup"
 msgstr ""
 
-#: includes/class-schr-import-export.php:836
+#: includes/class-schr-import-export.php:843
 msgid "Import contains errors"
 msgstr ""
 
-#: includes/class-schr-import-export.php:836
+#: includes/class-schr-import-export.php:843
 msgid "Rows with errors will not be applied. Correcting the CSV and uploading it again is recommended before continuing."
 msgstr ""
 
-#: includes/class-schr-import-export.php:839
+#: includes/class-schr-import-export.php:846
 msgid "Import progress"
 msgstr ""
 
-#: includes/class-schr-import-export.php:840
+#: includes/class-schr-import-export.php:847
 msgid "Apply valid rows"
 msgstr ""
 
-#: includes/class-schr-import-export.php:854
+#: includes/class-schr-import-export.php:861
 msgid "Rollback last import"
 msgstr ""
 
-#: includes/class-schr-import-export.php:854
+#: includes/class-schr-import-export.php:861
 msgid "The temporary backup is available for 7 days. Rollback restores only data managed by this plugin; WooCommerce regular/sale prices were not changed."
 msgstr ""
 
-#: includes/class-schr-import-export.php:857
+#: includes/class-schr-import-export.php:864
 msgid "Rollback completed."
 msgstr ""
 
-#: includes/class-schr-import-export.php:860
+#: includes/class-schr-import-export.php:867
 msgid "The import is confirmed as completed."
 msgstr ""
 
-#: includes/class-schr-import-export.php:860
+#: includes/class-schr-import-export.php:867
 msgid "Rollback is incomplete."
 msgstr ""
 
-#: includes/class-schr-import-export.php:860
+#: includes/class-schr-import-export.php:867
 msgid "The import is not confirmed as completed."
 msgstr ""
 
-#: includes/class-schr-import-export.php:862
+#: includes/class-schr-import-export.php:869
 msgid "Confirmed import rows:"
 msgstr ""
 
-#: includes/class-schr-import-export.php:864
+#: includes/class-schr-import-export.php:871
 msgid "The batch started but is unconfirmed; further application was rejected. Stop the active request before rollback."
 msgstr ""
 
-#: includes/class-schr-import-export.php:867
+#: includes/class-schr-import-export.php:874
 msgid "The legacy backup has no confirmed progress and is available for rollback only."
 msgstr ""
 
-#: includes/class-schr-import-export.php:870
+#: includes/class-schr-import-export.php:877
 msgid "Rollback overwrites the saved fields of affected items with their pre-import state, including any later manual changes. Stop imports in other tabs before rollback."
 msgstr ""
 
-#: includes/class-schr-import-export.php:871
+#: includes/class-schr-import-export.php:878
 msgid "Rollback progress"
 msgstr ""
 
-#: includes/class-schr-import-export.php:872
+#: includes/class-schr-import-export.php:879
 msgid "Restore the data state before the last import?"
 msgstr ""
 
-#: includes/class-schr-import-export.php:872
+#: includes/class-schr-import-export.php:879
 msgid "Restore state before last import"
 msgstr ""
 
@@ -2851,7 +2854,7 @@ msgstr ""
 
 #: includes/class-schr-onboarding.php:359
 #: includes/class-schr-product-fields.php:71
-#: includes/class-schr-product-fields.php:211
+#: includes/class-schr-product-fields.php:210
 msgid "Reference date"
 msgstr ""
 
@@ -3015,7 +3018,7 @@ msgid "anchor price and reference data are stored per variation. The parent valu
 msgstr ""
 
 #: includes/class-schr-product-fields.php:45
-#: includes/class-schr-product-fields.php:188
+#: includes/class-schr-product-fields.php:187
 msgid "Item type"
 msgstr ""
 
@@ -3031,79 +3034,95 @@ msgstr ""
 msgid "The price that applied on the relevant reference date, excluding special forms of sale. It is not auto-filled when saving."
 msgstr ""
 
-#: includes/class-schr-product-fields.php:78
+#: includes/class-schr-product-fields.php:75
 msgid "For services use 10.09.2026.; use 02.05.2025. only for the applicable product categories already covered by the earlier decision."
 msgstr ""
 
-#: includes/class-schr-product-fields.php:85
-#: includes/class-schr-product-fields.php:280
+#: includes/class-schr-product-fields.php:82
+#: includes/class-schr-product-fields.php:276
 msgid "Introduced after reference date"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:87
-msgid "Select only if the item did not exist on the reference date. This is an informational flag; verify the legal treatment of such items separately."
+#: includes/class-schr-product-fields.php:84
+msgid "Select only if the item did not exist on the reference date, then enter its verified first listing date below. The anchor price must be its price at first listing."
 msgstr ""
 
-#: includes/class-schr-product-fields.php:94
+#: includes/class-schr-product-fields.php:93
 msgid "Name of special form of sale"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:96
+#: includes/class-schr-product-fields.php:95
 msgid "e.g. Promotion, seasonal discount"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:98
+#: includes/class-schr-product-fields.php:97
 msgid "Used when the WooCommerce item is currently discounted."
 msgstr ""
 
-#: includes/class-schr-product-fields.php:105
+#: includes/class-schr-product-fields.php:104
 msgid "Lowest price in the previous 30 days (€)"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:110
+#: includes/class-schr-product-fields.php:109
 msgid "If the plugin does not have complete history before the discount starts, enter the verified lowest price manually. If left blank, the plugin uses its own price history."
 msgstr ""
 
-#: includes/class-schr-product-fields.php:113
+#: includes/class-schr-product-fields.php:112
 msgid "30-day tracking:"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:119
+#: includes/class-schr-product-fields.php:118
 msgid "Brand (products)"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:127
-#: includes/class-schr-product-fields.php:252
+#: includes/class-schr-product-fields.php:126
+#: includes/class-schr-product-fields.php:248
 msgid "Barcode (if available)"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:135
-#: includes/class-schr-product-fields.php:261
+#: includes/class-schr-product-fields.php:134
+#: includes/class-schr-product-fields.php:257
 msgid "Unit of measure"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:137
+#: includes/class-schr-product-fields.php:136
 msgid "pcs, kg, l, m…"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:144
+#: includes/class-schr-product-fields.php:143
 msgid "Price per unit"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:224
+#: includes/class-schr-product-fields.php:220
 msgid "Special form of sale"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:233
+#: includes/class-schr-product-fields.php:229
 msgid "Lowest 30-day price"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:243
+#: includes/class-schr-product-fields.php:239
 msgid "Brand"
 msgstr ""
 
-#: includes/class-schr-product-fields.php:270
+#: includes/class-schr-product-fields.php:266
 msgid "Price/unit"
+msgstr ""
+
+#: includes/class-schr-product-fields.php:444
+msgid "Saved date"
+msgstr ""
+
+#: includes/class-schr-product-fields.php:461
+msgid "Date first listed for sale"
+msgstr ""
+
+#: includes/class-schr-product-fields.php:465
+msgid "Enter the actual first listing date, not the date of a later price change. The existing anchor price is not changed automatically."
+msgstr ""
+
+#: includes/class-schr-product-fields.php:495
+msgid "The first listing date must be a real date after 10.09.2026. and not in the future. The previous date and introduced-later flag were preserved."
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:283

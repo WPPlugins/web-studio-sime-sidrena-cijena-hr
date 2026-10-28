@@ -164,6 +164,19 @@ final class SCHR_Data {
 	}
 
 	/**
+	 * Check a merchant-entered first listing date without inferring missing history.
+	 *
+	 * @param string $date ISO calendar date.
+	 * @return bool
+	 */
+	public static function is_first_listing_date( string $date ): bool {
+		if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts ) ) {
+			return false;
+		}
+		return checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) && $date > '2026-09-10' && $date <= wp_date( 'Y-m-d' );
+	}
+
+	/**
 	 * Returns the normalized special-sale name for a product.
 	 *
 	 * @param WC_Product $product WooCommerce product.
@@ -309,7 +322,11 @@ final class SCHR_Data {
 				$issues[] = SCHR_I18n::text( static fn() => __( 'Anchor price is missing.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
 			}
 		}
-		if ( 'service' === $kind && '2026-09-10' !== $anchor_date ) {
+		if ( $introduced ) {
+			if ( ! self::is_first_listing_date( $anchor_date ) ) {
+				$issues[] = SCHR_I18n::text( static fn() => __( 'Verify the first listing date for the item introduced after the reference date.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
+			}
+		} elseif ( 'service' === $kind && '2026-09-10' !== $anchor_date ) {
 			$issues[] = SCHR_I18n::text( static fn() => __( 'For a service, the reference date under the current Decision should be 10.09.2026.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
 		} elseif ( 'product' === $kind && ! in_array( $anchor_date, array( '2026-09-10', '2025-05-02' ), true ) ) {
 			$issues[] = SCHR_I18n::text( static fn() => __( 'The product reference date is not one of the currently prescribed dates (10.09.2026. or, only for previously covered product categories, 02.05.2025.).', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );

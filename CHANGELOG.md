@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.6
+
+- Add a conditional first listing date field to simple products and variations.
+- Preserve previously stored custom dates and all historical prices without a data migration.
+- Validate real calendar dates and reject future dates without resetting existing metadata.
+- Validate first listing dates in the public data and plugin CSV import using the existing anchor_date contract.
+
+
 ## 1.0.5
 
 - Correct carry-in price intervals and calendar-day boundaries in Europe/Zagreb.

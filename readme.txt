@@ -4,7 +4,7 @@ Tags: woocommerce, prices, croatia, csv, xml
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,11 @@ The automatic reference concerns the standard preceding-30-day rule and uninterr
 * Croatian Official Gazette NN 101/2026 — decision concerning publication of product and service price lists: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1213.html
 
 == Changelog ==
+
+= 1.0.6 =
+* Add an explicit first listing date for items introduced after the reference date, including variations.
+* Preserve stored dates and prices when reopening and saving products; invalid dates do not replace saved values.
+* Keep the existing date in storefront and internal data; preserve public CSV/XML schemas and support first listing dates in plugin CSV imports.
 
 = 1.0.5 =
 * Include the price effective at the start of the preceding 30-day window, including unchanged prices recorded earlier.
