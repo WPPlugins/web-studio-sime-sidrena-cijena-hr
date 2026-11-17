@@ -68,7 +68,7 @@ final class SCHR_I18n {
 			$html,
 			array(
 				'__SCHR_PUBLIC_LABEL_ADDITIONAL__' => 'Dodatna cijena',
-				'__SCHR_PUBLIC_LABEL_ANCHOR__'     => 'Sidrena cijena',
+				'__SCHR_PUBLIC_LABEL_ANCHOR__'     => 'Bazna cijena',
 				'__SCHR_PUBLIC_LABEL_MPC__'        => 'MPC na dan',
 				'__SCHR_PUBLIC_LABEL_EXAMPLE__'    => 'npr. Referentna cijena',
 			)
@@ -101,12 +101,14 @@ final class SCHR_I18n {
 	public static function normalize_public_label( string $label ): string {
 		$label = trim( $label );
 		$known = array(
-			'Additional price'     => 'Dodatna cijena',
-			'Anchor price'         => 'Sidrena cijena',
+			'Additional price'     => 'Bazna cijena',
+			'Anchor price'         => 'Bazna cijena',
+			'Sidrena cijena'       => 'Bazna cijena',
+			'Base price'           => 'Bazna cijena',
 			'Retail price on date' => 'MPC na dan',
 			'MPC on date'          => 'MPC na dan',
-			'Dodatna cijena'       => 'Dodatna cijena',
-			'Sidrena cijena'       => 'Sidrena cijena',
+			'Dodatna cijena'       => 'Bazna cijena',
+			'Bazna cijena'         => 'Bazna cijena',
 			'MPC na dan'           => 'MPC na dan',
 		);
 		return $known[ $label ] ?? $label;
@@ -151,7 +153,7 @@ final class SCHR_I18n {
 		$label = self::normalize_public_label( $label );
 		if ( 'Dodatna cijena' === $label ) {
 			return self::public_label_token( 'additional' ); }
-		if ( 'Sidrena cijena' === $label ) {
+		if ( 'Bazna cijena' === $label ) {
 			return self::public_label_token( 'anchor' ); }
 		if ( 'MPC na dan' === $label ) {
 			return self::public_label_token( 'mpc' ); }

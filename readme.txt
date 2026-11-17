@@ -4,15 +4,17 @@ Tags: woocommerce, prices, croatia, csv, xml
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.6
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage anchor/reference prices and public CSV/XML price lists for Croatian WooCommerce stores and service businesses.
+Manage base/reference prices and public CSV/XML price lists for Croatian WooCommerce stores and service businesses.
 
 == Description ==
 
-**Web Studio Šime – Sidrena cijena HR for WooCommerce** is a free WordPress and WooCommerce plugin for technical management of anchor/reference prices and machine-readable public price lists.
+NN 132/2026 setup: confirm business legal form/identifier and location scope, reference groups and historical base-price evidence. See bundled docs/nn132-setup.txt. The software assists publication; it does not certify legal compliance.
+
+**Web Studio Šime – Sidrena cijena HR for WooCommerce** is a free WordPress and WooCommerce plugin for technical management of base/reference prices and machine-readable public price lists.
 
 WooCommerce is a trademark of Automattic Inc. This plugin is an independent extension and is not affiliated with or endorsed by WooCommerce or Automattic.
 
@@ -20,7 +22,7 @@ The plugin stores the anchor price separately from the current WooCommerce price
 
 Main features:
 
-* anchor/reference price and reference date per item and variation
+* base/reference price and reference date per item and variation
 * separate handling of products and services
 * optional anchor-price display in product archives and single-product pages
 * optional display in cart and checkout
@@ -40,7 +42,7 @@ Main features:
 * Croatian and English administration interface using native WordPress gettext (explicit plugin setting; real bundled Croatian translation)
 * WordPress Dashboard status widget
 
-The public product price list uses 11 columns, while the public service price list uses 5 columns. Service entries do not inherit product-only data such as SKU, brand, barcode, or unit of measure.
+The public product price list uses 11 columns, while the public service price list uses 4 columns. Service entries do not inherit product-only data such as SKU, brand, barcode, or unit of measure.
 
 **Important:** this plugin is a technical tool. It is not legal advice, a legal opinion, or a guarantee of regulatory compliance. The site owner is responsible for the accuracy of historical prices and for determining which legal requirements apply to the business.
 
@@ -121,13 +123,30 @@ No. The plugin provides technical tools for recording and publishing data. The s
 
 * Croatian Consumer Protection Act amendments NN 59/2026: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_06_59_728.html
 
-The automatic reference concerns the standard preceding-30-day rule and uninterrupted reductions. Missing pre-installation history is not invented. Special legal regimes, including perishable goods, require the merchant to verify applicability and the correct reference; the plugin does not infer these from Woo product types. The anchor/reference date is a separate concept from the 30-day sale reference. Media-X Lowest Price 2.1.5 co-installation is not supported because its price HTML may replace the anchor output or duplicate the 30-day reference.
+The automatic reference concerns the standard preceding-30-day rule and uninterrupted reductions. Missing pre-installation history is not invented. Special legal regimes, including perishable goods, require the merchant to verify applicability and the correct reference; the plugin does not infer these from Woo product types. The base/reference date is a separate concept from the 30-day sale reference. Media-X Lowest Price 2.1.5 co-installation is not supported because its price HTML may replace the anchor output or duplicate the 30-day reference.
 
 
 * Croatian Official Gazette NN 101/2026 — decision concerning additional price display: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1212.html
 * Croatian Official Gazette NN 101/2026 — decision concerning publication of product and service price lists: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1213.html
 
 == Changelog ==
+
+= 1.0.9 =
+* Set public archive CSV permissions explicitly, matching XML, including when scheduled PHP runs use a restrictive umask. Abort publication if setting permissions fails. Existing prices, archives and schedules are not changed by the update.
+
+= 1.0.8 =
+* Include public catalog-hidden offers in live and archived price lists, preserving prices and access restrictions.
+* Update service column counts and historical base-price and publication-deadline guidance.
+
+
+= 1.0.7 =
+* Implement NN 132/2026 goods/service CSV and XML in live and archive publishers.
+* Add legal-form, business identifier, common-location and historical-reference/exception fields.
+* Preserve previous prices, dates, archives and legacy integration contracts on upgrade.
+* Reconcile before 11:00; retain archives from replacement; do not duplicate unchanged lists.
+* Preserve partial edits/imports and historical evidence; never infer missing historical prices.
+* See docs/nn132-setup.txt for required merchant setup and server-cron requirements.
+
 
 = 1.0.6 =
 * Add an explicit first listing date for items introduced after the reference date, including variations.

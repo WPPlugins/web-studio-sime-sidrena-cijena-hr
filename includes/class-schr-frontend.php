@@ -110,7 +110,7 @@ final class SCHR_Frontend {
 		if ( ! $product instanceof WC_Product ) {
 			return $item_data;
 		}
-		$anchor     = SCHR_Data::anchor_price( $product );
+		$anchor     = SCHR_Data::display_anchor_price( $product );
 		$lowest_30d = $product->is_on_sale() ? SCHR_Price_History::lowest_price( $product ) : '';
 		if ( '' === $anchor && '' === $lowest_30d ) {
 			return $item_data;
@@ -148,7 +148,7 @@ final class SCHR_Frontend {
 	 */
 	public static function variation_payload( array $data, WC_Product $product, WC_Product_Variation $variation ): array {
 		$data['schr_anchor_inner'] = self::anchor_inner_html( $variation );
-		$data['schr_anchor_price'] = SCHR_Data::anchor_price( $variation );
+		$data['schr_anchor_price'] = SCHR_Data::display_anchor_price( $variation );
 		$data['schr_anchor_date']  = SCHR_Data::anchor_date( $variation );
 		return $data;
 	}
@@ -196,7 +196,7 @@ final class SCHR_Frontend {
 				$variation = wc_get_product( $variation_id );
 				if ( ! $variation ) {
 					continue; }
-				$anchor = SCHR_Data::anchor_price( $variation );
+				$anchor = SCHR_Data::display_anchor_price( $variation );
 				if ( '' !== $anchor ) {
 					$prices[] = (float) $anchor;
 					$dates[]  = SCHR_Data::anchor_date( $variation );
@@ -255,7 +255,7 @@ final class SCHR_Frontend {
 	 * @return string
 	 */
 	public static function anchor_inner_html( WC_Product $product ): string {
-		$anchor    = SCHR_Data::anchor_price( $product );
+		$anchor    = SCHR_Data::display_anchor_price( $product );
 		$settings  = SCHR_Plugin::get_settings();
 		$label     = esc_html( (string) $settings['frontend_label'] );
 		$date_text = 'yes' === $settings['show_anchor_date'] ? ' (' . esc_html( self::format_date( SCHR_Data::anchor_date( $product ) ) ) . ')' : '';

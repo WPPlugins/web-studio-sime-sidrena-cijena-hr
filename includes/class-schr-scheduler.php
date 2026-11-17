@@ -43,7 +43,7 @@ final class SCHR_Scheduler {
 		if ( ! wp_next_scheduled( 'schr_daily_snapshot' ) ) {
 			wp_schedule_single_event( SCHR_Plugin::next_local_timestamp( 6, 30 ), 'schr_daily_snapshot' );
 		}
-		foreach ( array( array( 7, 0 ), array( 7, 30 ), array( 7, 50 ) ) as $slot ) {
+		foreach ( array( array( 7, 0 ), array( 7, 30 ), array( 7, 50 ), array( 10, 30 ), array( 10, 50 ) ) as $slot ) {
 			$args = array( sprintf( '%02d:%02d', $slot[0], $slot[1] ) );
 			if ( ! wp_next_scheduled( 'schr_verify_snapshot', $args ) ) {
 				wp_schedule_single_event( SCHR_Plugin::next_local_timestamp( $slot[0], $slot[1] ), 'schr_verify_snapshot', $args );
@@ -100,21 +100,23 @@ final class SCHR_Scheduler {
 			$status = is_wp_error( $result ) ? 'error' : (string) ( $result['reason'] ?? 'success' );
 			$failed = '' !== $code || 'busy' === $status;
 			$today  = wp_date( 'Y-m-d', $completed, wp_timezone() );
-			if ( $failed && wp_date( 'H:i', $completed, wp_timezone() ) >= '08:00' ) {
+			if ( $failed && SCHR_Legal::after_deadline( $completed ) ) {
 				$status = 'overdue';
 			}
 			$snapshot = is_wp_error( $result ) ? array() : (array) ( $result['snapshot'] ?? $result );
 			$marker   = array(
-				'last_attempted_at'   => $attempt,
-				'last_completed_at'   => $completed,
-				'last_success_at'     => $failed ? (int) ( $prior['last_success_at'] ?? 0 ) : $completed,
-				'last_result'         => $status,
-				'last_error_code'     => $failed ? ( '' !== $code ? $code : 'schr_busy' ) : '',
-				'last_error_at'       => $failed ? $completed : (int) ( $prior['last_error_at'] ?? 0 ),
-				'local_business_date' => $today,
-				'archive_id'          => (int) ( $snapshot['sequence'] ?? $prior['archive_id'] ?? 0 ),
-				'duration_ms'         => (int) round( ( microtime( true ) - $started ) * 1000 ),
-				'trigger'             => $trigger,
+				'last_attempted_at'        => $attempt,
+				'publication_deadline'     => '11:00',
+				'completed_after_deadline' => SCHR_Legal::after_deadline( $completed ),
+				'last_completed_at'        => $completed,
+				'last_success_at'          => $failed ? (int) ( $prior['last_success_at'] ?? 0 ) : $completed,
+				'last_result'              => $status,
+				'last_error_code'          => $failed ? ( '' !== $code ? $code : 'schr_busy' ) : '',
+				'last_error_at'            => $failed ? $completed : (int) ( $prior['last_error_at'] ?? 0 ),
+				'local_business_date'      => $today,
+				'archive_id'               => (int) ( $snapshot['sequence'] ?? $prior['archive_id'] ?? 0 ),
+				'duration_ms'              => (int) round( ( microtime( true ) - $started ) * 1000 ),
+				'trigger'                  => $trigger,
 			);
 			try {
 				update_option( 'schr_execution_marker', $marker, false );
@@ -148,7 +150,7 @@ final class SCHR_Scheduler {
 			return;
 		}
 		$local    = current_datetime();
-		$deadline = $local->setTime( 8, 0, 0 )->getTimestamp();
+		$deadline = $local->setTime( 11, 0, 0 )->getTimestamp();
 		$delay    = $deadline > time() ? min( 15, max( 1, $deadline - time() - 1 ) ) : 300;
 		$queued   = wp_schedule_single_event( time() + $delay, 'schr_retry_snapshot', array(), true );
 		if ( true === $queued ) {

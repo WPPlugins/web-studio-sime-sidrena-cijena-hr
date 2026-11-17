@@ -1,3 +1,7 @@
+# 1.0.7 — NN 132/2026
+
+Public goods/service CSV/XML schema, legal business/location filenames, reference groups and independent exceptions, 11:00 reconciliation, replacement-based retention, preserved import/rollback and upgrade data. Merchant setup is required; see docs/nn132-setup.txt.
+
 # Changelog
 
 ## 1.0.6

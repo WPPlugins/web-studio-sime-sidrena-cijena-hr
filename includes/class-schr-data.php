@@ -18,6 +18,8 @@ final class SCHR_Data {
 	public const META_SPECIAL_SALE_NAME = '_schr_special_sale_name';
 	public const META_BRAND             = '_schr_brand';
 	public const META_BARCODE           = '_schr_barcode';
+	public const META_NET_QUANTITY      = '_schr_net_quantity';
+	public const META_EAN               = '_schr_ean';
 	public const META_UNIT              = '_schr_unit';
 	public const META_UNIT_PRICE        = '_schr_unit_price';
 	public const META_INTRODUCED_LATER  = '_schr_introduced_later';
@@ -137,11 +139,29 @@ final class SCHR_Data {
 	}
 
 	/**
-	 * Returns the stored anchor price for a product.
+	 * Returns the stored base price for a product.
 	 *
 	 * @param WC_Product $product WooCommerce product.
 	 *
 	 * @return string
+	 */
+	public static function reference_group( WC_Product $product ): string {
+		if ( 'service' === self::item_kind( $product ) ) {
+			return '2026'; }
+		$group = (string) $product->get_meta( '_schr_reference_group', true );
+		return '2025' === $group || ( '' === $group && '2025-05-02' === self::anchor_date( $product ) ) ? '2025' : '2026';
+	}
+	/** Public display respects an explicit price-level exception without changing storage.
+	 *
+	 * @param WC_Product $product Product or variation.
+	 * @return string Display price.
+	 */
+	public static function display_anchor_price( WC_Product $product ): string {
+		return SCHR_Legal::exception( (string) $product->get_meta( '_schr_base_exception', true ) ) ? '' : self::anchor_price( $product );
+	}
+	/** Anchor price.
+	 *
+	 * @param WC_Product $product Product.
 	 */
 	public static function anchor_price( WC_Product $product ): string {
 		return (string) $product->get_meta( self::META_ANCHOR_PRICE, true );
@@ -168,12 +188,14 @@ final class SCHR_Data {
 	 *
 	 * @param string $date ISO calendar date.
 	 * @return bool
+	 *
+	 * @param string $group Group.
 	 */
-	public static function is_first_listing_date( string $date ): bool {
+	public static function is_first_listing_date( string $date, string $group = '2026' ): bool {
 		if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts ) ) {
 			return false;
 		}
-		return checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) && $date > '2026-09-10' && $date <= wp_date( 'Y-m-d' );
+		return checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) && $date > ( '2025' === $group ? '2025-05-02' : '2026-09-10' ) && $date <= wp_date( 'Y-m-d' );
 	}
 
 	/**
@@ -262,6 +284,10 @@ final class SCHR_Data {
 			'anchor_price'        => '' === $anchor ? '' : wc_format_decimal( $anchor, wc_get_price_decimals() ),
 			'anchor_date'         => self::anchor_date( $product ),
 			'barcode'             => $is_product ? self::barcode( $product ) : '',
+			'base_exception'      => (string) $product->get_meta( '_schr_base_exception', true ),
+			'list_exception'      => (string) $product->get_meta( '_schr_list_exception', true ),
+			'net_quantity'        => $is_product ? (string) $product->get_meta( self::META_NET_QUANTITY, true ) : '',
+			'ean_barcode'         => $is_product ? (string) $product->get_meta( self::META_EAN, true ) : '',
 			'availability'        => $is_product ? ( $product->is_in_stock() ? 'dostupno' : 'nedostupno' ) : '',
 			'introduced_later'    => $introduced ? 'DA' : 'NE',
 			'url'                 => get_permalink( 0 < $product->get_parent_id() ? $product->get_parent_id() : $product->get_id() ),
@@ -311,19 +337,24 @@ final class SCHR_Data {
 		$anchor      = self::anchor_price( $product );
 		$introduced  = 'yes' === $product->get_meta( self::META_INTRODUCED_LATER, true );
 		$anchor_date = trim( self::anchor_date( $product ) );
+		$rule        = SCHR_Legal::base_rule( self::reference_group( $product ), $kind, $introduced, $anchor_date, 'yes' === $product->get_meta( '_schr_reference_sale', true ) );
+		if ( str_contains( $rule['source'], 'before_sale' ) || 'previous_retail_price' === $rule['source'] ) {
+			if ( '' === trim( (string) $product->get_meta( '_schr_base_evidence', true ) ) ) {
+				$issues[] = SCHR_Legal::evidence_help( 'en' !== SCHR_Plugin::get_settings()['ui_language'] ); }
+		}
 
 		if ( '' === $product->get_price() ) {
 			$issues[] = SCHR_I18n::text( static fn() => __( 'A valid retail price is missing.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
 		}
-		if ( '' === $anchor ) {
+		if ( '' === $anchor && ! SCHR_Legal::exception( (string) $product->get_meta( '_schr_base_exception', true ) ) ) {
 			if ( $introduced ) {
-				$issues[] = SCHR_I18n::text( static fn() => __( 'Anchor price is missing. The item is marked as introduced after the reference date; verify that this flag is correct.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
+				$issues[] = SCHR_I18n::text( static fn() => __( 'Base price is missing. The item is marked as introduced after the reference date; verify that this flag is correct.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
 			} else {
-				$issues[] = SCHR_I18n::text( static fn() => __( 'Anchor price is missing.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
+				$issues[] = SCHR_I18n::text( static fn() => __( 'Base price is missing.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
 			}
 		}
 		if ( $introduced ) {
-			if ( ! self::is_first_listing_date( $anchor_date ) ) {
+			if ( ! self::is_first_listing_date( $anchor_date, self::reference_group( $product ) ) ) {
 				$issues[] = SCHR_I18n::text( static fn() => __( 'Verify the first listing date for the item introduced after the reference date.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
 			}
 		} elseif ( 'service' === $kind && '2026-09-10' !== $anchor_date ) {

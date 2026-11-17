@@ -36,7 +36,7 @@ final class SCHR_Product_Fields {
 		echo '<div class="options_group">';
 		echo '<div class="schr-product-box-title"><strong>' . esc_html( 'Sidrena cijena HR' ) . '</strong><small>' . esc_html( SCHR_I18n::text( static fn() => __( 'Data for display and the digital price list. Brand/barcode fields are shown only for Product items.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</small></div>';
 		if ( SCHR_Data::is_variable_like( $product ) ) {
-			echo '<p class="schr-variable-note"><strong>' . esc_html( SCHR_I18n::text( static fn() => __( 'Variable item:', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</strong> ' . esc_html( SCHR_I18n::text( static fn() => __( 'anchor price and reference data are stored per variation. The parent value is not used as the source for the public price list.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
+			echo '<p class="schr-variable-note"><strong>' . esc_html( SCHR_I18n::text( static fn() => __( 'Variable item:', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</strong> ' . esc_html( SCHR_I18n::text( static fn() => __( 'base price and reference data are stored per variation. The parent value is not used as the source for the public price list.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
 		}
 
 		woocommerce_wp_select(
@@ -56,7 +56,7 @@ final class SCHR_Product_Fields {
 		woocommerce_wp_text_input(
 			array(
 				'id'          => SCHR_Data::META_ANCHOR_PRICE,
-				'label'       => SCHR_I18n::text( static fn() => __( 'Anchor price (€)', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				'label'       => SCHR_I18n::text( static fn() => __( 'Base price (€)', 'web-studio-sime-sidrena-cijena-hr' ) ),
 				'value'       => SCHR_Data::anchor_price( $product ),
 				'type'        => 'text',
 				'data_type'   => 'price',
@@ -81,10 +81,11 @@ final class SCHR_Product_Fields {
 				'id'          => SCHR_Data::META_INTRODUCED_LATER,
 				'label'       => SCHR_I18n::text( static fn() => __( 'Introduced after reference date', 'web-studio-sime-sidrena-cijena-hr' ) ),
 				'value'       => $product->get_meta( SCHR_Data::META_INTRODUCED_LATER, true ),
-				'description' => SCHR_I18n::text( static fn() => __( 'Select only if the item did not exist on the reference date, then enter its verified first listing date below. The anchor price must be its price at first listing.', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				'description' => SCHR_I18n::text( static fn() => __( 'Select only if the item did not exist on the reference date, then enter its verified first listing date below. The base price must be its price at first listing.', 'web-studio-sime-sidrena-cijena-hr' ) ),
 			)
 		);
 
+		self::statutory_fields( $product );
 		self::first_listing_field( $product );
 
 		woocommerce_wp_text_input(
@@ -197,7 +198,7 @@ final class SCHR_Product_Fields {
 			array(
 				'id'            => SCHR_Data::META_ANCHOR_PRICE . $suffix,
 				'name'          => SCHR_Data::META_ANCHOR_PRICE . $suffix,
-				'label'         => SCHR_I18n::text( static fn() => __( 'Anchor price', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				'label'         => SCHR_I18n::text( static fn() => __( 'Base price', 'web-studio-sime-sidrena-cijena-hr' ) ),
 				'value'         => SCHR_Data::anchor_price( $product ),
 				'data_type'     => 'price',
 				'wrapper_class' => 'form-row form-row-last',
@@ -278,6 +279,7 @@ final class SCHR_Product_Fields {
 				'wrapper_class' => 'form-row form-row-full',
 			)
 		);
+		self::statutory_fields( $product, $suffix );
 		self::first_listing_field( $product, $suffix );
 	}
 
@@ -302,10 +304,20 @@ final class SCHR_Product_Fields {
 			SCHR_Price_History::META_MANUAL,
 			SCHR_Data::META_BRAND,
 			SCHR_Data::META_BARCODE,
+			SCHR_Data::META_NET_QUANTITY,
+			SCHR_Data::META_EAN,
 			SCHR_Data::META_UNIT,
 			SCHR_Data::META_UNIT_PRICE,
 			SCHR_Data::META_INTRODUCED_LATER,
 			'_schr_first_listing_date',
+			'_schr_reference_group',
+			'_schr_reference_sale',
+			'_schr_reference_sale_start',
+			'_schr_base_evidence',
+			'_schr_base_exception',
+			'_schr_list_exception',
+			'_schr_exception_note',
+
 		) as $key ) {
 			// can_save_variation_request() verifies WooCommerce's save-variations nonce first.
     		// phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -332,12 +344,31 @@ final class SCHR_Product_Fields {
 			}
 		}
 
+		$evidence        = array();
+		$stored_evidence = array();
+		foreach ( SCHR_Legal::item_fields() as $key ) {
+			$meta                    = 'ean_barcode' === $key ? SCHR_Data::META_EAN : '_schr_' . $key;
+			$stored_evidence[ $key ] = (string) $product->get_meta( $meta, true );
+			if ( isset( $source[ $meta ] ) ) {
+				$evidence[ $key ] = $source[ $meta ]; }
+		}
+		if ( '' === $stored_evidence['reference_group'] ) {
+			$stored_evidence['reference_group'] = '2025-05-02' === SCHR_Data::anchor_date( $product ) ? '2025' : '2026'; }
+		$group_changed = isset( $evidence['reference_group'] ) && (string) $evidence['reference_group'] !== $stored_evidence['reference_group'];
+		foreach ( SCHR_Legal::item_input( $evidence, $stored_evidence ) as $key => $value ) {
+			$product->update_meta_data( 'ean_barcode' === $key ? SCHR_Data::META_EAN : '_schr_' . $key, $value );
+		}
+		if ( $group_changed && empty( $source[ SCHR_Data::META_INTRODUCED_LATER ] ) && 'yes' !== $product->get_meta( SCHR_Data::META_INTRODUCED_LATER, true ) ) {
+			$source[ SCHR_Data::META_ANCHOR_DATE ] = '2025' === SCHR_Data::reference_group( $product ) ? '2025-05-02' : '2026-09-10';
+		}
 		self::save_date_fields( $product, $source );
 
 		$limits = array(
 			SCHR_Data::META_SPECIAL_SALE_NAME => 160,
 			SCHR_Data::META_BRAND             => 160,
 			SCHR_Data::META_BARCODE           => 128,
+			SCHR_Data::META_NET_QUANTITY      => 64,
+			SCHR_Data::META_EAN               => 32,
 			SCHR_Data::META_UNIT              => 40,
 		);
 		foreach ( $limits as $key => $max_len ) {
@@ -452,6 +483,42 @@ final class SCHR_Product_Fields {
 	 * @param WC_Product $product Product or variation being edited.
 	 * @param string     $suffix Variation field suffix, if any.
 	 */
+
+	/** Optional goods fields; EAN never overwrites the separate barcode.
+	 *
+	 * @param WC_Product $product Product.
+	 * @param string     $suffix Suffix.
+	 */
+	private static function statutory_fields( WC_Product $product, string $suffix = '' ): void {
+		$hr = 'en' !== SCHR_Plugin::get_settings()['ui_language'];
+		echo '<p class="form-field">' . esc_html( SCHR_Legal::evidence_help( $hr ) ) . '</p>';
+		foreach ( SCHR_Legal::field_labels( $hr ) as $key => $label ) {
+			$meta  = 'ean_barcode' === $key ? SCHR_Data::META_EAN : '_schr_' . $key;
+			$value = (string) $product->get_meta( $meta, true );
+			if ( 'reference_group' === $key && '' === $value ) {
+				$value = '2025-05-02' === SCHR_Data::anchor_date( $product ) ? '2025' : '2026'; }
+			$field   = array(
+				'id'            => $meta . $suffix,
+				'name'          => $meta . $suffix,
+				'label'         => $label,
+				'value'         => $value,
+				'wrapper_class' => 'form-row form-row-full',
+			);
+			$options = SCHR_Legal::options( $key, $hr );
+			if ( $options ) {
+				$field['options'] = $options;
+				woocommerce_wp_select( $field ); } else {
+				if ( 'reference_sale_start' === $key ) {
+					$field['type'] = 'date';
+				} woocommerce_wp_text_input( $field ); }
+		}
+	}
+
+	/** First listing field.
+	 *
+	 * @param WC_Product $product Product.
+	 * @param string     $suffix Suffix.
+	 */
 	private static function first_listing_field( WC_Product $product, string $suffix = '' ): void {
 		$date = (string) $product->get_meta( SCHR_Data::META_ANCHOR_DATE, true );
 		woocommerce_wp_text_input(
@@ -462,9 +529,9 @@ final class SCHR_Product_Fields {
 				'type'              => 'date',
 				'value'             => in_array( $date, array( '2026-09-10', '2025-05-02' ), true ) ? '' : $date,
 				'wrapper_class'     => 'form-row form-row-full schr-first-listing-date',
-				'description'       => SCHR_I18n::text( static fn() => __( 'Enter the actual first listing date, not the date of a later price change. The existing anchor price is not changed automatically.', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				'description'       => SCHR_I18n::text( static fn() => __( 'Enter the actual first listing date, not the date of a later price change. The existing base price is not changed automatically.', 'web-studio-sime-sidrena-cijena-hr' ) ),
 				'custom_attributes' => array(
-					'min' => '2026-09-11',
+					'min' => '2025-05-03',
 					'max' => wp_date( 'Y-m-d' ),
 				),
 			)
@@ -481,18 +548,20 @@ final class SCHR_Product_Fields {
 	 * @param array      $source Nonce-verified request fields.
 	 */
 	private static function save_date_fields( WC_Product $product, array $source ): void {
+		if ( ! array_key_exists( SCHR_Data::META_ANCHOR_DATE, $source ) && ! array_key_exists( '_schr_first_listing_date', $source ) && ! array_key_exists( SCHR_Data::META_INTRODUCED_LATER, $source ) ) {
+			return; }
 		$stored     = (string) $product->get_meta( SCHR_Data::META_ANCHOR_DATE, true );
 		$introduced = isset( $source[ SCHR_Data::META_INTRODUCED_LATER ] ) && is_scalar( $source[ SCHR_Data::META_INTRODUCED_LATER ] ) && in_array( (string) $source[ SCHR_Data::META_INTRODUCED_LATER ], array( 'yes', '1', 'on' ), true );
 		$has_first  = isset( $source['_schr_first_listing_date'] ) && is_scalar( $source['_schr_first_listing_date'] );
 		$first      = $has_first ? trim( sanitize_text_field( wp_unslash( (string) $source['_schr_first_listing_date'] ) ) ) : '';
 		if ( $introduced ) {
-			if ( '' === $first && SCHR_Data::is_first_listing_date( $stored ) ) {
+			if ( '' === $first && SCHR_Data::is_first_listing_date( $stored, SCHR_Data::reference_group( $product ) ) ) {
 				// Preserve dates entered before this field existed, including stale forms.
 				$product->update_meta_data( SCHR_Data::META_INTRODUCED_LATER, 'yes' );
 				return;
 			}
-			if ( ! SCHR_Data::is_first_listing_date( $first ) ) {
-				WC_Admin_Meta_Boxes::add_error( SCHR_I18n::text( static fn() => __( 'The first listing date must be a real date after 10.09.2026. and not in the future. The previous date and introduced-later flag were preserved.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
+			if ( ! SCHR_Data::is_first_listing_date( $first, SCHR_Data::reference_group( $product ) ) ) {
+				WC_Admin_Meta_Boxes::add_error( SCHR_I18n::text( static fn() => __( 'The first listing date must be a real date after the applicable reference date and not in the future. The previous date and introduced-later flag were preserved.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
 				return;
 			}
 			$product->update_meta_data( SCHR_Data::META_ANCHOR_DATE, $first );

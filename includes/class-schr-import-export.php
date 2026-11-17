@@ -199,28 +199,36 @@ final class SCHR_Import_Export {
 		fputcsv( $out, self::headers(), ';' );
 		SCHR_Data::walk_managed_products(
 			static function ( WC_Product $product ) use ( $out, $blank_history ) {
-				$anchor     = $blank_history ? '' : SCHR_Data::anchor_price( $product );
-				$date       = $blank_history ? '' : (string) $product->get_meta( SCHR_Data::META_ANCHOR_DATE, true );
-				$introduced = $blank_history ? '' : ( 'yes' === $product->get_meta( SCHR_Data::META_INTRODUCED_LATER, true ) ? 'DA' : 'NE' );
-				$sale_name  = $blank_history ? '' : (string) $product->get_meta( SCHR_Data::META_SPECIAL_SALE_NAME, true );
-				$lowest_30d = $blank_history ? '' : (string) $product->get_meta( SCHR_Price_History::META_MANUAL, true );
-				$item_kind  = $blank_history ? '' : SCHR_Data::item_kind( $product );
+				$anchor       = $blank_history ? '' : SCHR_Data::anchor_price( $product );
+				$date         = $blank_history ? '' : (string) $product->get_meta( SCHR_Data::META_ANCHOR_DATE, true );
+				$introduced   = $blank_history ? '' : ( 'yes' === $product->get_meta( SCHR_Data::META_INTRODUCED_LATER, true ) ? 'DA' : 'NE' );
+				$sale_name    = $blank_history ? '' : (string) $product->get_meta( SCHR_Data::META_SPECIAL_SALE_NAME, true );
+				$lowest_30d   = $blank_history ? '' : (string) $product->get_meta( SCHR_Price_History::META_MANUAL, true );
+				$item_kind    = $blank_history ? '' : SCHR_Data::item_kind( $product );
+				$legal_values = array();
+				foreach ( SCHR_Legal::item_fields() as $field ) {
+					$key            = 'ean_barcode' === $field ? SCHR_Data::META_EAN : '_schr_' . $field;
+					$legal_values[] = $blank_history ? '' : self::spreadsheet_safe_text( (string) $product->get_meta( $key, true ) );
+				}
 				fputcsv(
 					$out,
-					array(
-						$product->get_id(),
-						$product->get_parent_id(),
-						self::spreadsheet_safe_text( (string) $product->get_sku() ),
-						self::spreadsheet_safe_text( SCHR_Data::display_name( $product ) ),
-						self::spreadsheet_safe_text( (string) $product->get_type() ),
-						$product->get_regular_price(),
-						$product->get_sale_price(),
-						$anchor,
-						$date,
-						$introduced,
-						self::spreadsheet_safe_text( $sale_name ),
-						$lowest_30d,
-						self::spreadsheet_safe_text( $item_kind ),
+					array_merge(
+						array(
+							$product->get_id(),
+							$product->get_parent_id(),
+							self::spreadsheet_safe_text( (string) $product->get_sku() ),
+							self::spreadsheet_safe_text( SCHR_Data::display_name( $product ) ),
+							self::spreadsheet_safe_text( (string) $product->get_type() ),
+							$product->get_regular_price(),
+							$product->get_sale_price(),
+							$anchor,
+							$date,
+							$introduced,
+							self::spreadsheet_safe_text( $sale_name ),
+							$lowest_30d,
+							self::spreadsheet_safe_text( $item_kind ),
+						),
+						$legal_values
 					),
 					';'
 				);
@@ -445,6 +453,18 @@ final class SCHR_Import_Export {
 					$product->update_meta_data( $meta_key, $value );
 				}
 			}
+			// Old backups have no legal_meta: never clear newer data on their rollback.
+			foreach ( SCHR_Legal::item_fields() as $field ) {
+				$key = 'ean_barcode' === $field ? SCHR_Data::META_EAN : '_schr_' . $field;
+				if ( isset( $row['legal_meta'] ) && array_key_exists( $key, $row['legal_meta'] ) ) {
+					$value = (string) $row['legal_meta'][ $key ];
+					if ( '' === $value ) {
+						$product->delete_meta_data( $key );
+					} else {
+						$product->update_meta_data( $key, $value );
+					}
+				}
+			}
 			$product->save_meta_data();
 			++$changed;
 		}
@@ -492,6 +512,15 @@ final class SCHR_Import_Export {
 		$changed = false;
 		$import  = $row['import'];
 
+		foreach ( (array) ( $import['legal_present'] ?? array() ) as $field ) {
+			if ( ! in_array( $field, SCHR_Legal::item_fields(), true ) ) {
+				continue; }
+			$key   = 'ean_barcode' === $field ? SCHR_Data::META_EAN : '_schr_' . $field;
+			$value = (string) ( $import['legal_fields'][ $field ] ?? '' );
+			if ( 'overwrite' === $mode || '' === (string) $product->get_meta( $key, true ) ) {
+				$product->update_meta_data( $key, $value );
+				$changed = true; }
+		}
 		if ( '' !== $import['anchor_price'] && ( 'overwrite' === $mode || '' === SCHR_Data::anchor_price( $product ) ) ) {
 			$product->update_meta_data( SCHR_Data::META_ANCHOR_PRICE, $import['anchor_price'] );
 			$changed = true;
@@ -696,7 +725,7 @@ final class SCHR_Import_Export {
 		if ( '' !== $anchor_price_raw ) {
 			$anchor_price = self::normalize_decimal( $anchor_price_raw );
 			if ( '' === $anchor_price ) {
-				$errors[] = SCHR_I18n::text( static fn() => __( 'The anchor price is not a valid number.', 'web-studio-sime-sidrena-cijena-hr' ) ); }
+				$errors[] = SCHR_I18n::text( static fn() => __( 'The base price is not a valid number.', 'web-studio-sime-sidrena-cijena-hr' ) ); }
 		}
 		$lowest_30d_raw   = trim( (string) ( $raw['lowest_30d_price'] ?? '' ) );
 		$lowest_30d_price = '';
@@ -721,11 +750,11 @@ final class SCHR_Import_Export {
 		}
 
 		$introduced = self::normalize_bool( $raw['introduced_later'] ?? '' );
-		if ( '' === $anchor_price && true !== $introduced ) {
-			$errors[] = SCHR_I18n::text( static fn() => __( 'The anchor price or the flag that the item was introduced after the reference date is missing.', 'web-studio-sime-sidrena-cijena-hr' ) );
+		if ( '' === $anchor_price && true !== $introduced && ! array_intersect_key( $raw, array_flip( SCHR_Legal::item_fields() ) ) ) {
+			$errors[] = SCHR_I18n::text( static fn() => __( 'The base price or the flag that the item was introduced after the reference date is missing.', 'web-studio-sime-sidrena-cijena-hr' ) );
 		}
-		if ( '' !== $anchor_price && true === $introduced && ! SCHR_Data::is_first_listing_date( $anchor_date ) ) {
-			$warnings[] = SCHR_I18n::text( static fn() => __( 'The row contains both an anchor price and a flag that the item was introduced later; review the data.', 'web-studio-sime-sidrena-cijena-hr' ) );
+		if ( '' !== $anchor_price && true === $introduced && ! SCHR_Data::is_first_listing_date( $anchor_date, (string) ( $raw['reference_group'] ?? ( $product ? SCHR_Data::reference_group( $product ) : '2026' ) ) ) ) {
+			$warnings[] = SCHR_I18n::text( static fn() => __( 'The row contains both a base price and a flag that the item was introduced later; review the data.', 'web-studio-sime-sidrena-cijena-hr' ) );
 		}
 
 		$item_kind_raw = strtolower( trim( remove_accents( (string) ( $raw['item_kind'] ?? '' ) ) ) );
@@ -742,7 +771,7 @@ final class SCHR_Import_Export {
 			$effective_kind       = '' !== $item_kind ? $item_kind : ( $product ? SCHR_Data::item_kind( $product ) : (string) ( SCHR_Plugin::get_settings()['default_item_kind'] ?? 'service' ) );
 			$effective_introduced = true === $introduced || ( null === $introduced && $product && 'yes' === $product->get_meta( SCHR_Data::META_INTRODUCED_LATER, true ) );
 			if ( $effective_introduced ) {
-				if ( ! SCHR_Data::is_first_listing_date( $anchor_date ) ) {
+				if ( ! SCHR_Data::is_first_listing_date( $anchor_date, (string) ( $raw['reference_group'] ?? ( $product ? SCHR_Data::reference_group( $product ) : '2026' ) ) ) ) {
 					$errors[] = SCHR_I18n::text( static fn() => __( 'Verify the first listing date for the item introduced after the reference date.', 'web-studio-sime-sidrena-cijena-hr' ) );
 				}
 			} elseif ( 'service' === $effective_kind && '2026-09-10' !== $anchor_date ) {
@@ -753,7 +782,7 @@ final class SCHR_Import_Export {
 		}
 
 		if ( $product && '' !== $anchor_price && null === $introduced && 'yes' === (string) $product->get_meta( SCHR_Data::META_INTRODUCED_LATER, true ) ) {
-			$warnings[] = SCHR_I18n::text( static fn() => __( 'The item is currently marked as introduced after the reference date. To restore it to an anchor price, enter NE in the uvedeno_nakon_referentnog_datuma column.', 'web-studio-sime-sidrena-cijena-hr' ) );
+			$warnings[] = SCHR_I18n::text( static fn() => __( 'The item is currently marked as introduced after the reference date. To restore it to a base price, enter NE in the uvedeno_nakon_referentnog_datuma column.', 'web-studio-sime-sidrena-cijena-hr' ) );
 		}
 
 		return array(
@@ -773,6 +802,8 @@ final class SCHR_Import_Export {
 				'lowest_30d_price' => '',
 			),
 			'import'    => array(
+				'legal_fields'      => SCHR_Legal::item_input( array_intersect_key( $raw, array_flip( SCHR_Legal::item_fields() ) ) ),
+				'legal_present'     => array_keys( array_intersect_key( $raw, array_flip( SCHR_Legal::item_fields() ) ) ),
 				'anchor_price'      => $anchor_price,
 				'anchor_date'       => $anchor_date,
 				'introduced_later'  => $introduced,
@@ -806,7 +837,7 @@ final class SCHR_Import_Export {
 		echo '<label><input type="radio" name="schr_import_mode" value="overwrite"> <strong>' . esc_html( SCHR_I18n::text( static fn() => __( 'Replace existing values with CSV values', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</strong><span>' . esc_html( SCHR_I18n::text( static fn() => __( 'Use when the CSV contains verified historical data that should correct existing values.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</span></label>';
 		echo '</div>';
 
-		echo '<div class="schr-table-scroll"><table class="widefat striped schr-import-table schr-mobile-cards"><caption class="screen-reader-text">' . esc_html( SCHR_I18n::text( static fn() => __( 'Preview rows before importing reference prices', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</caption><thead><tr><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Row', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Item', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Current anchor price', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Import', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Status', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th></tr></thead><tbody>';
+		echo '<div class="schr-table-scroll"><table class="widefat striped schr-import-table schr-mobile-cards"><caption class="screen-reader-text">' . esc_html( SCHR_I18n::text( static fn() => __( 'Preview rows before importing reference prices', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</caption><thead><tr><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Row', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Item', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Current base price', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Import', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th><th scope="col">' . esc_html( SCHR_I18n::text( static fn() => __( 'Status', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</th></tr></thead><tbody>';
 		$shown = 0;
 		foreach ( $preview['rows'] as $row ) {
 			if ( $shown >= 100 ) {
@@ -823,7 +854,7 @@ final class SCHR_Import_Export {
 			$import_date    = (string) $row['import']['anchor_date'];
 
 			echo '<tr><td data-label="' . esc_attr( SCHR_I18n::text( static fn() => __( 'Row', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '">' . esc_html( (string) $row['line'] ) . '</td><td data-label="' . esc_attr( SCHR_I18n::text( static fn() => __( 'Item', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '"><strong>' . esc_html( $row_name ) . '</strong><small>ID ' . esc_html( (string) $row['target_id'] ) . ( '' !== $row_sku ? ' · SKU ' . esc_html( $row_sku ) : '' ) . '</small></td>';
-			echo '<td data-label="' . esc_attr( SCHR_I18n::text( static fn() => __( 'Current anchor price', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '">' . esc_html( $current_anchor ) . '<small>' . esc_html( $current_date ) . ( '' !== $regular_price ? esc_html( ' ' . SCHR_I18n::text( static fn() => __( '· regular price', 'web-studio-sime-sidrena-cijena-hr' ) ) . ' ' ) . esc_html( $regular_price ) : '' ) . '</small></td>';
+			echo '<td data-label="' . esc_attr( SCHR_I18n::text( static fn() => __( 'Current base price', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '">' . esc_html( $current_anchor ) . '<small>' . esc_html( $current_date ) . ( '' !== $regular_price ? esc_html( ' ' . SCHR_I18n::text( static fn() => __( '· regular price', 'web-studio-sime-sidrena-cijena-hr' ) ) . ' ' ) . esc_html( $regular_price ) : '' ) . '</small></td>';
 			echo '<td data-label="' . esc_attr( SCHR_I18n::text( static fn() => __( 'Import', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '">' . esc_html( $import_anchor ) . '<small>' . esc_html( $import_date ) . '</small></td>';
 			echo '<td data-label="' . esc_attr( SCHR_I18n::text( static fn() => __( 'Status', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '">' . wp_kses_post( $status );
 			if ( $messages ) {
@@ -838,7 +869,7 @@ final class SCHR_Import_Export {
 			echo '<p class="description">' . esc_html( SCHR_I18n::text( static fn() => __( 'Showing the first 100 of', 'web-studio-sime-sidrena-cijena-hr' ) . ' ' ) ) . '' . esc_html( (string) count( $preview['rows'] ) ) . '' . esc_html( SCHR_I18n::text( static fn() => ' ' . __( 'rows. All rows will be processed.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
 		}
 
-		echo '<div class="schr-import-safety"><div><strong>' . esc_html( SCHR_I18n::text( static fn() => __( 'Download a backup before applying.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</strong><p>' . esc_html( SCHR_I18n::text( static fn() => __( 'The export contains current anchor prices and metadata. The plugin also keeps a temporary copy before import for rollback.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p></div><a class="button" href="' . esc_url( self::export_url( false ) ) . '">' . esc_html( SCHR_I18n::text( static fn() => __( 'Download backup', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</a></div>';
+		echo '<div class="schr-import-safety"><div><strong>' . esc_html( SCHR_I18n::text( static fn() => __( 'Download a backup before applying.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</strong><p>' . esc_html( SCHR_I18n::text( static fn() => __( 'The export contains current base prices and metadata. The plugin also keeps a temporary copy before import for rollback.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p></div><a class="button" href="' . esc_url( self::export_url( false ) ) . '">' . esc_html( SCHR_I18n::text( static fn() => __( 'Download backup', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</a></div>';
 		if ( (int) $s['errors'] > 0 ) {
 			echo '<div class="schr-doc-callout is-warning"><strong>' . esc_html( SCHR_I18n::text( static fn() => __( 'Import contains errors', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</strong><p>' . esc_html( SCHR_I18n::text( static fn() => __( 'Rows with errors will not be applied. Correcting the CSV and uploading it again is recommended before continuing.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p></div>';
 		}
@@ -898,7 +929,13 @@ final class SCHR_Import_Export {
 			$p           = wc_get_product( $id );
 			if ( ! $p ) {
 				continue; }
+			$legal = array();
+			foreach ( SCHR_Legal::item_fields() as $field ) {
+				$key           = 'ean_barcode' === $field ? SCHR_Data::META_EAN : '_schr_' . $field;
+				$legal[ $key ] = (string) $p->get_meta( $key, true );
+			}
 			$backup_rows[] = array(
+				'legal_meta'        => $legal,
 				'product_id'        => $id,
 				'anchor_price'      => (string) $p->get_meta( SCHR_Data::META_ANCHOR_PRICE, true ),
 				'anchor_date'       => (string) $p->get_meta( SCHR_Data::META_ANCHOR_DATE, true ),
@@ -1032,20 +1069,23 @@ final class SCHR_Import_Export {
 	 * @return array
 	 */
 	private static function headers(): array {
-		return array(
-			'product_id',
-			'parent_id',
-			'sku',
-			'naziv',
-			'woocommerce_tip',
-			'trenutna_regularna_cijena',
-			'trenutna_akcijska_cijena',
-			'sidrena_cijena',
-			'referentni_datum',
-			'uvedeno_nakon_referentnog_datuma',
-			'naziv_posebnog_oblika_prodaje',
-			'najniza_cijena_30_dana',
-			'tip_stavke',
+		return array_merge(
+			array(
+				'product_id',
+				'parent_id',
+				'sku',
+				'naziv',
+				'woocommerce_tip',
+				'trenutna_regularna_cijena',
+				'trenutna_akcijska_cijena',
+				'sidrena_cijena',
+				'referentni_datum',
+				'uvedeno_nakon_referentnog_datuma',
+				'naziv_posebnog_oblika_prodaje',
+				'najniza_cijena_30_dana',
+				'tip_stavke',
+			),
+			SCHR_Legal::item_fields()
 		);
 	}
 
@@ -1057,17 +1097,19 @@ final class SCHR_Import_Export {
 	 * @return array
 	 */
 	private static function map_headers( array $headers ): array {
-		$aliases    = array(
+		$aliases = array(
 			'product_id'        => array( 'product_id', 'id', 'proizvod_id' ),
 			'sku'               => array( 'sku', 'sifra', 'šifra' ),
 			'name'              => array( 'naziv', 'name' ),
-			'anchor_price'      => array( 'sidrena_cijena', 'referentna_cijena', 'anchor_price' ),
+			'anchor_price'      => array( 'bazna_cijena', 'sidrena_cijena', 'referentna_cijena', 'anchor_price' ),
 			'anchor_date'       => array( 'referentni_datum', 'datum_sidrene_cijene', 'anchor_date' ),
 			'introduced_later'  => array( 'uvedeno_nakon_referentnog_datuma', 'introduced_later' ),
 			'special_sale_name' => array( 'naziv_posebnog_oblika_prodaje', 'special_sale_name' ),
 			'lowest_30d_price'  => array( 'najniza_cijena_30_dana', 'najniža_cijena_30_dana', 'lowest_30d_price' ),
 			'item_kind'         => array( 'tip_stavke', 'item_kind' ),
 		);
+		foreach ( SCHR_Legal::item_fields() as $field ) {
+			$aliases[ $field ] = array( $field ); }
 		$normalized = array();
 		foreach ( $headers as $i => $header ) {
 			$key              = strtolower( trim( remove_accents( (string) $header ) ) );

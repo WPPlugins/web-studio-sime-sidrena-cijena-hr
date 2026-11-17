@@ -85,6 +85,9 @@ final class SCHR_Plugin {
 	 */
 	public static function defaults(): array {
 		return array(
+			'legal_form'                => '',
+			'registration_number'       => '',
+			'all_locations'             => 'no',
 			'ui_language'               => 'hr',
 			'default_item_kind'         => 'service',
 			'default_anchor_date'       => '2026-09-10',
@@ -112,7 +115,7 @@ final class SCHR_Plugin {
 			'generate_on_product_save'  => 'yes',
 			'daily_snapshot_enabled'    => 'yes',
 			'snapshot_time'             => '07:45',
-			'catalog_scope'             => 'not_hidden',
+			'catalog_scope'             => 'all_published',
 			'public_catalog_enabled'    => 'yes',
 			'public_catalog_slug'       => 'digitalni-cjenik',
 			'public_catalog_title'      => 'Digitalni cjenik',
@@ -144,6 +147,8 @@ final class SCHR_Plugin {
 			$settings['frontend_single_enabled']  = $stored['frontend_enabled'];
 		}
 
+		// Catalog visibility is navigation, not access control for a public offer.
+		$settings['catalog_scope'] = 'all_published';
 		return $settings;
 	}
 
@@ -176,13 +181,8 @@ final class SCHR_Plugin {
 			$settings['object_address'] = '';
 		}
 
-		// 1.0.1 hardening: older builds defaulted public exports to
-		// "all_published", which also includes WooCommerce catalog-hidden items.
-		// New installs and one-time upgrades use the safer "not_hidden" default.
-		// Administrators can still explicitly select "all_published" afterwards.
-		if ( version_compare( '' !== $version ? $version : '0.0.0', '1.0.1', '<' ) && 'all_published' === (string) ( $settings['catalog_scope'] ?? '' ) ) {
-			$settings['catalog_scope'] = 'not_hidden';
-		}
+		// 1.0.8 includes public offers hidden from catalog navigation.
+		$settings['catalog_scope'] = 'all_published';
 
 		update_option( 'schr_settings', $settings, false );
 		update_option( 'schr_db_version', SCHR_VERSION, false );

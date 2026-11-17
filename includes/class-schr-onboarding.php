@@ -142,7 +142,7 @@ final class SCHR_Onboarding {
 		$completed = self::is_complete();
 
 		echo '<section class="schr-panel schr-setup-shell">';
-		echo '<div class="schr-setup-header"><div><span class="schr-kicker">' . esc_html( SCHR_I18n::text( static fn() => __( 'Initial setup', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</span><h2>' . esc_html( SCHR_I18n::text( static fn() => __( 'Set up the plugin in 6 steps', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</h2><p>' . esc_html( SCHR_I18n::text( static fn() => __( 'First enter the business and sales/service outlet details, then configure the anchor price and digital price list.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p></div>';
+		echo '<div class="schr-setup-header"><div><span class="schr-kicker">' . esc_html( SCHR_I18n::text( static fn() => __( 'Initial setup', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</span><h2>' . esc_html( SCHR_I18n::text( static fn() => __( 'Set up the plugin in 6 steps', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</h2><p>' . esc_html( SCHR_I18n::text( static fn() => __( 'First enter the business and sales/service outlet details, then configure the base price and digital price list.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p></div>';
 		if ( $completed ) {
 			echo '<span class="schr-setup-done">' . esc_html( SCHR_I18n::text( static fn() => __( '✓ Setup is already complete', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</span>';
 		}
@@ -304,14 +304,12 @@ final class SCHR_Onboarding {
 		echo '<div class="schr-field"><label for="catalog_scope"><strong>' . esc_html( SCHR_I18n::text( static fn() => __( 'Items in public CSV/XML price list', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</strong></label><select id="catalog_scope" name="catalog_scope">';
 		$scopes = array(
 			'all_published' => SCHR_I18n::text( static fn() => __( 'All published items', 'web-studio-sime-sidrena-cijena-hr' ) ),
-			'not_hidden'    => SCHR_I18n::text( static fn() => __( 'All except fully hidden', 'web-studio-sime-sidrena-cijena-hr' ) ),
-			'catalog_only'  => SCHR_I18n::text( static fn() => __( 'Only visible in catalog/shop', 'web-studio-sime-sidrena-cijena-hr' ) ),
-			'purchasable'   => SCHR_I18n::text( static fn() => __( 'Only purchasable items', 'web-studio-sime-sidrena-cijena-hr' ) ),
 		);
 		foreach ( $scopes as $key => $label ) {
 			echo '<option value="' . esc_attr( $key ) . '" ' . selected( $draft['catalog_scope'], $key, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		$scope_count = SCHR_Data::count_products_for_scope_preview( $draft['catalog_scope'] );
+		$draft['catalog_scope'] = 'all_published';
+		$scope_count            = SCHR_Data::count_products_for_scope_preview( $draft['catalog_scope'] );
 		echo '</select><small id="schr-scope-count" data-count="' . esc_attr( (string) $scope_count ) . '">' . esc_html( SCHR_I18n::text( static fn() => __( 'The public price list will include', 'web-studio-sime-sidrena-cijena-hr' ) . ' ' ) ) . '' . esc_html( (string) $scope_count ) . '' . esc_html( SCHR_I18n::text( static fn() => ' ' . __( 'items. This does not affect reference-price validation; it is performed for all published WooCommerce items.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</small></div>';
 		self::nav( 5 );
 		echo '</form>';
@@ -323,10 +321,11 @@ final class SCHR_Onboarding {
 	 * @param array $draft Current onboarding draft.
 	 */
 	private static function step_review( array $draft ): void {
-		$status      = SCHR_Bulk::status_payload();
-		$label       = self::resolved_label( $draft );
-		$date        = self::resolved_date( $draft );
-		$scope_count = SCHR_Data::count_products_for_scope_preview( $draft['catalog_scope'] );
+		$status                 = SCHR_Bulk::status_payload();
+		$label                  = self::resolved_label( $draft );
+		$date                   = self::resolved_date( $draft );
+		$draft['catalog_scope'] = 'all_published';
+		$scope_count            = SCHR_Data::count_products_for_scope_preview( $draft['catalog_scope'] );
 
 		$frontend_places = array();
 		if ( 'yes' === $draft['frontend_catalog_enabled'] ) {
@@ -403,7 +402,7 @@ final class SCHR_Onboarding {
 			$settings[ $key ] = 'yes' === ( $draft[ $key ] ?? 'no' ) ? 'yes' : 'no';
 		}
 		$scope                     = (string) $draft['catalog_scope'];
-		$settings['catalog_scope'] = in_array( $scope, array( 'all_published', 'not_hidden', 'catalog_only', 'purchasable' ), true ) ? $scope : 'not_hidden';
+		$settings['catalog_scope'] = 'all_published';
 		$settings['currency']      = get_woocommerce_currency();
 
 		update_option( 'schr_settings', $settings, false );
@@ -509,7 +508,7 @@ final class SCHR_Onboarding {
 				$draft[ $key ] = isset( $_POST[ $key ] ) ? 'yes' : 'no';
 			}
 			$scope                  = sanitize_key( wp_unslash( $_POST['catalog_scope'] ?? 'not_hidden' ) );
-			$draft['catalog_scope'] = in_array( $scope, array( 'all_published', 'not_hidden', 'catalog_only', 'purchasable' ), true ) ? $scope : 'not_hidden';
+			$draft['catalog_scope'] = 'all_published';
 		}
 
         // phpcs:enable WordPress.Security.NonceVerification.Missing
@@ -549,7 +548,7 @@ final class SCHR_Onboarding {
 		$label_mode = 'custom';
 		if ( 'Dodatna cijena' === $label ) {
 			$label_mode = 'additional'; }
-		if ( 'Sidrena cijena' === $label ) {
+		if ( 'Bazna cijena' === $label ) {
 			$label_mode = 'anchor'; }
 		if ( 'MPC na dan' === $label ) {
 			$label_mode = 'mpc'; }
@@ -608,7 +607,7 @@ final class SCHR_Onboarding {
 	 */
 	private static function resolved_label( array $draft ): string {
 		if ( 'anchor' === $draft['label_mode'] ) {
-			return 'Sidrena cijena'; }
+			return 'Bazna cijena'; }
 		if ( 'mpc' === $draft['label_mode'] ) {
 			return 'MPC na dan'; }
 		if ( 'custom' === $draft['label_mode'] ) {
@@ -836,10 +835,7 @@ final class SCHR_Onboarding {
 	private static function scope_label( string $value ): string {
 		$map = array(
 			'all_published' => SCHR_I18n::text( static fn() => __( 'All published items', 'web-studio-sime-sidrena-cijena-hr' ) ),
-			'not_hidden'    => SCHR_I18n::text( static fn() => __( 'All except fully hidden', 'web-studio-sime-sidrena-cijena-hr' ) ),
-			'catalog_only'  => SCHR_I18n::text( static fn() => __( 'Only visible in catalog/shop', 'web-studio-sime-sidrena-cijena-hr' ) ),
-			'purchasable'   => SCHR_I18n::text( static fn() => __( 'Only purchasable items', 'web-studio-sime-sidrena-cijena-hr' ) ),
 		);
-		return $map[ $value ] ?? $map['not_hidden'];
+		return $map[ $value ] ?? $map['all_published'];
 	}
 }

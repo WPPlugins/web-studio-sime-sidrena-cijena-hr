@@ -295,6 +295,8 @@ final class SCHR_Exporter {
 					break;
 				}
 				$row = json_decode( $line, true );
+				if ( is_array( $row ) && SCHR_Legal::exception( $row['list_exception'] ?? '' ) ) {
+					continue; }
 				if ( ! is_array( $row ) || ! isset( $row['id'], $row['item_kind'] ) ) {
 					return null;
 				}
@@ -595,6 +597,8 @@ final class SCHR_Exporter {
 					return feof( $stream ) && self::feed_state() === $prepared['epoch'];
 				}
 				$row = json_decode( $line, true );
+				if ( is_array( $row ) && SCHR_Legal::exception( $row['list_exception'] ?? '' ) ) {
+					continue; }
 				if ( ! is_array( $row ) || ( $row['item_kind'] === $kind && false === $callback( $row ) ) ) {
 					return false;
 				}
@@ -726,7 +730,7 @@ final class SCHR_Exporter {
 		$ran      = false;
 		$local    = current_datetime()->format( 'H:i' );
 		if ( 'yes' === $settings['daily_snapshot_enabled'] ) {
-			$due    = $local >= '06:20' && $local < '08:05';
+			$due    = $local >= '06:20' && $local < '11:05';
 			$events = array(
 				array( 'schr_daily_snapshot', array() ),
 				array( 'schr_queued_snapshot', array() ),
@@ -771,7 +775,7 @@ final class SCHR_Exporter {
 			return false;
 		}
 		// Reserve the morning window after progressing FREE work, not before it.
-		return ! ( $local >= '06:20' && $local < '08:05' );
+		return ! ( $local >= '06:20' && $local < '11:05' );
 	}
 
 	/**
@@ -780,11 +784,11 @@ final class SCHR_Exporter {
 	private static function schedule_queued_snapshot(): void {
 		$settings = SCHR_Plugin::get_settings();
 		$local    = current_datetime();
-		$morning  = $local->format( 'H:i' ) >= '06:00' && $local->format( 'H:i' ) < '08:00';
+		$morning  = $local->format( 'H:i' ) >= '06:00' && $local->format( 'H:i' ) < '11:00';
 		if ( 'yes' !== $settings['generate_on_product_save'] && ! ( $morning && 'yes' === $settings['daily_snapshot_enabled'] ) ) {
 			return;
 		}
-		// Near the morning deadline, signal immediately rather than crossing 08:00.
+		// Near the morning deadline, signal immediately rather than crossing 11:00.
 		$delay = $morning ? 0 : 60;
 		$run   = time() + $delay;
 		$next  = wp_next_scheduled( 'schr_queued_snapshot' );
@@ -865,30 +869,37 @@ final class SCHR_Exporter {
 	 *
 	 * @return array
 	 */
-	private static function csv_headers( string $kind ): array {
-		if ( 'service' === self::normalize_kind( $kind ) ) {
-			return array(
-				'Naziv usluge',
-				'Maloprodajna cijena',
-				'Poseban oblik prodaje (DA/NE)',
-				'Naziv posebnog oblika prodaje',
-				'Sidrena cijena',
-			);
-		}
 
-		return array(
-			'Naziv proizvoda',
-			'Šifra',
-			'Marka',
-			'Jedinica mjere',
-			'Cijena za jedinicu mjere (ako je primjenjivo)',
-			'Maloprodajna cijena',
-			'Poseban oblik prodaje (DA/NE)',
-			'Naziv posebnog oblika prodaje',
-			'Sidrena cijena',
-			'Barkod (ako ima)',
-			'Dostupnost (dostupan ili nedostupan)',
+	/** NN 132/2026 ordered row; original public_row() remains available for integrations.
+	 *
+	 * @param array  $row Row.
+	 * @param string $kind Kind.
+	 */
+	public static function statutory_row( array $row, string $kind ): array {
+		return SCHR_Legal::row(
+			array(
+				'naziv'                    => $row['name'] ?? '',
+				'sifra'                    => $row['sku'] ?? '',
+				'marka'                    => $row['brand'] ?? '',
+				'neto_kolicina'            => $row['net_quantity'] ?? '',
+				'jedinica_mjere'           => $row['unit'] ?? '',
+				'maloprodajna_cijena'      => $row['retail_price'] ?? '',
+				'posebni_oblik_prodaje'    => $row['special_sale'] ?? 'NE',
+				'cijena_za_jedinicu_mjere' => $row['unit_price'] ?? '',
+				'barkod'                   => $row['barcode'] ?? '',
+				'ean_barkod'               => $row['ean_barcode'] ?? '',
+				'bazna_cijena'             => SCHR_Legal::exception( $row['base_exception'] ?? '' ) ? '' : ( $row['anchor_price'] ?? '' ),
+			),
+			$kind
 		);
+	}
+
+	/** Csv headers.
+	 *
+	 * @param string $kind Kind.
+	 */
+	private static function csv_headers( string $kind ): array {
+		return SCHR_Legal::columns( self::normalize_kind( $kind ) );
 	}
 
 	/**
@@ -936,7 +947,7 @@ final class SCHR_Exporter {
 	 * @return array
 	 */
 	private static function csv_row( array $r, string $kind ): array {
-		$row = self::public_row( $r, $kind );
+		$row = self::statutory_row( $r, $kind );
 		foreach ( self::csv_text_keys() as $key ) {
 			if ( isset( $row[ $key ] ) ) {
 				$row[ $key ] = self::csv_safe_text_cell( $row[ $key ] );
@@ -951,7 +962,7 @@ final class SCHR_Exporter {
 	 * @return string[]
 	 */
 	private static function csv_text_keys(): array {
-		return array( 'naziv', 'sifra', 'marka', 'jedinica_mjere', 'posebni_oblik_prodaje', 'naziv_posebnog_oblika_prodaje', 'barkod', 'dostupnost' );
+		return array( 'naziv', 'sifra', 'marka', 'jedinica_mjere', 'posebni_oblik_prodaje', 'naziv_posebnog_oblika_prodaje', 'barkod', 'dostupnost', 'neto_kolicina', 'ean_barkod' );
 	}
 
 	/**
@@ -1074,7 +1085,7 @@ final class SCHR_Exporter {
 		if ( ! $row ) {
 			return false;
 		}
-		$length = self::csv_io( static fn() => fputcsv( $row, $fields, ';' ) );
+		$length = self::csv_io( static fn() => fputcsv( $row, $fields, ';', '"', '' ) );
 		$line   = false !== $length && self::csv_io( static fn() => rewind( $row ) ) ? self::csv_io( static fn() => stream_get_contents( $row ) ) : false;
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Local CSV streams require PHP resource I/O, which WP_Filesystem does not expose.
 		$closed = self::csv_io( static fn() => fclose( $row ) );
@@ -1153,7 +1164,7 @@ final class SCHR_Exporter {
 			static function ( array $row ) use ( $kind, $write, $e ): bool {
 				$tag  = 'service' === $kind ? 'usluga' : 'proizvod';
 				$part = '  <' . $tag . '>' . "\n";
-				foreach ( self::public_row( $row, $kind ) as $key => $value ) {
+				foreach ( self::statutory_row( $row, $kind ) as $key => $value ) {
 					$xml_key = 'naziv' === $key ? ( 'service' === $kind ? 'naziv_usluge' : 'naziv_proizvoda' ) : $key;
 					$part   .= '    <' . $xml_key . '>' . $e( $value ) . '</' . $xml_key . '>' . "\n";
 				}
@@ -1262,60 +1273,32 @@ final class SCHR_Exporter {
 		$kind     = self::normalize_kind( $kind );
 		$page     = max( 1, $page );
 		$per_page = max( 1, min( 200, $per_page ) );
-		$feed     = self::ensure_feed_cache( 'csv', $kind );
-		if ( is_wp_error( $feed ) ) {
-			return $feed;
+		$epoch    = self::public_feed_epoch();
+		if ( is_wp_error( $epoch ) ) {
+			return $epoch;
 		}
-		$result = self::feed_error( 'generation_failed' );
-		try {
-			$fh   = $feed['stream'];
-			$stat = self::csv_io( static fn() => fstat( $fh ) );
-			self::csv_io( static fn() => fgetcsv( $fh, 0, ';' ) );
-			$keys   = 'service' === $kind
-				? array( 'naziv', 'maloprodajna_cijena', 'posebni_oblik_prodaje', 'naziv_posebnog_oblika_prodaje', 'sidrena_cijena' )
-				: array( 'naziv', 'sifra', 'marka', 'jedinica_mjere', 'cijena_za_jedinicu_mjere', 'maloprodajna_cijena', 'posebni_oblik_prodaje', 'naziv_posebnog_oblika_prodaje', 'sidrena_cijena', 'barkod', 'dostupnost' );
-			$offset = ( $page - 1 ) * $per_page;
-			$total  = 0;
-			$items  = array();
-			while ( true ) {
-				$row = self::csv_io( static fn() => fgetcsv( $fh, 0, ';' ) );
-				if ( false === $row ) {
-					break;
-				}
-				if ( array( null ) === $row ) {
-					continue;
-				}
+		$offset = ( $page - 1 ) * $per_page;
+		$total  = 0;
+		$items  = array();
+		// Read the prepared internal rows, preserving every legacy REST field.
+		$complete = self::walk_export_rows(
+			$kind,
+			static function ( array $row ) use ( $kind, $offset, $per_page, &$total, &$items ) {
 				if ( $total >= $offset && count( $items ) < $per_page ) {
-					$row  = array_pad( $row, count( $keys ), '' );
-					$item = array_combine( $keys, array_slice( array_map( 'strval', $row ), 0, count( $keys ) ) );
-					foreach ( self::csv_text_keys() as $key ) {
-						if ( isset( $item[ $key ] ) ) {
-							$item[ $key ] = self::csv_safe_text_cell( $item[ $key ], true );
-						}
-					}
-					$items[] = $item;
+					$items[] = self::public_row( $row, $kind );
 				}
 				++$total;
+				return true;
 			}
-			$epoch = self::public_feed_epoch();
-			if ( is_wp_error( $epoch ) ) {
-				$result = $epoch;
-			} elseif ( $epoch !== $feed['epoch'] ) {
-				$result = self::feed_error( 'epoch_changed' );
-			} elseif ( false !== $stat && feof( $fh ) && ftell( $fh ) === $stat['size'] ) {
-				$result = array(
-					'total' => $total,
-					'items' => $items,
-				);
-			}
-		} catch ( Throwable $error ) {
-			self::log_csv_diagnostic( 'Public CSV page could not be read.' );
-		} finally {
-			if ( ! self::close_feed( $feed ) && ! is_wp_error( $result ) ) {
-				$result = self::feed_error( 'generation_failed' );
-			}
+		);
+		$after    = self::public_feed_epoch();
+		if ( ! $complete || is_wp_error( $after ) || $after !== $epoch ) {
+			return self::feed_error( 'epoch_changed' );
 		}
-		return $result;
+		return array(
+			'total' => $total,
+			'items' => $items,
+		);
 	}
 
 	/**
@@ -1622,7 +1605,7 @@ final class SCHR_Exporter {
 		}
 		$folder = trailingslashit( $upload['basedir'] ) . 'sidrena-cijena-hr/cache';
 		// Separate encoded CSV from legacy raw cells; keep XML and epoch semantics.
-		$codec = 'csv' === $format ? '-text-v2' : '';
+		$codec = '-nn132-v2';
 		return trailingslashit( $folder ) . 'current-' . self::kind_slug( $kind ) . '-' . $epoch . $codec . '.' . $format;
 	}
 
@@ -1886,7 +1869,13 @@ final class SCHR_Exporter {
 			if ( is_wp_error( $prepared ) ) {
 				return $prepared;
 			}
-			$counts = $prepared['counts'];
+			$summary = self::current_public_summary();
+			if ( null === $summary ) {
+				return new WP_Error( 'schr_summary_unavailable' ); }
+			$counts = array(
+				'product' => $summary['product'],
+				'service' => $summary['service'],
+			);
 
 			$fingerprints = self::current_fingerprints( $counts );
 			$snapshots    = get_option( 'schr_snapshots', array() );
@@ -1924,9 +1913,8 @@ final class SCHR_Exporter {
 				if ( empty( $counts[ $kind ] ) ) {
 					$kind_status[ $kind ] = true === $was_nonempty ? 'became_empty' : 'empty_unchanged';
 				} else {
-					$unchanged            = self::snapshot_kind_matches_current( $previous, $fingerprints, $counts, $kind );
-					$daily_due            = 'product' === $kind && $product_day !== $today;
-					$kind_status[ $kind ] = false === $was_nonempty ? 'became_nonempty' : ( $unchanged && ! $daily_due && self::snapshot_files_valid( $previous, $kind ) ? 'unchanged' : 'generated' );
+					$unchanged            = self::snapshot_kind_matches_current( $previous, $fingerprints, $counts, $kind ) && ( $previous['identity_hash'] ?? '' ) === hash( 'sha256', (string) wp_json_encode( SCHR_Legal::identity( $settings ) ) );
+					$kind_status[ $kind ] = false === $was_nonempty ? 'became_nonempty' : ( $unchanged && self::snapshot_files_valid( $previous, $kind ) ? 'unchanged' : 'generated' );
 					$write_kinds[ $kind ] = 'unchanged' !== $kind_status[ $kind ];
 				}
 				$record = $record || ! in_array( $kind_status[ $kind ], array( 'unchanged', 'empty_unchanged' ), true );
@@ -1978,6 +1966,8 @@ final class SCHR_Exporter {
 				'product_count'       => (int) $counts['product'],
 				'service_count'       => (int) $counts['service'],
 				'format'              => 'split-v1',
+				'schema_version'      => 132,
+				'identity_hash'       => hash( 'sha256', (string) wp_json_encode( SCHR_Legal::identity( $settings ) ) ),
 				// Counts and fingerprints describe current state, including empty transitions.
 				'kind_status'         => $kind_status,
 				'trigger'             => $trigger,
@@ -1995,7 +1985,9 @@ final class SCHR_Exporter {
 					continue; }
 
 				$slug     = self::kind_slug( $kind );
-				$kindbase = $base . '_' . $slug;
+				$kindbase = SCHR_Legal::filename( SCHR_Legal::identity( $settings ), $kind, $seq, $local );
+				if ( is_wp_error( $kindbase ) ) {
+					return $kindbase; }
 				$csv_path = trailingslashit( $staging ) . $kindbase . '.csv';
 				$xml_path = trailingslashit( $staging ) . $kindbase . '.xml';
 
@@ -2009,7 +2001,12 @@ final class SCHR_Exporter {
 				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closing a local/php:// stream opened by this class.
 				$closed = self::csv_io( static fn() => fclose( $csv_handle ) );
 				$csv_ok = $closed && $csv_ok;
-				$xml_ok = self::write_xml_to_file( $xml_path, $kind );
+				// Public archives must not inherit a restrictive CLI/server umask.
+				// Match XML permissions before the completed pair becomes public.
+				$filesystem = self::filesystem();
+				$mode       = defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644;
+				$csv_ok     = $csv_ok && $filesystem && $filesystem->chmod( $csv_path, $mode );
+				$xml_ok     = self::write_xml_to_file( $xml_path, $kind );
 
 				if ( ! $csv_ok || ! $xml_ok || ! self::validate_candidate( $csv_path, $xml_path, $kind, $fingerprints[ $kind ] ) ) {
 					self::safe_unlink_snapshot( $csv_path );
@@ -2124,7 +2121,7 @@ final class SCHR_Exporter {
 		$complete = self::walk_export_rows(
 			$kind,
 			static function ( array $row ) use ( $ctx, $kind ) {
-				$values = array_map( 'strval', array_values( self::public_row( $row, $kind ) ) );
+				$values = array_map( 'strval', array_values( self::statutory_row( $row, $kind ) ) );
 				$json   = wp_json_encode( $values, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 				hash_update( $ctx, ( is_string( $json ) ? $json : '' ) . "\n" );
 				return true;
@@ -2252,7 +2249,7 @@ final class SCHR_Exporter {
 		}
 		$receipt         = (array) get_option( 'schr_publish_receipt', array() );
 		$receipt_matches = ( $receipt['epoch'] ?? '' ) === $epoch && (int) ( $receipt['archive_id'] ?? 0 ) === (int) ( $last['sequence'] ?? 0 );
-		if ( ! is_array( $last ) || ( ( $last['feed_epoch'] ?? '' ) !== $epoch && ! $receipt_matches ) ) {
+		if ( ! is_array( $last ) || (int) ( $last['schema_version'] ?? 0 ) !== 132 || ( ( $last['feed_epoch'] ?? '' ) !== $epoch && ! $receipt_matches ) ) {
 			return array();
 		}
 		$today = wp_date( 'Y-m-d', time(), wp_timezone() );
@@ -2270,7 +2267,7 @@ final class SCHR_Exporter {
 					}
 				}
 			}
-			if ( ! self::snapshot_files_valid( $state, $kind ) || ( 'product' === $kind && wp_date( 'Y-m-d', (int) $state['timestamp'], wp_timezone() ) !== $today ) ) {
+			if ( ! self::snapshot_files_valid( $state, $kind ) ) {
 				return array();
 			}
 		}
@@ -2321,7 +2318,7 @@ final class SCHR_Exporter {
 			$ctx = hash_init( 'sha256' );
 			hash_update( $ctx, $kind . "\n" );
 			fgetcsv( $fh, 0, ';' );
-			$text_indices = 'service' === $kind ? array( 0, 2, 3 ) : array( 0, 1, 2, 3, 6, 7, 9, 10 );
+			$text_indices = 'service' === $kind ? array( 0, 2 ) : array( 0, 1, 2, 3, 4, 6, 8, 9 );
 			while ( true ) {
 				$row = fgetcsv( $fh, 0, ';' );
 				if ( false === $row ) {
@@ -2490,8 +2487,26 @@ final class SCHR_Exporter {
 		$keep      = array();
 		$expired   = array();
 
-		foreach ( $snapshots as $snapshot ) {
-			if ( empty( $snapshot['timestamp'] ) || (int) $snapshot['timestamp'] >= $cutoff ) {
+		foreach ( $snapshots as $position => $snapshot ) {
+			$replaced     = 0;
+			$all_replaced = true;
+			foreach ( array( 'product', 'service' ) as $kind ) {
+				if ( empty( $snapshot[ $kind . '_csv_path' ] ) && empty( $snapshot['csv_path'] ) ) {
+					continue; }
+				$kind_replaced = 0;
+				foreach ( array_slice( $snapshots, $position + 1 ) as $later ) {
+					if ( ! empty( $later[ $kind . '_csv_path' ] ) || 'became_empty' === ( $later['kind_status'][ $kind ] ?? '' ) ) {
+						$kind_replaced = (int) ( $later['completed_at'] ?? $later['timestamp'] ?? 0 );
+						break;
+					}
+				}
+				if ( ! $kind_replaced ) {
+					$all_replaced = false; }
+				$replaced = max( $replaced, $kind_replaced );
+			}
+			if ( ! $all_replaced ) {
+				$replaced = 0; }
+			if ( ! SCHR_Legal::can_expire( $replaced, time(), $days ) || empty( $snapshot['timestamp'] ) || (int) $snapshot['timestamp'] >= $cutoff ) {
 				$keep[] = $snapshot;
 				continue;
 			}
@@ -2503,9 +2518,16 @@ final class SCHR_Exporter {
 		if ( get_option( 'schr_snapshots' ) !== $keep ) {
 			return;
 		}
+		$referenced = array();
+		foreach ( $keep as $kept ) {
+			foreach ( array( 'csv_path', 'xml_path', 'product_csv_path', 'product_xml_path', 'service_csv_path', 'service_xml_path' ) as $key ) {
+				if ( ! empty( $kept[ $key ] ) ) {
+					$referenced[ (string) $kept[ $key ] ] = true; }
+			}
+		}
 		foreach ( $expired as $snapshot ) {
 			foreach ( array( 'csv_path', 'xml_path', 'product_csv_path', 'product_xml_path', 'service_csv_path', 'service_xml_path' ) as $key ) {
-				if ( ! empty( $snapshot[ $key ] ) ) {
+				if ( ! empty( $snapshot[ $key ] ) && ! isset( $referenced[ (string) $snapshot[ $key ] ] ) ) {
 					self::safe_unlink_snapshot( (string) $snapshot[ $key ] );
 				}
 			}
@@ -2691,8 +2713,8 @@ final class SCHR_Exporter {
 		$kind     = self::normalize_kind( $kind );
 		$settings = SCHR_Plugin::get_settings();
 		$seq      = max( 1, (int) get_option( 'schr_storage_number', 0 ) );
-		$base     = self::filename_base( $settings, $seq, current_datetime() );
-		return $base . '_' . self::kind_slug( $kind ) . '.' . $format;
+		$base     = SCHR_Legal::filename( SCHR_Legal::identity( $settings ), $kind, $seq, current_datetime() );
+		return ( is_wp_error( $base ) ? 'cjenik-nepotvrden-identifikator-' . self::kind_slug( $kind ) : $base ) . '.' . $format;
 	}
 
 	/**

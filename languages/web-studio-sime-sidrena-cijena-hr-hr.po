@@ -3,7 +3,7 @@
 # This file is distributed under GPL-2.0-or-later, the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sidrena cijena HR 1.0.6\n"
+"Project-Id-Version: Sidrena cijena HR 1.0.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/web-studio-sime-sidrena-cijena-hr/\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
@@ -89,8 +89,8 @@ msgid "4. Existing prices"
 msgstr "4. Postojeće cijene"
 
 #: includes/class-schr-admin.php:570
-msgid "5 columns using the service price list structure."
-msgstr "5 stupaca prema strukturi cjenika usluga."
+msgid "4 columns using the service price list structure."
+msgstr "4 stupca prema strukturi cjenika usluga."
 
 #: includes/class-schr-onboarding.php:288
 msgid "5. Display and public digital price list"
@@ -257,27 +257,27 @@ msgstr "Sve referentne cijene već su spremljene"
 
 #: includes/class-schr-admin.php:811
 #: includes/class-schr-product-fields.php:201
-msgid "Anchor price"
-msgstr "Sidrena cijena"
+msgid "Base price"
+msgstr "Bazna cijena"
 
 #: includes/class-schr-product-fields.php:59
-msgid "Anchor price (€)"
-msgstr "Sidrena cijena (€)"
+msgid "Base price (€)"
+msgstr "Bazna cijena (€)"
 
 #: includes/class-schr-admin.php:739
-msgid "Anchor price + reference date"
-msgstr "Sidrena cijena + referentni datum"
+msgid "Base price + reference date"
+msgstr "Bazna cijena + referentni datum"
 
 #: includes/class-schr-data.php:212
-msgid "Anchor price is missing."
-msgstr "Nedostaje sidrena cijena."
+msgid "Base price is missing."
+msgstr "Nedostaje bazna cijena."
 
 #: includes/class-schr-data.php:210
 msgid ""
-"Anchor price is missing. The item is marked as introduced after the "
-"reference date; verify that this flag is correct."
+"Base price is missing. The item is marked as introduced after the reference "
+"date; verify that this flag is correct."
 msgstr ""
-"Nedostaje sidrena cijena. Stavka je označena kao uvedena nakon referentnog "
+"Nedostaje bazna cijena. Stavka je označena kao uvedena nakon referentnog "
 "datuma; provjerite je li ta oznaka ispravna."
 
 #: includes/class-schr-admin.php:536
@@ -517,10 +517,10 @@ msgstr ""
 #: includes/class-schr-admin.php:813
 msgid ""
 "Changing today’s WooCommerce price must not automatically overwrite the "
-"historical anchor price."
+"historical base price."
 msgstr ""
-"Promjena današnje WooCommerce cijene ne smije sama prepisati povijesnu "
-"sidrenu cijenu."
+"Promjena današnje WooCommerce cijene ne smije sama prepisati povijesnu baznu"
+" cijenu."
 
 #: includes/class-schr-admin.php:948
 msgid "Check again"
@@ -533,12 +533,12 @@ msgstr "Provjeri kompatibilnost"
 #: includes/class-schr-admin.php:852
 msgid ""
 "Check that the product was saved, then clear WordPress, theme, CDN or cache-"
-"plugin caches. The anchor price must not change just because today’s price "
+"plugin caches. The base price must not change just because today’s price "
 "changed."
 msgstr ""
 "Provjerite je li proizvod spremljen, a zatim očistite cache WordPressa, "
-"teme, CDN-a ili cache dodataka. Sidrena cijena se ne smije mijenjati samo "
-"zato što se promijenila današnja cijena."
+"teme, CDN-a ili cache dodataka. Bazna cijena se ne smije mijenjati samo zato"
+" što se promijenila današnja cijena."
 
 #: includes/class-schr-admin.php:800
 msgid ""
@@ -611,11 +611,11 @@ msgstr ""
 
 #: includes/class-schr-admin.php:385
 msgid ""
-"Choose where the anchor price is shown to the customer. The plugin does not "
+"Choose where the base price is shown to the customer. The plugin does not "
 "change the main WooCommerce price."
 msgstr ""
-"Odaberite gdje će se sidrena cijena prikazati kupcu. Glavnu WooCommerce "
-"cijenu dodatak ne mijenja."
+"Odaberite gdje će se bazna cijena prikazati kupcu. Glavnu WooCommerce cijenu"
+" dodatak ne mijenja."
 
 #: includes/class-schr-onboarding.php:288
 msgid ""
@@ -627,10 +627,10 @@ msgstr ""
 
 #: includes/class-schr-admin.php:725
 msgid ""
-"Chronological record of actual changes to regular, sale, current and anchor "
+"Chronological record of actual changes to regular, sale, current and base "
 "prices by product."
 msgstr ""
-"Kronološki zapis stvarnih promjena redovne, akcijske, aktualne i sidrene "
+"Kronološki zapis stvarnih promjena redovne, akcijske, aktualne i bazne "
 "cijene po proizvodu."
 
 #: includes/class-schr-admin.php:659 includes/class-schr-onboarding.php:186
@@ -745,7 +745,7 @@ msgstr "Hrvatski"
 
 #: includes/class-schr-import-export.php:802
 #: includes/class-schr-import-export.php:819
-msgid "Current anchor price"
+msgid "Current base price"
 msgstr "Trenutna sidrena"
 
 #: includes/class-schr-public-catalog.php:295
@@ -844,8 +844,8 @@ msgid ""
 "Deactivation does not delete WooCommerce products or stored anchor-price "
 "metadata. Still create a backup before major changes."
 msgstr ""
-"Deaktivacija ne briše WooCommerce proizvode ni spremljene meta podatke "
-"sidrene cijene. Prije većih zahvata ipak napravite backup."
+"Deaktivacija ne briše WooCommerce proizvode ni spremljene meta podatke bazne"
+" cijene. Prije većih zahvata ipak napravite backup."
 
 #: includes/class-schr-onboarding.php:358
 msgid "Default"
@@ -873,12 +873,15 @@ msgstr "Prepoznati dodaci:"
 
 #: includes/class-schr-admin.php:604
 msgid ""
-"Determines which items are included in public CSV/XML exports. The item type"
-" then determines whether the item goes into the product or service price "
-"list."
+"Public price lists include published offers even when hidden from the shop "
+"catalog or temporarily unavailable for purchase. Draft, private and "
+"password-protected items remain excluded. Applicable price-list exceptions "
+"still apply."
 msgstr ""
-"Određuje koje stavke ulaze u javne CSV/XML izvoze. Tip stavke zatim određuje"
-" ide li u cjenik proizvoda ili usluga."
+"Javni cjenici uključuju objavljene ponude i kada su skrivene iz kataloga "
+"trgovine ili se privremeno ne mogu kupiti. Skice, privatne i lozinkom "
+"zaštićene stavke ostaju isključene. Primjenjive iznimke za cjenik i dalje "
+"vrijede."
 
 #: includes/class-schr-onboarding.php:198
 msgid "Different sales/service outlet address"
@@ -997,8 +1000,8 @@ msgstr ""
 "povijesne podatke."
 
 #: includes/class-schr-admin.php:796
-msgid "Enter the anchor price and reference date."
-msgstr "Upišite sidrenu cijenu i referentni datum."
+msgid "Enter the base price and reference date."
+msgstr "Upišite baznu cijenu i referentni datum."
 
 #: includes/class-schr-admin.php:794
 msgid ""
@@ -1113,10 +1116,10 @@ msgstr "Završeno"
 #: includes/class-schr-onboarding.php:145
 msgid ""
 "First enter the business and sales/service outlet details, then configure "
-"the anchor price and digital price list."
+"the base price and digital price list."
 msgstr ""
 "Prvo unosimo podatke poslovnog subjekta i prodajnog/uslužnog objekta, a "
-"zatim postavke sidrene cijene i digitalnog cjenika."
+"zatim postavke bazne cijene i digitalnog cjenika."
 
 #: includes/class-schr-admin.php:818
 msgid ""
@@ -1302,12 +1305,12 @@ msgid "How are items matched?"
 msgstr "Kako se stavke povezuju?"
 
 #: includes/class-schr-admin.php:485
-msgid "How the anchor price works"
-msgstr "Kako radi sidrena cijena"
+msgid "How the base price works"
+msgstr "Kako radi bazna cijena"
 
 #: includes/class-schr-admin.php:815
-msgid "How to enter anchor prices"
-msgstr "Kako unijeti sidrene cijene"
+msgid "How to enter base prices"
+msgstr "Kako unijeti bazne cijene"
 
 #: includes/class-schr-onboarding.php:274
 msgid "I am not sure"
@@ -1345,11 +1348,11 @@ msgstr "Ako imate jedan objekt i nemate vlastitu oznaku, možete koristiti 01."
 #: includes/class-schr-admin.php:797
 msgid ""
 "If you use a special form of sale, verify its name, the lowest price in the "
-"previous 30 days, and the relationship between the regular, sale and anchor "
+"previous 30 days, and the relationship between the regular, sale and base "
 "prices."
 msgstr ""
 "Ako koristite posebni oblik prodaje, provjerite naziv, najnižu cijenu u "
-"prethodnih 30 dana te odnos regularne, akcijske i sidrene cijene."
+"prethodnih 30 dana te odnos regularne, akcijske i bazne cijene."
 
 #: includes/class-schr-import-export.php:802
 #: includes/class-schr-import-export.php:820
@@ -1480,13 +1483,13 @@ msgstr "Stavke koje dodatak obrađuje"
 
 #: includes/class-schr-admin.php:956
 msgid ""
-"Items published after the selected reference date without an anchor price. "
-"The WordPress publication date is not legal proof of the start of sale, so "
-"use this action only after verification."
+"Items published after the selected reference date without a base price. The "
+"WordPress publication date is not legal proof of the start of sale, so use "
+"this action only after verification."
 msgstr ""
-"Stavke objavljene nakon zadanog referentnog datuma bez sidrene cijene. Datum"
-" WordPress objave nije pravni dokaz početka prodaje, zato ovu radnju koristi"
-" samo nakon provjere."
+"Stavke objavljene nakon zadanog referentnog datuma bez bazne cijene. Datum "
+"WordPress objave nije pravni dokaz početka prodaje, zato ovu radnju koristi "
+"samo nakon provjere."
 
 #: includes/class-schr-cli.php:80
 msgid "Items requiring review:"
@@ -1571,16 +1574,16 @@ msgid "Minimum 30 days."
 msgstr "Minimalno 30 dana."
 
 #: includes/class-schr-admin.php:952
-msgid "Missing anchor price"
-msgstr "Nedostaje sidrena cijena"
+msgid "Missing base price"
+msgstr "Nedostaje bazna cijena"
 
 #: includes/class-schr-admin.php:267
 msgid ""
-"Missing anchor prices were filled from the CURRENT regular price. Be sure to"
-" verify historical values."
+"Missing base prices were filled from the CURRENT regular price. Be sure to "
+"verify historical values."
 msgstr ""
-"Nedostajuće sidrene cijene popunjene su iz TRENUTNE regularne cijene. "
-"Obavezno provjeri povijesne vrijednosti."
+"Nedostajuće bazne cijene popunjene su iz TRENUTNE regularne cijene. Obavezno"
+" provjeri povijesne vrijednosti."
 
 #: includes/class-schr-onboarding.php:263
 msgid "Missing reference price"
@@ -1820,13 +1823,13 @@ msgstr "PRO funkcije kada je licenca aktivna"
 
 #: includes/class-schr-admin.php:719
 msgid ""
-"PRO is not required for anchor prices, the public Digital price list, "
-"CSV/XML, archive or basic import/export. Automatic item checks and "
-"resolution tasks are available in the PRO add-on."
+"PRO is not required for base prices, the public Digital price list, CSV/XML,"
+" archive or basic import/export. Automatic item checks and resolution tasks "
+"are available in the PRO add-on."
 msgstr ""
-"PRO nije potreban za sidrene cijene, javni Digitalni cjenik, CSV/XML, arhivu"
-" i osnovni uvoz/izvoz. Automatska provjera svih stavki i zadaci za "
-"rješavanje dostupni su u PRO dodatku."
+"PRO nije potreban za bazne cijene, javni Digitalni cjenik, CSV/XML, arhivu i"
+" osnovni uvoz/izvoz. Automatska provjera svih stavki i zadaci za rješavanje "
+"dostupni su u PRO dodatku."
 
 #: includes/class-schr-admin.php:867
 msgid "PRO user"
@@ -2402,14 +2405,14 @@ msgid "Separate price lists · products:"
 msgstr "Odvojeni cjenici · proizvodi:"
 
 #: includes/class-schr-public-catalog.php:369
-msgid "Separate product price list · 11 columns · updated daily by 08:00."
+msgid "Separate product price list · 11 columns · updated daily by 11:00."
 msgstr ""
 "Odvojeni cjenik proizvoda · 11 stupaca · dnevno ažuriranje najkasnije do "
 "8:00."
 
 #: includes/class-schr-public-catalog.php:369
-msgid "Separate service price list · 5 columns · updated after each change."
-msgstr "Odvojeni cjenik usluga · 5 stupaca · ažuriranje pri svakoj promjeni."
+msgid "Separate service price list · 4 columns · updated after each change."
+msgstr "Odvojeni cjenik usluga · 4 stupca · ažuriranje pri svakoj promjeni."
 
 #: includes/class-schr-admin.php:675 includes/class-schr-onboarding.php:219
 #: includes/class-schr-onboarding.php:358
@@ -2775,19 +2778,19 @@ msgid "The action failed."
 msgstr "Radnja nije uspjela."
 
 #: includes/class-schr-admin.php:931
-msgid "The anchor price follows the selected variation on the product page."
-msgstr "Sidrena cijena prati odabranu varijaciju na stranici proizvoda."
+msgid "The base price follows the selected variation on the product page."
+msgstr "Bazna cijena prati odabranu varijaciju na stranici proizvoda."
 
 #: includes/class-schr-import-export.php:699
-msgid "The anchor price is not a valid number."
-msgstr "Sidrena cijena nije valjani broj."
+msgid "The base price is not a valid number."
+msgstr "Bazna cijena nije valjani broj."
 
 #: includes/class-schr-import-export.php:723
 msgid ""
-"The anchor price or the flag that the item was introduced after the "
-"reference date is missing."
+"The base price or the flag that the item was introduced after the reference "
+"date is missing."
 msgstr ""
-"Nedostaje sidrena cijena ili oznaka da je stavka uvedena nakon referentnog "
+"Nedostaje bazna cijena ili oznaka da je stavka uvedena nakon referentnog "
 "datuma."
 
 #: includes/class-schr-admin.php:755
@@ -2841,11 +2844,11 @@ msgstr ""
 
 #: includes/class-schr-admin.php:952
 msgid ""
-"The current final retail price will be saved as the historical anchor price."
-" Continue only if you know it applied on the reference date."
+"The current final retail price will be saved as the historical base price. "
+"Continue only if you know it applied on the reference date."
 msgstr ""
-"Trenutna konačna maloprodajna cijena bit će spremljena kao povijesna sidrena"
-" cijena. Nastavi samo ako znaš da je vrijedila na referentni datum."
+"Trenutna konačna maloprodajna cijena bit će spremljena kao povijesna bazna "
+"cijena. Nastavi samo ako znaš da je vrijedila na referentni datum."
 
 #: includes/class-schr-data.php:226
 msgid ""
@@ -2855,11 +2858,11 @@ msgstr "Za sniženi proizvod nedostaje najniža cijena iz prethodnih 30 dana."
 
 #: includes/class-schr-import-export.php:834
 msgid ""
-"The export contains current anchor prices and metadata. The plugin also "
-"keeps a temporary copy before import for rollback."
+"The export contains current base prices and metadata. The plugin also keeps "
+"a temporary copy before import for rollback."
 msgstr ""
-"Izvoz sadržava trenutačne sidrene cijene i metapodatke. Dodatak dodatno čuva"
-" privremenu kopiju prije uvoza radi povrata."
+"Izvoz sadržava trenutačne bazne cijene i metapodatke. Dodatak dodatno čuva "
+"privremenu kopiju prije uvoza radi povrata."
 
 #: includes/class-schr-import-export.php:121
 msgid "The file does not appear to be a text CSV."
@@ -2908,11 +2911,11 @@ msgstr ""
 #: includes/class-schr-import-export.php:749
 msgid ""
 "The item is currently marked as introduced after the reference date. To "
-"restore it to an anchor price, enter NE in the "
-"uvedeno_nakon_referentnog_datuma column."
+"restore it to a base price, enter NE in the uvedeno_nakon_referentnog_datuma"
+" column."
 msgstr ""
 "Stavka je trenutno označena kao uvedena nakon referentnog datuma. Ako je "
-"želite vratiti na sidrenu cijenu, u stupac uvedeno_nakon_referentnog_datuma "
+"želite vratiti na baznu cijenu, u stupac uvedeno_nakon_referentnog_datuma "
 "upišite NE."
 
 #: includes/class-schr-data.php:221
@@ -2948,10 +2951,10 @@ msgstr "Najniža cijena u prethodnih 30 dana nije valjani broj."
 
 #: includes/class-schr-admin.php:822
 msgid ""
-"The plugin can show the anchor price below the WooCommerce price in the "
+"The plugin can show the base price below the WooCommerce price in the "
 "catalog, categories and on the individual product page."
 msgstr ""
-"Dodatak može prikazati sidrenu cijenu ispod WooCommerce cijene u katalogu, "
+"Dodatak može prikazati baznu cijenu ispod WooCommerce cijene u katalogu, "
 "kategorijama i na pojedinačnoj stranici."
 
 #: includes/class-schr-price-history.php:201
@@ -2979,10 +2982,10 @@ msgstr ""
 
 #: includes/class-schr-admin.php:795
 msgid ""
-"The plugin uses existing WooCommerce prices as current prices. The anchor "
+"The plugin uses existing WooCommerce prices as current prices. The base "
 "price is stored separately."
 msgstr ""
-"Dodatak koristi postojeće WooCommerce cijene kao aktualne cijene. Sidrena "
+"Dodatak koristi postojeće WooCommerce cijene kao aktualne cijene. Bazna "
 "cijena sprema se zasebno."
 
 #: includes/class-schr-onboarding.php:262
@@ -3079,10 +3082,10 @@ msgstr "Početak povrata nije spremljen. Nema izmjena."
 
 #: includes/class-schr-import-export.php:726
 msgid ""
-"The row contains both an anchor price and a flag that the item was "
-"introduced later; review the data."
+"The row contains both a base price and a flag that the item was introduced "
+"later; review the data."
 msgstr ""
-"Redak ima i sidrenu cijenu i oznaku da je stavka uvedena kasnije; provjeri "
+"Redak ima i baznu cijenu i oznaku da je stavka uvedena kasnije; provjeri "
 "podatke."
 
 #: includes/class-schr-import-export.php:60
@@ -3294,15 +3297,14 @@ msgstr ""
 
 #: includes/class-schr-admin.php:486
 msgid ""
-"Under the current Decision, the anchor price is the price without a special "
-"form of sale that applied on the prescribed reference date. Changing the "
-"current price does not change the saved anchor price. It remains the "
-"reference until the regulation is amended or repealed."
+"Use the historical price required by the applicable reference group or first"
+" listing date. Historical discounts have separate rules; verify your "
+"records. Changing the current price does not change the saved base price."
 msgstr ""
-"Prema trenutačnoj Odluci, sidrena cijena je cijena bez posebnog oblika "
-"prodaje koja je vrijedila na propisani referentni datum. Promjena aktualne "
-"cijene ne mijenja spremljenu sidrenu cijenu. Ona ostaje referentna dok se "
-"propis ne izmijeni ili ukine."
+"Koristite povijesnu cijenu prema pripadajućoj referentnoj skupini ili datumu"
+" prvog uvrštenja. Za tadašnje popuste vrijede posebna pravila; provjerite "
+"vlastitu evidenciju. Promjena aktualne cijene ne mijenja spremljenu baznu "
+"cijenu."
 
 #: includes/class-schr-import-export.php:412
 msgid "Unexpected rollback offset."
@@ -3370,8 +3372,8 @@ msgid "Variations and subscriptions"
 msgstr "Varijacije i pretplate"
 
 #: includes/class-schr-admin.php:924
-msgid "Variations without anchor price"
-msgstr "Varijacije bez sidrene cijene"
+msgid "Variations without base price"
+msgstr "Varijacije bez bazne cijene"
 
 #: includes/class-schr-admin.php:925
 msgid "Variations without current price"
@@ -3418,8 +3420,8 @@ msgid "What will the additional/reference price be called for the customer?"
 msgstr "Kako će se dodatna/referentna cijena zvati kupcu?"
 
 #: includes/class-schr-admin.php:511
-msgid "Where to display the anchor price"
-msgstr "Gdje prikazati sidrenu cijenu"
+msgid "Where to display the base price"
+msgstr "Gdje prikazati baznu cijenu"
 
 #: includes/class-schr-admin.php:853
 msgid "Why does the plugin not fill historical prices automatically?"
@@ -3461,8 +3463,8 @@ msgid "WooCommerce product types and compatibility status"
 msgstr "WooCommerce tipovi proizvoda i stanje kompatibilnosti"
 
 #: includes/class-schr-admin.php:297
-msgid "WooCommerce tool for anchor prices and machine-readable price lists."
-msgstr "WooCommerce alat za sidrene cijene i strojno čitljive cjenike."
+msgid "WooCommerce tool for base prices and machine-readable price lists."
+msgstr "WooCommerce alat za bazne cijene i strojno čitljive cjenike."
 
 #: includes/class-schr-admin.php:443
 msgid ""
@@ -3509,11 +3511,11 @@ msgstr ""
 
 #: includes/class-schr-product-fields.php:39
 msgid ""
-"anchor price and reference data are stored per variation. The parent value "
-"is not used as the source for the public price list."
+"base price and reference data are stored per variation. The parent value is "
+"not used as the source for the public price list."
 msgstr ""
-"sidrena cijena i referentni podaci vode se po svakoj varijaciji. Vrijednost "
-"na roditelju nije izvor za javni cjenik."
+"bazna cijena i referentni podaci vode se po svakoj varijaciji. Vrijednost na"
+" roditelju nije izvor za javni cjenik."
 
 #: includes/class-schr-admin.php:720
 msgid "annual license"
@@ -3548,8 +3550,8 @@ msgid "final retail"
 msgstr "konačnom maloprodajnom"
 
 #: includes/class-schr-admin.php:498
-msgid "has no anchor price."
-msgstr "nema unesenu sidrenu cijenu."
+msgid "has no base price."
+msgstr "nema unesenu baznu cijenu."
 
 #: includes/class-schr-admin.php:498
 msgid "item requires review."
@@ -3594,11 +3596,11 @@ msgstr "instalaciju i aktivaciju dodatka"
 
 #: includes/class-schr-admin.php:952
 msgid ""
-"price according to the WooCommerce tax configuration. Existing anchor prices"
-" are unchanged."
+"price according to the WooCommerce tax configuration. Existing base prices "
+"are unchanged."
 msgstr ""
-"cijenom prema WooCommerce poreznoj konfiguraciji. Postojeće sidrene cijene "
-"se ne diraju."
+"cijenom prema WooCommerce poreznoj konfiguraciji. Postojeće bazne cijene se "
+"ne diraju."
 
 #: includes/class-schr-i18n.php:180
 msgid "processed"
@@ -3663,8 +3665,8 @@ msgid "without a reference price ·"
 msgstr "bez referentne cijene ·"
 
 #: includes/class-schr-admin.php:427
-msgid "without an anchor price."
-msgstr "bez unesene sidrene cijene."
+msgid "without a base price."
+msgstr "bez unesene bazne cijene."
 
 #: includes/class-schr-admin.php:428
 msgid "· Services:"
@@ -3743,13 +3745,13 @@ msgstr ""
 "radnje."
 
 msgid ""
-"Morning reconciliation: 06:30, 07:00, 07:30 and 07:50 in the WordPress time "
-"zone. The previous time setting is retained for compatibility. For reliable "
-"timing, run server cron every minute."
+"Scheduled checks: 06:30, 07:00, 07:30, 07:50, 10:30 and 10:50 in the "
+"WordPress time zone. Publication deadline: 11:00. Publish later changes "
+"promptly. For reliable timing, run server cron every minute."
 msgstr ""
-"Jutarnja provjera: 06:30, 07:00, 07:30 i 07:50 prema vremenskoj zoni "
-"WordPressa. Prethodna postavka vremena zadržana je radi kompatibilnosti. Za "
-"pouzdano izvršavanje postavite server cron svake minute."
+"Zakazane provjere: 06:30, 07:00, 07:30, 07:50, 10:30 i 10:50 prema "
+"vremenskoj zoni WordPressa. Rok objave: 11:00. Kasnije promjene objavite "
+"odmah. Za pouzdano izvršavanje postavite server cron svake minute."
 
 msgid "Web Studio Šime – Sidrena cijena HR for WooCommerce"
 msgstr "Web Studio Šime – Sidrena cijena HR for WooCommerce"
@@ -3792,14 +3794,56 @@ msgstr "Spremljeni datum"
 msgid "Date first listed for sale"
 msgstr "Datum prvog uvrštenja u prodaju"
 
-msgid "Select only if the item did not exist on the reference date, then enter its verified first listing date below. The anchor price must be its price at first listing."
-msgstr "Označite samo ako stavka nije postojala na referentni datum pa ispod unesite potvrđeni datum prvog uvrštenja u prodaju. Sidrena cijena mora biti cijena pri prvom uvrštenju."
+msgid ""
+"Select only if the item did not exist on the reference date, then enter its "
+"verified first listing date below. The base price must be its price at first"
+" listing."
+msgstr ""
+"Označite samo ako stavka nije postojala na referentni datum pa ispod unesite"
+" potvrđeni datum prvog uvrštenja u prodaju. Bazna cijena mora biti cijena "
+"pri prvom uvrštenju."
 
-msgid "Enter the actual first listing date, not the date of a later price change. The existing anchor price is not changed automatically."
-msgstr "Unesite stvarni datum prvog uvrštenja, a ne datum kasnije promjene cijene. Postojeća sidrena cijena ne mijenja se automatski."
+msgid ""
+"Enter the actual first listing date, not the date of a later price change. "
+"The existing base price is not changed automatically."
+msgstr ""
+"Unesite stvarni datum prvog uvrštenja, a ne datum kasnije promjene cijene. "
+"Postojeća bazna cijena ne mijenja se automatski."
 
-msgid "The first listing date must be a real date after 10.09.2026. and not in the future. The previous date and introduced-later flag were preserved."
-msgstr "Datum prvog uvrštenja mora biti stvaran datum nakon 10.09.2026. i ne smije biti u budućnosti. Prethodni datum i oznaka naknadnog uvrštenja sačuvani su."
+msgid ""
+"The first listing date must be a real date after 10.09.2026. and not in the "
+"future. The previous date and introduced-later flag were preserved."
+msgstr ""
+"Datum prvog uvrštenja mora biti stvaran datum nakon 10.09.2026. i ne smije "
+"biti u budućnosti. Prethodni datum i oznaka naknadnog uvrštenja sačuvani su."
 
-msgid "Verify the first listing date for the item introduced after the reference date."
-msgstr "Provjerite datum prvog uvrštenja stavke uvedene nakon referentnog datuma."
+msgid ""
+"Verify the first listing date for the item introduced after the reference "
+"date."
+msgstr ""
+"Provjerite datum prvog uvrštenja stavke uvedene nakon referentnog datuma."
+
+msgid ""
+"The first listing date must be a real date after the applicable reference "
+"date and not in the future. The previous date and introduced-later flag were"
+" preserved."
+msgstr ""
+"Datum prvog uvrštenja mora biti stvarni datum nakon pripadajućeg referentnog"
+" datuma i ne smije biti u budućnosti. Prethodni datum i oznaka su sačuvani."
+
+msgid ""
+"This item is marked as introduced after its applicable reference date, so "
+"its introduction date must be later and not in the future."
+msgstr ""
+"Stavka je označena kao uvedena nakon pripadajućeg referentnog datuma. Datum "
+"uvrštenja mora biti kasniji i ne smije biti u budućnosti."
+
+msgid ""
+"Required in statutory file names for a legal entity; a natural person uses "
+"their registration number."
+msgstr ""
+"Obvezan u nazivu datoteke za pravnu osobu; fizička osoba koristi matični "
+"broj."
+
+msgid "Last execution"
+msgstr "Posljednje izvršavanje"

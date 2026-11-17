@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Web Studio Šime – Sidrena cijena HR for WooCommerce
  * Description: Manage anchor and reference prices, safely import/export historical prices, and publish CSV/XML price lists for WooCommerce.
- * Version: 1.0.6
+ * Version: 1.0.9
  * Author:      Web Studio Šime
  * Author URI:  https://webstudiosime.hr/
  * Text Domain: web-studio-sime-sidrena-cijena-hr
@@ -22,11 +22,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SCHR_VERSION', '1.0.6' );
+define( 'SCHR_VERSION', '1.0.9' );
 define( 'SCHR_FILE', __FILE__ );
 define( 'SCHR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SCHR_URL', plugin_dir_url( __FILE__ ) );
 
+require_once __DIR__ . '/includes/class-schr-legal.php';
+add_action( 'admin_notices', array( 'SCHR_Legal', 'admin_notice' ) );
 require_once SCHR_DIR . 'includes/class-schr-i18n.php';
 require_once SCHR_DIR . 'includes/class-schr-plugin.php';
 require_once SCHR_DIR . 'includes/class-schr-data.php';

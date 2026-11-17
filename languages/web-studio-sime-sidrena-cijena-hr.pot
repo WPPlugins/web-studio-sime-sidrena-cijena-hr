@@ -2,17 +2,17 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Web Studio Šime – Sidrena cijena HR for WooCommerce 1.0.6\n"
+"Project-Id-Version: Sidrena cijena HR 1.0.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/web-studio-sime-sidrena-cijena-hr\n"
+"POT-Creation-Date: 2026-10-20T18:47:41+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T18:47:41+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: web-studio-sime-sidrena-cijena-hr\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: sidrena-cijena-hr.php
@@ -21,7 +21,9 @@ msgstr ""
 
 #. Description of the plugin
 #: sidrena-cijena-hr.php
-msgid "Manage anchor and reference prices, safely import/export historical prices, and publish CSV/XML price lists for WooCommerce."
+msgid ""
+"Manage anchor and reference prices, safely import/export historical prices, "
+"and publish CSV/XML price lists for WooCommerce."
 msgstr ""
 
 #. Author of the plugin
@@ -34,8 +36,7 @@ msgstr ""
 msgid "https://webstudiosime.hr/"
 msgstr ""
 
-#: includes/class-schr-admin.php:50
-#: includes/class-schr-admin.php:340
+#: includes/class-schr-admin.php:50 includes/class-schr-admin.php:340
 #: includes/class-schr-admin.php:389
 msgid "Settings"
 msgstr ""
@@ -53,23 +54,33 @@ msgid "CSV and XML snapshot generated and added to the archive."
 msgstr ""
 
 #: includes/class-schr-admin.php:264
-msgid "No changes since the latest saved state. A duplicate was not added to the archive."
+msgid ""
+"No changes since the latest saved state. A duplicate was not added to the "
+"archive."
 msgstr ""
 
 #: includes/class-schr-admin.php:265
-msgid "Snapshot generation is already running in the background. A second parallel run was not started."
+msgid ""
+"Snapshot generation is already running in the background. A second parallel "
+"run was not started."
 msgstr ""
 
 #: includes/class-schr-admin.php:266
-msgid "Snapshot generation failed. Check the log and write permissions for the uploads directory."
+msgid ""
+"Snapshot generation failed. Check the log and write permissions for the "
+"uploads directory."
 msgstr ""
 
 #: includes/class-schr-admin.php:267
-msgid "Missing anchor prices were filled from the CURRENT regular price. Be sure to verify historical values."
+msgid ""
+"Missing base prices were filled from the CURRENT regular price. Be sure to "
+"verify historical values."
 msgstr ""
 
 #: includes/class-schr-admin.php:268
-msgid "Initial setup is complete. Settings were saved; historical prices were not changed automatically."
+msgid ""
+"Initial setup is complete. Settings were saved; historical prices were not "
+"changed automatically."
 msgstr ""
 
 #: includes/class-schr-admin.php:269
@@ -81,7 +92,7 @@ msgid "CSV could not be analyzed."
 msgstr ""
 
 #: includes/class-schr-admin.php:297
-msgid "WooCommerce tool for anchor prices and machine-readable price lists."
+msgid "WooCommerce tool for base prices and machine-readable price lists."
 msgstr ""
 
 #: includes/class-schr-admin.php:298
@@ -89,38 +100,35 @@ msgid "Important notice."
 msgstr ""
 
 #: includes/class-schr-admin.php:298
-msgid "This technical tool does not constitute legal advice, a legal opinion, or a guarantee of compliance. The user is responsible for verifying applicable rules, actual historical prices, and official interpretations."
+msgid ""
+"This technical tool does not constitute legal advice, a legal opinion, or a "
+"guarantee of compliance. The user is responsible for verifying applicable "
+"rules, actual historical prices, and official interpretations."
 msgstr ""
 
-#: includes/class-schr-admin.php:334
-#: includes/class-schr-admin.php:383
+#: includes/class-schr-admin.php:334 includes/class-schr-admin.php:383
 #: includes/class-schr-onboarding.php:145
 msgid "Initial setup"
 msgstr ""
 
-#: includes/class-schr-admin.php:335
-#: includes/class-schr-admin.php:384
+#: includes/class-schr-admin.php:335 includes/class-schr-admin.php:384
 msgid "Overview"
 msgstr ""
 
-#: includes/class-schr-admin.php:336
-#: includes/class-schr-admin.php:385
+#: includes/class-schr-admin.php:336 includes/class-schr-admin.php:385
 msgid "Price display"
 msgstr ""
 
-#: includes/class-schr-admin.php:337
-#: includes/class-schr-admin.php:386
+#: includes/class-schr-admin.php:337 includes/class-schr-admin.php:386
 #: includes/class-schr-dashboard-widget.php:88
 msgid "Price list & archive"
 msgstr ""
 
-#: includes/class-schr-admin.php:338
-#: includes/class-schr-admin.php:387
+#: includes/class-schr-admin.php:338 includes/class-schr-admin.php:387
 msgid "Import / export"
 msgstr ""
 
-#: includes/class-schr-admin.php:339
-#: includes/class-schr-admin.php:388
+#: includes/class-schr-admin.php:339 includes/class-schr-admin.php:388
 msgid "Compatibility"
 msgstr ""
 
@@ -128,37 +136,50 @@ msgstr ""
 msgid "Help / guide"
 msgstr ""
 
-#: includes/class-schr-admin.php:358
-#: includes/class-schr-admin.php:359
+#: includes/class-schr-admin.php:358 includes/class-schr-admin.php:359
 msgid "Choose plugin section"
 msgstr ""
 
 #: includes/class-schr-admin.php:383
-msgid "Follow the steps in order. The setup wizard must not guess historical prices without your confirmation."
+msgid ""
+"Follow the steps in order. The setup wizard must not guess historical prices"
+" without your confirmation."
 msgstr ""
 
 #: includes/class-schr-admin.php:384
-msgid "Here you can see the basic price-list data and the latest snapshot. Detailed item review tasks are shown by the PRO technical audit."
+msgid ""
+"Here you can see the basic price-list data and the latest snapshot. Detailed"
+" item review tasks are shown by the PRO technical audit."
 msgstr ""
 
 #: includes/class-schr-admin.php:385
-msgid "Choose where the anchor price is shown to the customer. The plugin does not change the main WooCommerce price."
+msgid ""
+"Choose where the base price is shown to the customer. The plugin does not "
+"change the main WooCommerce price."
 msgstr ""
 
 #: includes/class-schr-admin.php:386
-msgid "Check the public Digital price list, CSV/XML feeds and the archive of saved versions."
+msgid ""
+"Check the public Digital price list, CSV/XML feeds and the archive of saved "
+"versions."
 msgstr ""
 
 #: includes/class-schr-admin.php:387
-msgid "For larger quantities, use CSV. Review the import first, then apply the changes."
+msgid ""
+"For larger quantities, use CSV. Review the import first, then apply the "
+"changes."
 msgstr ""
 
 #: includes/class-schr-admin.php:388
-msgid "Here you can review product types, variations and extensions detected by the plugin on the actual store."
+msgid ""
+"Here you can review product types, variations and extensions detected by the"
+" plugin on the actual store."
 msgstr ""
 
 #: includes/class-schr-admin.php:389
-msgid "This is where you change global labels, business details and automation. Historical prices are edited on products or through the safe import tools."
+msgid ""
+"This is where you change global labels, business details and automation. "
+"Historical prices are edited on products or through the safe import tools."
 msgstr ""
 
 #: includes/class-schr-admin.php:400
@@ -182,7 +203,10 @@ msgid "Complete initial setup"
 msgstr ""
 
 #: includes/class-schr-admin.php:410
-msgid "In 6 short steps, enter the business and outlet details, business type, reference date, public price label and digital price-list scope. The wizard does not change historical prices without your confirmation."
+msgid ""
+"In 6 short steps, enter the business and outlet details, business type, "
+"reference date, public price label and digital price-list scope. The wizard "
+"does not change historical prices without your confirmation."
 msgstr ""
 
 #: includes/class-schr-admin.php:410
@@ -217,7 +241,7 @@ msgid "Needs review"
 msgstr ""
 
 #: includes/class-schr-admin.php:427
-msgid "without an anchor price."
+msgid "without a base price."
 msgstr ""
 
 #: includes/class-schr-admin.php:427
@@ -272,8 +296,7 @@ msgstr ""
 msgid "· services:"
 msgstr ""
 
-#: includes/class-schr-admin.php:437
-#: includes/class-schr-admin.php:439
+#: includes/class-schr-admin.php:437 includes/class-schr-admin.php:439
 #: includes/class-schr-dashboard-widget.php:86
 msgid "Automatic snapshot"
 msgstr ""
@@ -304,11 +327,13 @@ msgid "Last automatic execution"
 msgstr ""
 
 #: includes/class-schr-admin.php:448
-msgid "Visitor-triggered WP-Cron is disabled. An external runner is required; this setting alone does not prove whether server cron works. The execution record shows completed callbacks."
+msgid ""
+"Visitor-triggered WP-Cron is disabled. An external runner is required; this "
+"setting alone does not prove whether server cron works. The execution record"
+" shows completed callbacks."
 msgstr ""
 
-#: includes/class-schr-admin.php:451
-#: includes/class-schr-admin.php:632
+#: includes/class-schr-admin.php:451 includes/class-schr-admin.php:632
 #: includes/class-schr-admin.php:697
 msgid "Time zone"
 msgstr ""
@@ -338,11 +363,13 @@ msgid "Check compatibility"
 msgstr ""
 
 #: includes/class-schr-admin.php:490
-msgid "How the anchor price works"
+msgid "How the base price works"
 msgstr ""
 
 #: includes/class-schr-admin.php:490
-msgid "The reference price is not a monthly average and does not move automatically."
+msgid ""
+"The reference price is not a monthly average and does not move "
+"automatically."
 msgstr ""
 
 #: includes/class-schr-admin.php:491
@@ -350,7 +377,10 @@ msgid "Reference date:"
 msgstr ""
 
 #: includes/class-schr-admin.php:491
-msgid "Under the current Decision, the anchor price is the price without a special form of sale that applied on the prescribed reference date. Changing the current price does not change the saved anchor price. It remains the reference until the regulation is amended or repealed."
+msgid ""
+"Use the historical price required by the applicable reference group or first"
+" listing date. Historical discounts have separate rules; verify your "
+"records. Changing the current price does not change the saved base price."
 msgstr ""
 
 #: includes/class-schr-admin.php:500
@@ -362,7 +392,9 @@ msgid "Items to review"
 msgstr ""
 
 #: includes/class-schr-admin.php:503
-msgid "The Free overview detects technically incomplete items, but does not provide direct issue resolution here."
+msgid ""
+"The Free overview detects technically incomplete items, but does not provide"
+" direct issue resolution here."
 msgstr ""
 
 #: includes/class-schr-admin.php:503
@@ -374,19 +406,18 @@ msgid "items require review."
 msgstr ""
 
 #: includes/class-schr-admin.php:503
-msgid "has no anchor price."
+msgid "has no base price."
 msgstr ""
 
 #: includes/class-schr-admin.php:516
-msgid "Where to display the anchor price"
+msgid "Where to display the base price"
 msgstr ""
 
 #: includes/class-schr-admin.php:516
 msgid "Cart and checkout are disabled by default."
 msgstr ""
 
-#: includes/class-schr-admin.php:520
-#: includes/class-schr-onboarding.php:293
+#: includes/class-schr-admin.php:520 includes/class-schr-onboarding.php:293
 msgid "Catalog, categories and search"
 msgstr ""
 
@@ -394,8 +425,7 @@ msgstr ""
 msgid "Display below the WooCommerce price in product lists."
 msgstr ""
 
-#: includes/class-schr-admin.php:521
-#: includes/class-schr-onboarding.php:294
+#: includes/class-schr-admin.php:521 includes/class-schr-onboarding.php:294
 #: includes/class-schr-onboarding.php:335
 msgid "Product page"
 msgstr ""
@@ -404,19 +434,16 @@ msgstr ""
 msgid "Display on the individual product/service page."
 msgstr ""
 
-#: includes/class-schr-admin.php:522
-#: includes/class-schr-onboarding.php:295
+#: includes/class-schr-admin.php:522 includes/class-schr-onboarding.php:295
 #: includes/class-schr-onboarding.php:337
 msgid "Cart"
 msgstr ""
 
-#: includes/class-schr-admin.php:522
-#: includes/class-schr-admin.php:523
+#: includes/class-schr-admin.php:522 includes/class-schr-admin.php:523
 msgid "Optional; disabled by default."
 msgstr ""
 
-#: includes/class-schr-admin.php:523
-#: includes/class-schr-onboarding.php:296
+#: includes/class-schr-admin.php:523 includes/class-schr-onboarding.php:296
 #: includes/class-schr-onboarding.php:339
 msgid "Checkout"
 msgstr ""
@@ -462,7 +489,9 @@ msgid "Example of the appearance below the WooCommerce price."
 msgstr ""
 
 #: includes/class-schr-admin.php:541
-msgid "Appearance can be further customized with theme CSS. The plugin does not change the main WooCommerce price."
+msgid ""
+"Appearance can be further customized with theme CSS. The plugin does not "
+"change the main WooCommerce price."
 msgstr ""
 
 #: includes/class-schr-admin.php:560
@@ -470,7 +499,9 @@ msgid "Public machine-readable price lists"
 msgstr ""
 
 #: includes/class-schr-admin.php:560
-msgid "Products and services are published as two separate price lists. Real-time feeds use the current WooCommerce state."
+msgid ""
+"Products and services are published as two separate price lists. Real-time "
+"feeds use the current WooCommerce state."
 msgstr ""
 
 #: includes/class-schr-admin.php:561
@@ -478,7 +509,10 @@ msgid "Generate snapshot now"
 msgstr ""
 
 #: includes/class-schr-admin.php:563
-msgid "After a price change, the snapshot is prepared automatically in the background. Use the manual button only if you want to check the current state immediately. If nothing changed, no new archive entry will be created."
+msgid ""
+"After a price change, the snapshot is prepared automatically in the "
+"background. Use the manual button only if you want to check the current "
+"state immediately. If nothing changed, no new archive entry will be created."
 msgstr ""
 
 #: includes/class-schr-admin.php:567
@@ -506,8 +540,7 @@ msgstr ""
 msgid "Products JSON"
 msgstr ""
 
-#: includes/class-schr-admin.php:570
-#: includes/class-schr-admin.php:577
+#: includes/class-schr-admin.php:570 includes/class-schr-admin.php:577
 msgid "Additional API endpoint for integrations."
 msgstr ""
 
@@ -521,7 +554,7 @@ msgid "Services CSV"
 msgstr ""
 
 #: includes/class-schr-admin.php:575
-msgid "5 columns using the service price list structure."
+msgid "4 columns using the service price list structure."
 msgstr ""
 
 #: includes/class-schr-admin.php:576
@@ -536,8 +569,7 @@ msgstr ""
 msgid "Services JSON"
 msgstr ""
 
-#: includes/class-schr-admin.php:581
-#: includes/class-schr-rest.php:175
+#: includes/class-schr-admin.php:581 includes/class-schr-rest.php:175
 msgid "There are no items in the public price list."
 msgstr ""
 
@@ -549,23 +581,22 @@ msgstr ""
 msgid "List of archived snapshots and separate files."
 msgstr ""
 
-#: includes/class-schr-admin.php:588
-#: includes/class-schr-onboarding.php:299
+#: includes/class-schr-admin.php:588 includes/class-schr-onboarding.php:299
 msgid "Public Digital price list page"
 msgstr ""
 
 #: includes/class-schr-admin.php:588
-msgid "The human-readable public page shows product and service price lists separately, depending on what exists in the catalog."
+msgid ""
+"The human-readable public page shows product and service price lists "
+"separately, depending on what exists in the catalog."
 msgstr ""
 
 #: includes/class-schr-admin.php:590
 msgid "Open public page"
 msgstr ""
 
-#: includes/class-schr-admin.php:590
-#: includes/class-schr-admin.php:761
-#: includes/class-schr-admin.php:1003
-#: includes/class-schr-admin.php:1005
+#: includes/class-schr-admin.php:590 includes/class-schr-admin.php:761
+#: includes/class-schr-admin.php:1003 includes/class-schr-admin.php:1005
 #: includes/class-schr-admin.php:1035
 msgid "(opens in a new tab)"
 msgstr ""
@@ -575,7 +606,9 @@ msgid "Enable public page"
 msgstr ""
 
 #: includes/class-schr-admin.php:596
-msgid "Publishes a virtual page at the selected URL; it does not create a WordPress page in the database."
+msgid ""
+"Publishes a virtual page at the selected URL; it does not create a WordPress"
+" page in the database."
 msgstr ""
 
 #: includes/class-schr-admin.php:597
@@ -618,8 +651,7 @@ msgstr ""
 msgid "Archive visible (days)"
 msgstr ""
 
-#: includes/class-schr-admin.php:602
-#: includes/class-schr-admin.php:628
+#: includes/class-schr-admin.php:602 includes/class-schr-admin.php:628
 msgid "Minimum 30 days."
 msgstr ""
 
@@ -636,7 +668,10 @@ msgid "Publishing on the website"
 msgstr ""
 
 #: includes/class-schr-admin.php:605
-msgid "For a catalogue with products and services, the public page displays two separate price lists. If there is only one item type, only its price list is displayed. The shortcode remains"
+msgid ""
+"For a catalogue with products and services, the public page displays two "
+"separate price lists. If there is only one item type, only its price list is"
+" displayed. The shortcode remains"
 msgstr ""
 
 #: includes/class-schr-admin.php:609
@@ -644,33 +679,33 @@ msgid "Price-list scope"
 msgstr ""
 
 #: includes/class-schr-admin.php:609
-msgid "Determines which items are included in public CSV/XML exports. The item type then determines whether the item goes into the product or service price list."
+msgid ""
+"Public price lists include published offers even when hidden from the shop "
+"catalog or temporarily unavailable for purchase. Draft, private and "
+"password-protected items remain excluded. Applicable price-list exceptions "
+"still apply."
 msgstr ""
 
 #: includes/class-schr-admin.php:614
 msgid "Items in the public price list"
 msgstr ""
 
-#: includes/class-schr-admin.php:618
-#: includes/class-schr-onboarding.php:306
+#: includes/class-schr-admin.php:618 includes/class-schr-onboarding.php:306
 #: includes/class-schr-onboarding.php:838
 msgid "All published items"
 msgstr ""
 
-#: includes/class-schr-admin.php:619
-#: includes/class-schr-onboarding.php:307
+#: includes/class-schr-admin.php:619 includes/class-schr-onboarding.php:307
 #: includes/class-schr-onboarding.php:839
 msgid "All except fully hidden"
 msgstr ""
 
-#: includes/class-schr-admin.php:620
-#: includes/class-schr-onboarding.php:308
+#: includes/class-schr-admin.php:620 includes/class-schr-onboarding.php:308
 #: includes/class-schr-onboarding.php:840
 msgid "Only visible in catalog/shop"
 msgstr ""
 
-#: includes/class-schr-admin.php:621
-#: includes/class-schr-onboarding.php:309
+#: includes/class-schr-admin.php:621 includes/class-schr-onboarding.php:309
 #: includes/class-schr-onboarding.php:841
 msgid "Only purchasable items"
 msgstr ""
@@ -680,7 +715,9 @@ msgid "Snapshot after item change"
 msgstr ""
 
 #: includes/class-schr-admin.php:624
-msgid "Schedules a check about 60 seconds after a change. If the public price list is identical to the latest saved state, a duplicate is not stored."
+msgid ""
+"Schedules a check about 60 seconds after a change. If the public price list "
+"is identical to the latest saved state, a duplicate is not stored."
 msgstr ""
 
 #: includes/class-schr-admin.php:625
@@ -688,11 +725,17 @@ msgid "Daily automatic snapshot"
 msgstr ""
 
 #: includes/class-schr-admin.php:625
-msgid "At most one unchanged saved state per day is kept for products; additional identical states are skipped. For stable exact timing, server cron/WP-CLI is recommended."
+msgid ""
+"At most one unchanged saved state per day is kept for products; additional "
+"identical states are skipped. For stable exact timing, server cron/WP-CLI is"
+" recommended."
 msgstr ""
 
 #: includes/class-schr-admin.php:627
-msgid "Morning reconciliation: 06:30, 07:00, 07:30 and 07:50 in the WordPress time zone. The previous time setting is retained for compatibility. For reliable timing, run server cron every minute."
+msgid ""
+"Scheduled checks: 06:30, 07:00, 07:30, 07:50, 10:30 and 10:50 in the "
+"WordPress time zone. Publication deadline: 11:00. Publish later changes "
+"promptly. For reliable timing, run server cron every minute."
 msgstr ""
 
 #: includes/class-schr-admin.php:628
@@ -711,8 +754,7 @@ msgstr ""
 msgid "Products and services are managed separately."
 msgstr ""
 
-#: includes/class-schr-admin.php:632
-#: includes/class-schr-admin.php:980
+#: includes/class-schr-admin.php:632 includes/class-schr-admin.php:980
 #: includes/class-schr-admin.php:985
 #: includes/class-schr-dashboard-widget.php:83
 #: includes/class-schr-onboarding.php:216
@@ -723,8 +765,7 @@ msgstr ""
 msgid "Products"
 msgstr ""
 
-#: includes/class-schr-admin.php:632
-#: includes/class-schr-admin.php:980
+#: includes/class-schr-admin.php:632 includes/class-schr-admin.php:980
 #: includes/class-schr-admin.php:986
 #: includes/class-schr-dashboard-widget.php:83
 #: includes/class-schr-onboarding.php:215
@@ -745,7 +786,9 @@ msgid "Snapshot archive"
 msgstr ""
 
 #: includes/class-schr-admin.php:635
-msgid "A saved state can contain the product price list, the service price list, or both."
+msgid ""
+"A saved state can contain the product price list, the service price list, or"
+" both."
 msgstr ""
 
 #: includes/class-schr-admin.php:646
@@ -769,58 +812,50 @@ msgid "English"
 msgstr ""
 
 #: includes/class-schr-admin.php:659
-msgid "The language of this plugin is independent of the WordPress admin language. Public price labels and the Digital price list remain in Croatian."
+msgid ""
+"The language of this plugin is independent of the WordPress admin language. "
+"Public price labels and the Digital price list remain in Croatian."
 msgstr ""
 
-#: includes/class-schr-admin.php:660
-#: includes/class-schr-onboarding.php:180
+#: includes/class-schr-admin.php:660 includes/class-schr-onboarding.php:180
 #: includes/class-schr-onboarding.php:355
 #: includes/class-schr-onboarding.php:642
 msgid "Business"
 msgstr ""
 
-#: includes/class-schr-admin.php:661
-#: includes/class-schr-onboarding.php:182
+#: includes/class-schr-admin.php:661 includes/class-schr-onboarding.php:182
 msgid "Full business/company name"
 msgstr ""
 
-#: includes/class-schr-admin.php:661
-#: includes/class-schr-onboarding.php:182
+#: includes/class-schr-admin.php:661 includes/class-schr-onboarding.php:182
 msgid "Name from the official register or founding document."
 msgstr ""
 
-#: includes/class-schr-admin.php:662
-#: includes/class-schr-onboarding.php:183
+#: includes/class-schr-admin.php:662 includes/class-schr-onboarding.php:183
 msgid "Short name"
 msgstr ""
 
-#: includes/class-schr-admin.php:662
-#: includes/class-schr-onboarding.php:183
+#: includes/class-schr-admin.php:662 includes/class-schr-onboarding.php:183
 msgid "Optional."
 msgstr ""
 
-#: includes/class-schr-admin.php:663
-#: includes/class-schr-onboarding.php:184
+#: includes/class-schr-admin.php:663 includes/class-schr-onboarding.php:184
 msgid "Registered office street and number"
 msgstr ""
 
-#: includes/class-schr-admin.php:664
-#: includes/class-schr-onboarding.php:185
+#: includes/class-schr-admin.php:664 includes/class-schr-onboarding.php:185
 msgid "Postal code"
 msgstr ""
 
-#: includes/class-schr-admin.php:665
-#: includes/class-schr-onboarding.php:186
+#: includes/class-schr-admin.php:665 includes/class-schr-onboarding.php:186
 msgid "City / place"
 msgstr ""
 
-#: includes/class-schr-admin.php:666
-#: includes/class-schr-onboarding.php:187
+#: includes/class-schr-admin.php:666 includes/class-schr-onboarding.php:187
 msgid "Country"
 msgstr ""
 
-#: includes/class-schr-admin.php:667
-#: includes/class-schr-onboarding.php:188
+#: includes/class-schr-admin.php:667 includes/class-schr-onboarding.php:188
 msgid "Optional for the profile; not used in the price-list file name."
 msgstr ""
 
@@ -829,21 +864,21 @@ msgid "Sales / service outlet and file name"
 msgstr ""
 
 #: includes/class-schr-admin.php:670
-msgid "Under the Decision, the file name includes the outlet type, outlet address, outlet code, storage number and timestamp. The plugin adds the storage number and timestamp automatically."
+msgid ""
+"Under the Decision, the file name includes the outlet type, outlet address, "
+"outlet code, storage number and timestamp. The plugin adds the storage "
+"number and timestamp automatically."
 msgstr ""
 
-#: includes/class-schr-admin.php:671
-#: includes/class-schr-onboarding.php:194
+#: includes/class-schr-admin.php:671 includes/class-schr-onboarding.php:194
 msgid "Type of sales/service outlet"
 msgstr ""
 
-#: includes/class-schr-admin.php:671
-#: includes/class-schr-onboarding.php:194
+#: includes/class-schr-admin.php:671 includes/class-schr-onboarding.php:194
 msgid "Example: webshop, store, salon, office."
 msgstr ""
 
-#: includes/class-schr-admin.php:672
-#: includes/class-schr-onboarding.php:197
+#: includes/class-schr-admin.php:672 includes/class-schr-onboarding.php:197
 msgid "Sales/service outlet address is the same as the registered office"
 msgstr ""
 
@@ -852,16 +887,16 @@ msgid "Sales/service outlet address"
 msgstr ""
 
 #: includes/class-schr-admin.php:673
-msgid "If marked as the same as the registered office, the plugin uses the registered office address."
+msgid ""
+"If marked as the same as the registered office, the plugin uses the "
+"registered office address."
 msgstr ""
 
-#: includes/class-schr-admin.php:674
-#: includes/class-schr-onboarding.php:195
+#: includes/class-schr-admin.php:674 includes/class-schr-onboarding.php:195
 msgid "Outlet identifier"
 msgstr ""
 
-#: includes/class-schr-admin.php:674
-#: includes/class-schr-onboarding.php:195
+#: includes/class-schr-admin.php:674 includes/class-schr-onboarding.php:195
 msgid "If you have one outlet and no internal code, you can use 01."
 msgstr ""
 
@@ -869,16 +904,14 @@ msgstr ""
 msgid "Default item type"
 msgstr ""
 
-#: includes/class-schr-admin.php:681
-#: includes/class-schr-onboarding.php:219
+#: includes/class-schr-admin.php:681 includes/class-schr-onboarding.php:219
 #: includes/class-schr-onboarding.php:358
 #: includes/class-schr-product-fields.php:48
 #: includes/class-schr-product-fields.php:190
 msgid "Service"
 msgstr ""
 
-#: includes/class-schr-admin.php:682
-#: includes/class-schr-onboarding.php:219
+#: includes/class-schr-admin.php:682 includes/class-schr-onboarding.php:219
 #: includes/class-schr-onboarding.php:358
 #: includes/class-schr-product-fields.php:49
 #: includes/class-schr-product-fields.php:191
@@ -896,11 +929,15 @@ msgstr ""
 
 #: includes/class-schr-admin.php:691
 #: includes/class-schr-product-fields.php:439
-msgid "02.05.2025. — only product categories already covered by the earlier decision"
+msgid ""
+"02.05.2025. — only product categories already covered by the earlier "
+"decision"
 msgstr ""
 
 #: includes/class-schr-admin.php:694
-msgid "For services, use 10.09.2026. The date 02.05.2025 applies only to the relevant product categories already covered by the earlier decision."
+msgid ""
+"For services, use 10.09.2026. The date 02.05.2025 applies only to the "
+"relevant product categories already covered by the earlier decision."
 msgstr ""
 
 #: includes/class-schr-admin.php:695
@@ -912,7 +949,9 @@ msgid "Automation"
 msgstr ""
 
 #: includes/class-schr-admin.php:696
-msgid "WP-Cron is not guaranteed to run at the exact minute when the site has no visits. For strict timing, use a real server cron with the WP-CLI command:"
+msgid ""
+"WP-Cron is not guaranteed to run at the exact minute when the site has no "
+"visits. For strict timing, use a real server cron with the WP-CLI command:"
 msgstr ""
 
 #: includes/class-schr-admin.php:697
@@ -920,7 +959,9 @@ msgid "Current:"
 msgstr ""
 
 #: includes/class-schr-admin.php:711
-msgid "The Free version provides the core functionality. PRO adds automation, advanced control and a more professional workspace."
+msgid ""
+"The Free version provides the core functionality. PRO adds automation, "
+"advanced control and a more professional workspace."
 msgstr ""
 
 #: includes/class-schr-admin.php:719
@@ -928,7 +969,9 @@ msgid "The PRO add-on is installed, but the license is not activated."
 msgstr ""
 
 #: includes/class-schr-admin.php:719
-msgid "Activate the annual license to unlock PRO tools. Free features continue to work unchanged."
+msgid ""
+"Activate the annual license to unlock PRO tools. Free features continue to "
+"work unchanged."
 msgstr ""
 
 #: includes/class-schr-admin.php:725
@@ -936,7 +979,10 @@ msgid "The Free version remains fully functional."
 msgstr ""
 
 #: includes/class-schr-admin.php:725
-msgid "PRO is not required for anchor prices, the public Digital price list, CSV/XML, archive or basic import/export. Automatic item checks and resolution tasks are available in the PRO add-on."
+msgid ""
+"PRO is not required for base prices, the public Digital price list, CSV/XML,"
+" archive or basic import/export. Automatic item checks and resolution tasks "
+"are available in the PRO add-on."
 msgstr ""
 
 #: includes/class-schr-admin.php:726
@@ -944,7 +990,9 @@ msgid "More control. Less manual work."
 msgstr ""
 
 #: includes/class-schr-admin.php:726
-msgid "For stores that want advanced reports, change history, automated monitoring and a premium administration experience."
+msgid ""
+"For stores that want advanced reports, change history, automated monitoring "
+"and a premium administration experience."
 msgstr ""
 
 #: includes/class-schr-admin.php:726
@@ -955,70 +1003,76 @@ msgstr ""
 msgid "annual license"
 msgstr ""
 
-#: includes/class-schr-admin.php:730
-#: includes/class-schr-admin.php:749
+#: includes/class-schr-admin.php:730 includes/class-schr-admin.php:749
 msgid "Premium XLSX / Excel"
 msgstr ""
 
 #: includes/class-schr-admin.php:730
-msgid "Structured Excel reports with multiple worksheets, filters, frozen headers and a summary."
+msgid ""
+"Structured Excel reports with multiple worksheets, filters, frozen headers "
+"and a summary."
 msgstr ""
 
-#: includes/class-schr-admin.php:731
-#: includes/class-schr-admin.php:837
+#: includes/class-schr-admin.php:731 includes/class-schr-admin.php:837
 msgid "Price history"
 msgstr ""
 
 #: includes/class-schr-admin.php:731
-msgid "Chronological record of actual changes to regular, sale, current and anchor prices by product."
+msgid ""
+"Chronological record of actual changes to regular, sale, current and base "
+"prices by product."
 msgstr ""
 
-#: includes/class-schr-admin.php:732
-#: includes/class-schr-admin.php:751
+#: includes/class-schr-admin.php:732 includes/class-schr-admin.php:751
 #: includes/class-schr-admin.php:838
 msgid "Snapshot comparison"
 msgstr ""
 
 #: includes/class-schr-admin.php:732
-msgid "Compare two saved states and immediately see what increased, decreased, was added or removed."
+msgid ""
+"Compare two saved states and immediately see what increased, decreased, was "
+"added or removed."
 msgstr ""
 
-#: includes/class-schr-admin.php:733
-#: includes/class-schr-admin.php:752
+#: includes/class-schr-admin.php:733 includes/class-schr-admin.php:752
 #: includes/class-schr-admin.php:839
 msgid "Email monitoring"
 msgstr ""
 
 #: includes/class-schr-admin.php:733
-msgid "Alerts when a saved state has not been created or products require administrative review."
+msgid ""
+"Alerts when a saved state has not been created or products require "
+"administrative review."
 msgstr ""
 
-#: includes/class-schr-admin.php:734
-#: includes/class-schr-admin.php:753
+#: includes/class-schr-admin.php:734 includes/class-schr-admin.php:753
 #: includes/class-schr-admin.php:840
 msgid "Advanced bulk editor"
 msgstr ""
 
 #: includes/class-schr-admin.php:734
-msgid "Filter and bulk-edit large catalogs without opening products one by one."
+msgid ""
+"Filter and bulk-edit large catalogs without opening products one by one."
 msgstr ""
 
-#: includes/class-schr-admin.php:735
-#: includes/class-schr-admin.php:754
+#: includes/class-schr-admin.php:735 includes/class-schr-admin.php:754
 msgid "Technical audit dashboard"
 msgstr ""
 
 #: includes/class-schr-admin.php:735
-msgid "Concise overview of catalog status and items requiring attention, without making a legal-compliance claim."
+msgid ""
+"Concise overview of catalog status and items requiring attention, without "
+"making a legal-compliance claim."
 msgstr ""
 
-#: includes/class-schr-admin.php:736
-#: includes/class-schr-admin.php:755
+#: includes/class-schr-admin.php:736 includes/class-schr-admin.php:755
 msgid "Premium UX design"
 msgstr ""
 
 #: includes/class-schr-admin.php:736
-msgid "Enhanced navy/gold admin design with clearer hierarchy, statuses and work screens."
+msgid ""
+"Enhanced navy/gold admin design with clearer hierarchy, statuses and work "
+"screens."
 msgstr ""
 
 #: includes/class-schr-admin.php:743
@@ -1030,7 +1084,7 @@ msgid "Feature"
 msgstr ""
 
 #: includes/class-schr-admin.php:745
-msgid "Anchor price + reference date"
+msgid "Base price + reference date"
 msgstr ""
 
 #: includes/class-schr-admin.php:746
@@ -1054,15 +1108,15 @@ msgid "59 € per year for 1 store"
 msgstr ""
 
 #: includes/class-schr-admin.php:761
-msgid "The annual license is valid for 12 months and does not renew automatically."
+msgid ""
+"The annual license is valid for 12 months and does not renew automatically."
 msgstr ""
 
 #: includes/class-schr-admin.php:761
 msgid "View Sidrena cijena HR PRO"
 msgstr ""
 
-#: includes/class-schr-admin.php:784
-#: includes/class-schr-admin.php:786
+#: includes/class-schr-admin.php:784 includes/class-schr-admin.php:786
 msgid "not active"
 msgstr ""
 
@@ -1087,15 +1141,16 @@ msgid "From WooCommerce products to a public price list"
 msgstr ""
 
 #: includes/class-schr-admin.php:794
-msgid "This guide is also intended for users without technical knowledge. Follow the steps in order and use advanced tools only when needed."
+msgid ""
+"This guide is also intended for users without technical knowledge. Follow "
+"the steps in order and use advanced tools only when needed."
 msgstr ""
 
 #: includes/class-schr-admin.php:794
 msgid "Start here"
 msgstr ""
 
-#: includes/class-schr-admin.php:794
-#: includes/class-schr-admin.php:871
+#: includes/class-schr-admin.php:794 includes/class-schr-admin.php:871
 msgid "Support"
 msgstr ""
 
@@ -1112,7 +1167,9 @@ msgid "Complete Initial setup."
 msgstr ""
 
 #: includes/class-schr-admin.php:800
-msgid "Enter the business and outlet details, reference date, public label and price-list scope."
+msgid ""
+"Enter the business and outlet details, reference date, public label and "
+"price-list scope."
 msgstr ""
 
 #: includes/class-schr-admin.php:801
@@ -1120,15 +1177,19 @@ msgid "Review WooCommerce products."
 msgstr ""
 
 #: includes/class-schr-admin.php:801
-msgid "The plugin uses existing WooCommerce prices as current prices. The anchor price is stored separately."
+msgid ""
+"The plugin uses existing WooCommerce prices as current prices. The base "
+"price is stored separately."
 msgstr ""
 
 #: includes/class-schr-admin.php:802
-msgid "Enter the anchor price and reference date."
+msgid "Enter the base price and reference date."
 msgstr ""
 
 #: includes/class-schr-admin.php:802
-msgid "Enter real historical data on an individual product or through the safe bulk/CSV tools."
+msgid ""
+"Enter real historical data on an individual product or through the safe "
+"bulk/CSV tools."
 msgstr ""
 
 #: includes/class-schr-admin.php:803
@@ -1136,7 +1197,10 @@ msgid "Review sale products."
 msgstr ""
 
 #: includes/class-schr-admin.php:803
-msgid "If you use a special form of sale, verify its name, the lowest price in the previous 30 days, and the relationship between the regular, sale and anchor prices."
+msgid ""
+"If you use a special form of sale, verify its name, the lowest price in the "
+"previous 30 days, and the relationship between the regular, sale and base "
+"prices."
 msgstr ""
 
 #: includes/class-schr-admin.php:804
@@ -1152,7 +1216,9 @@ msgid "Review the customer display."
 msgstr ""
 
 #: includes/class-schr-admin.php:805
-msgid "Under Price display choose the catalog, categories and/or individual product page."
+msgid ""
+"Under Price display choose the catalog, categories and/or individual product"
+" page."
 msgstr ""
 
 #: includes/class-schr-admin.php:806
@@ -1160,7 +1226,8 @@ msgid "Open the Digital price list and CSV/XML."
 msgstr ""
 
 #: includes/class-schr-admin.php:806
-msgid "Check the item count, prices and business details on the public endpoints."
+msgid ""
+"Check the item count, prices and business details on the public endpoints."
 msgstr ""
 
 #: includes/class-schr-admin.php:807
@@ -1168,7 +1235,8 @@ msgid "Review snapshots and automation."
 msgstr ""
 
 #: includes/class-schr-admin.php:807
-msgid "Create a manual snapshot, then verify that the daily schedule is active."
+msgid ""
+"Create a manual snapshot, then verify that the daily schedule is active."
 msgstr ""
 
 #: includes/class-schr-admin.php:813
@@ -1176,7 +1244,8 @@ msgid "Four prices that should not be confused"
 msgstr ""
 
 #: includes/class-schr-admin.php:813
-msgid "WooCommerce and Sidrena cijena HR use different data for different purposes."
+msgid ""
+"WooCommerce and Sidrena cijena HR use different data for different purposes."
 msgstr ""
 
 #: includes/class-schr-admin.php:814
@@ -1195,45 +1264,51 @@ msgstr ""
 msgid "The WooCommerce sale price currently in effect while a sale is active."
 msgstr ""
 
-#. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
+#. translators: Numbered placeholders contain the item identifier, count, date
+#. or formatted price described by this message.
 #: includes/class-schr-admin.php:817
 #: includes/class-schr-product-fields.php:200
-msgid "Anchor price"
+msgid "Base price"
 msgstr ""
 
-#. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
+#. translators: Numbered placeholders contain the item identifier, count, date
+#. or formatted price described by this message.
 #: includes/class-schr-admin.php:817
 #, php-format
 msgid "Historical reference price for the selected date, e.g. %1$s"
 msgstr ""
 
-#: includes/class-schr-admin.php:818
-#: includes/class-schr-frontend.php:120
-#: includes/class-schr-frontend.php:233
-#: includes/class-schr-frontend.php:266
+#: includes/class-schr-admin.php:818 includes/class-schr-frontend.php:120
+#: includes/class-schr-frontend.php:233 includes/class-schr-frontend.php:266
 msgid "Lowest price in the previous 30 days"
 msgstr ""
 
 #: includes/class-schr-admin.php:818
-msgid "For a discounted product, it is used as a separate 30-day reference. The plugin tracks it automatically, and until complete history is available you can enter a verified value manually."
+msgid ""
+"For a discounted product, it is used as a separate 30-day reference. The "
+"plugin tracks it automatically, and until complete history is available you "
+"can enter a verified value manually."
 msgstr ""
 
-#: includes/class-schr-admin.php:819
-#: includes/class-schr-import-export.php:66
+#: includes/class-schr-admin.php:819 includes/class-schr-import-export.php:66
 #: includes/class-schr-onboarding.php:276
 msgid "Important"
 msgstr ""
 
 #: includes/class-schr-admin.php:819
-msgid "Changing today’s WooCommerce price must not automatically overwrite the historical anchor price."
+msgid ""
+"Changing today’s WooCommerce price must not automatically overwrite the "
+"historical base price."
 msgstr ""
 
 #: includes/class-schr-admin.php:821
-msgid "How to enter anchor prices"
+msgid "How to enter base prices"
 msgstr ""
 
 #: includes/class-schr-admin.php:821
-msgid "Choose a method based on the number of products and the quality of the data you already have."
+msgid ""
+"Choose a method based on the number of products and the quality of the data "
+"you already have."
 msgstr ""
 
 #: includes/class-schr-admin.php:822
@@ -1241,7 +1316,9 @@ msgid "One product"
 msgstr ""
 
 #: includes/class-schr-admin.php:822
-msgid "Open the product in WooCommerce and fill in the Sidrena cijena HR fields. This is the safest method for individual changes."
+msgid ""
+"Open the product in WooCommerce and fill in the Sidrena cijena HR fields. "
+"This is the safest method for individual changes."
 msgstr ""
 
 #: includes/class-schr-admin.php:823
@@ -1249,7 +1326,9 @@ msgid "Multiple products"
 msgstr ""
 
 #: includes/class-schr-admin.php:823
-msgid "Use Bulk actions only when you know the data being applied is correct for the selected products."
+msgid ""
+"Use Bulk actions only when you know the data being applied is correct for "
+"the selected products."
 msgstr ""
 
 #: includes/class-schr-admin.php:824
@@ -1257,7 +1336,9 @@ msgid "CSV import"
 msgstr ""
 
 #: includes/class-schr-admin.php:824
-msgid "First load the file into preview. The plugin will show what will change before applying the import."
+msgid ""
+"First load the file into preview. The plugin will show what will change "
+"before applying the import."
 msgstr ""
 
 #: includes/class-schr-admin.php:827
@@ -1265,7 +1346,9 @@ msgid "Customer display and Digital price list"
 msgstr ""
 
 #: includes/class-schr-admin.php:827
-msgid "The visual storefront display and the public machine-readable price list are different, but they use the same data."
+msgid ""
+"The visual storefront display and the public machine-readable price list are"
+" different, but they use the same data."
 msgstr ""
 
 #: includes/class-schr-admin.php:828
@@ -1273,11 +1356,12 @@ msgid "On the product"
 msgstr ""
 
 #: includes/class-schr-admin.php:828
-msgid "The plugin can show the anchor price below the WooCommerce price in the catalog, categories and on the individual product page."
+msgid ""
+"The plugin can show the base price below the WooCommerce price in the "
+"catalog, categories and on the individual product page."
 msgstr ""
 
-#: includes/class-schr-admin.php:828
-#: includes/class-schr-admin.php:829
+#: includes/class-schr-admin.php:828 includes/class-schr-admin.php:829
 #: includes/class-schr-onboarding.php:298
 #: includes/class-schr-onboarding.php:363
 #: includes/class-schr-public-catalog.php:232
@@ -1288,15 +1372,18 @@ msgid "Digital price list"
 msgstr ""
 
 #: includes/class-schr-admin.php:828
-msgid "A public page with a readable price overview, archive and links to current data."
+msgid ""
+"A public page with a readable price overview, archive and links to current "
+"data."
 msgstr ""
 
 #: includes/class-schr-admin.php:828
-msgid "Machine-readable sources for automated retrieval. They are not edited manually."
+msgid ""
+"Machine-readable sources for automated retrieval. They are not edited "
+"manually."
 msgstr ""
 
-#: includes/class-schr-admin.php:829
-#: includes/class-schr-admin.php:1035
+#: includes/class-schr-admin.php:829 includes/class-schr-admin.php:1035
 #: includes/class-schr-public-catalog.php:445
 msgid "Open"
 msgstr ""
@@ -1314,7 +1401,9 @@ msgid "Snapshots and automation"
 msgstr ""
 
 #: includes/class-schr-admin.php:831
-msgid "A snapshot is a saved version of the price list. The daily schedule depends on WordPress cron and visits unless the host runs server cron."
+msgid ""
+"A snapshot is a saved version of the price list. The daily schedule depends "
+"on WordPress cron and visits unless the host runs server cron."
 msgstr ""
 
 #: includes/class-schr-admin.php:831
@@ -1322,11 +1411,14 @@ msgid "After installation, create one manual snapshot and review the archive."
 msgstr ""
 
 #: includes/class-schr-admin.php:831
-msgid "Changing a WooCommerce product can schedule a new snapshot according to settings."
+msgid ""
+"Changing a WooCommerce product can schedule a new snapshot according to "
+"settings."
 msgstr ""
 
 #: includes/class-schr-admin.php:831
-msgid "For strict timing use server cron or WP-CLI if your hosting supports it."
+msgid ""
+"For strict timing use server cron or WP-CLI if your hosting supports it."
 msgstr ""
 
 #: includes/class-schr-admin.php:834
@@ -1334,7 +1426,9 @@ msgid "PRO — guide to additional tools"
 msgstr ""
 
 #: includes/class-schr-admin.php:834
-msgid "PRO extends the same WooCommerce data source; it does not create a second price list."
+msgid ""
+"PRO extends the same WooCommerce data source; it does not create a second "
+"price list."
 msgstr ""
 
 #: includes/class-schr-admin.php:836
@@ -1362,7 +1456,9 @@ msgid "Technical audit"
 msgstr ""
 
 #: includes/class-schr-admin.php:841
-msgid "Checks technical status, data and automation without claiming legal compliance."
+msgid ""
+"Checks technical status, data and automation without claiming legal "
+"compliance."
 msgstr ""
 
 #: includes/class-schr-admin.php:853
@@ -1382,7 +1478,10 @@ msgid "I changed the price, but the customer still sees the old one."
 msgstr ""
 
 #: includes/class-schr-admin.php:858
-msgid "Check that the product was saved, then clear WordPress, theme, CDN or cache-plugin caches. The anchor price must not change just because today’s price changed."
+msgid ""
+"Check that the product was saved, then clear WordPress, theme, CDN or cache-"
+"plugin caches. The base price must not change just because today’s price "
+"changed."
 msgstr ""
 
 #: includes/class-schr-admin.php:859
@@ -1390,7 +1489,9 @@ msgid "Why does the plugin not fill historical prices automatically?"
 msgstr ""
 
 #: includes/class-schr-admin.php:859
-msgid "Because today’s price is not proof of the price that applied on the reference date. Historical data must come from real records."
+msgid ""
+"Because today’s price is not proof of the price that applied on the "
+"reference date. Historical data must come from real records."
 msgstr ""
 
 #: includes/class-schr-admin.php:860
@@ -1398,7 +1499,9 @@ msgid "Why is an expected item missing from CSV/XML?"
 msgstr ""
 
 #: includes/class-schr-admin.php:860
-msgid "Check the public price-list scope, product publication status and availability settings."
+msgid ""
+"Check the public price-list scope, product publication status and "
+"availability settings."
 msgstr ""
 
 #: includes/class-schr-admin.php:861
@@ -1406,7 +1509,9 @@ msgid "What if I use variations or a custom product type?"
 msgstr ""
 
 #: includes/class-schr-admin.php:861
-msgid "Open Compatibility and review how the actual webshop was detected before public use."
+msgid ""
+"Open Compatibility and review how the actual webshop was detected before "
+"public use."
 msgstr ""
 
 #: includes/class-schr-admin.php:862
@@ -1414,7 +1519,9 @@ msgid "Does deactivation delete data?"
 msgstr ""
 
 #: includes/class-schr-admin.php:862
-msgid "Deactivation does not delete WooCommerce products or stored anchor-price metadata. Still create a backup before major changes."
+msgid ""
+"Deactivation does not delete WooCommerce products or stored anchor-price "
+"metadata. Still create a backup before major changes."
 msgstr ""
 
 #: includes/class-schr-admin.php:868
@@ -1422,7 +1529,9 @@ msgid "Legal framework and limitations"
 msgstr ""
 
 #: includes/class-schr-admin.php:868
-msgid "The plugin technically assists with data handling but does not replace legal interpretation."
+msgid ""
+"The plugin technically assists with data handling but does not replace legal"
+" interpretation."
 msgstr ""
 
 #: includes/class-schr-admin.php:868
@@ -1438,7 +1547,9 @@ msgid "Disclaimer"
 msgstr ""
 
 #: includes/class-schr-admin.php:868
-msgid "Plugin results are technical in nature and do not constitute legal advice, a legal opinion or a compliance guarantee."
+msgid ""
+"Plugin results are technical in nature and do not constitute legal advice, a"
+" legal opinion or a compliance guarantee."
 msgstr ""
 
 #: includes/class-schr-admin.php:871
@@ -1446,7 +1557,9 @@ msgid "Primary channel:"
 msgstr ""
 
 #: includes/class-schr-admin.php:871
-msgid "In your message include the webshop URL, WordPress/WooCommerce version, plugin version, steps that reproduce the problem and a screenshot."
+msgid ""
+"In your message include the webshop URL, WordPress/WooCommerce version, "
+"plugin version, steps that reproduce the problem and a screenshot."
 msgstr ""
 
 #: includes/class-schr-admin.php:873
@@ -1490,7 +1603,9 @@ msgid "PRO features when the license is active"
 msgstr ""
 
 #: includes/class-schr-admin.php:875
-msgid "Custom theme development, third-party plugin development, server administration and legal advice are not part of standard support."
+msgid ""
+"Custom theme development, third-party plugin development, server "
+"administration and legal advice are not part of standard support."
 msgstr ""
 
 #: includes/class-schr-admin.php:876
@@ -1498,7 +1613,9 @@ msgid "Support diagnostics"
 msgstr ""
 
 #: includes/class-schr-admin.php:876
-msgid "Copy this text when reporting a technical problem. It contains no passwords or license key."
+msgid ""
+"Copy this text when reporting a technical problem. It contains no passwords "
+"or license key."
 msgstr ""
 
 #: includes/class-schr-admin.php:876
@@ -1542,7 +1659,9 @@ msgid "WooCommerce product types"
 msgstr ""
 
 #: includes/class-schr-admin.php:893
-msgid "Runtime view of the actual store. The plugin does not assume only standard WooCommerce product types."
+msgid ""
+"Runtime view of the actual store. The plugin does not assume only standard "
+"WooCommerce product types."
 msgstr ""
 
 #: includes/class-schr-admin.php:902
@@ -1553,33 +1672,27 @@ msgstr ""
 msgid "WooCommerce product types and compatibility status"
 msgstr ""
 
-#: includes/class-schr-admin.php:903
-#: includes/class-schr-admin.php:914
+#: includes/class-schr-admin.php:903 includes/class-schr-admin.php:914
 msgid "Type"
 msgstr ""
 
-#: includes/class-schr-admin.php:903
-#: includes/class-schr-admin.php:915
+#: includes/class-schr-admin.php:903 includes/class-schr-admin.php:915
 msgid "Parents"
 msgstr ""
 
-#: includes/class-schr-admin.php:903
-#: includes/class-schr-admin.php:916
+#: includes/class-schr-admin.php:903 includes/class-schr-admin.php:916
 msgid "Variable"
 msgstr ""
 
-#: includes/class-schr-admin.php:903
-#: includes/class-schr-admin.php:917
+#: includes/class-schr-admin.php:903 includes/class-schr-admin.php:917
 msgid "Child variations"
 msgstr ""
 
-#: includes/class-schr-admin.php:903
-#: includes/class-schr-admin.php:918
+#: includes/class-schr-admin.php:903 includes/class-schr-admin.php:918
 msgid "Managed items"
 msgstr ""
 
-#: includes/class-schr-admin.php:903
-#: includes/class-schr-admin.php:919
+#: includes/class-schr-admin.php:903 includes/class-schr-admin.php:919
 msgid "Example"
 msgstr ""
 
@@ -1596,15 +1709,15 @@ msgid "Variations and subscriptions"
 msgstr ""
 
 #: includes/class-schr-admin.php:929
-msgid "Compatibility status for variations, subscriptions and custom product types."
+msgid ""
+"Compatibility status for variations, subscriptions and custom product types."
 msgstr ""
 
 #: includes/class-schr-admin.php:930
-msgid "Variations without anchor price"
+msgid "Variations without base price"
 msgstr ""
 
-#: includes/class-schr-admin.php:930
-#: includes/class-schr-admin.php:931
+#: includes/class-schr-admin.php:930 includes/class-schr-admin.php:931
 #: includes/class-schr-onboarding.php:364
 msgid "items"
 msgstr ""
@@ -1634,7 +1747,7 @@ msgid "Dynamic variation display: active"
 msgstr ""
 
 #: includes/class-schr-admin.php:937
-msgid "The anchor price follows the selected variation on the product page."
+msgid "The base price follows the selected variation on the product page."
 msgstr ""
 
 #: includes/class-schr-admin.php:942
@@ -1650,7 +1763,9 @@ msgid "Bulk actions"
 msgstr ""
 
 #: includes/class-schr-admin.php:954
-msgid "For stores with dozens or thousands of products. Processing runs in smaller batches to avoid hosting timeouts."
+msgid ""
+"For stores with dozens or thousands of products. Processing runs in smaller "
+"batches to avoid hosting timeouts."
 msgstr ""
 
 #: includes/class-schr-admin.php:954
@@ -1658,7 +1773,7 @@ msgid "Check again"
 msgstr ""
 
 #: includes/class-schr-admin.php:958
-msgid "Missing anchor price"
+msgid "Missing base price"
 msgstr ""
 
 #: includes/class-schr-admin.php:958
@@ -1670,17 +1785,20 @@ msgid "final retail"
 msgstr ""
 
 #: includes/class-schr-admin.php:958
-msgid "price according to the WooCommerce tax configuration. Existing anchor prices are unchanged."
+msgid ""
+"price according to the WooCommerce tax configuration. Existing base prices "
+"are unchanged."
 msgstr ""
 
-#: includes/class-schr-admin.php:958
-#: includes/class-schr-admin.php:960
+#: includes/class-schr-admin.php:958 includes/class-schr-admin.php:960
 #: includes/class-schr-admin.php:962
 msgid "Show sample items"
 msgstr ""
 
 #: includes/class-schr-admin.php:958
-msgid "The current final retail price will be saved as the historical anchor price. Continue only if you know it applied on the reference date."
+msgid ""
+"The current final retail price will be saved as the historical base price. "
+"Continue only if you know it applied on the reference date."
 msgstr ""
 
 #: includes/class-schr-admin.php:958
@@ -1692,7 +1810,9 @@ msgid "Sale items without a label"
 msgstr ""
 
 #: includes/class-schr-admin.php:960
-msgid "Enter the name of the special form of sale in one step only where it is currently missing."
+msgid ""
+"Enter the name of the special form of sale in one step only where it is "
+"currently missing."
 msgstr ""
 
 #: includes/class-schr-admin.php:960
@@ -1708,11 +1828,17 @@ msgid "Possible new items"
 msgstr ""
 
 #: includes/class-schr-admin.php:962
-msgid "Items published after the selected reference date without an anchor price. The WordPress publication date is not legal proof of the start of sale, so use this action only after verification."
+msgid ""
+"Items published after the selected reference date without a base price. The "
+"WordPress publication date is not legal proof of the start of sale, so use "
+"this action only after verification."
 msgstr ""
 
 #: includes/class-schr-admin.php:962
-msgid "All displayed candidate items will be marked as introduced after the reference date. Verify that the WordPress publication date matches the actual start of the offer."
+msgid ""
+"All displayed candidate items will be marked as introduced after the "
+"reference date. Verify that the WordPress publication date matches the "
+"actual start of the offer."
 msgstr ""
 
 #: includes/class-schr-admin.php:962
@@ -1723,14 +1849,15 @@ msgstr ""
 msgid "Bulk processing progress"
 msgstr ""
 
-#: includes/class-schr-admin.php:965
-#: includes/class-schr-import-export.php:846
+#: includes/class-schr-admin.php:965 includes/class-schr-import-export.php:846
 #: includes/class-schr-import-export.php:878
 msgid "Preparing…"
 msgstr ""
 
 #: includes/class-schr-admin.php:966
-msgid "Bulk actions process up to 40 items per request and repeat until no candidates remain. A snapshot is scheduled after changes."
+msgid ""
+"Bulk actions process up to 40 items per request and repeat until no "
+"candidates remain. A snapshot is scheduled after changes."
 msgstr ""
 
 #: includes/class-schr-admin.php:977
@@ -1741,20 +1868,17 @@ msgstr ""
 msgid "Generated price-list archive"
 msgstr ""
 
-#: includes/class-schr-admin.php:980
-#: includes/class-schr-admin.php:984
+#: includes/class-schr-admin.php:980 includes/class-schr-admin.php:984
 #: includes/class-schr-public-catalog.php:484
 msgid "Date and time"
 msgstr ""
 
-#: includes/class-schr-admin.php:980
-#: includes/class-schr-admin.php:984
+#: includes/class-schr-admin.php:980 includes/class-schr-admin.php:984
 #: includes/class-schr-public-catalog.php:484
 msgid "Storage number"
 msgstr ""
 
-#: includes/class-schr-admin.php:980
-#: includes/class-schr-admin.php:987
+#: includes/class-schr-admin.php:980 includes/class-schr-admin.php:987
 #: includes/class-schr-public-catalog.php:484
 msgid "Legacy format"
 msgstr ""
@@ -1775,14 +1899,14 @@ msgstr ""
 msgid "Unknown bulk action."
 msgstr ""
 
-#: includes/class-schr-bulk.php:290
-#: includes/class-schr-import-export.php:1015
+#: includes/class-schr-bulk.php:290 includes/class-schr-import-export.php:1015
 #: includes/class-schr-import-export.php:1025
 msgid "You do not have permission for this action."
 msgstr ""
 
 #: includes/class-schr-cli.php:36
-msgid "Snapshot generation is busy. Try again after the active operation completes."
+msgid ""
+"Snapshot generation is busy. Try again after the active operation completes."
 msgstr ""
 
 #: includes/class-schr-cli.php:38
@@ -1793,7 +1917,8 @@ msgstr ""
 msgid "Snapshot generated:"
 msgstr ""
 
-#. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
+#. translators: Numbered placeholders contain the item identifier, count, date
+#. or formatted price described by this message.
 #: includes/class-schr-cli.php:60
 #, php-format
 msgid "Checked %1$d items; %2$d require review."
@@ -1827,16 +1952,20 @@ msgstr ""
 msgid "Read-only benchmark completed. No products were changed."
 msgstr ""
 
-#. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
+#. translators: Numbered placeholders contain the item identifier, count, date
+#. or formatted price described by this message.
 #: includes/class-schr-compatibility.php:87
 #, php-format
 msgid "Variable item #%1$d (%2$s) has no variations."
 msgstr ""
 
-#. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
+#. translators: Numbered placeholders contain the item identifier, count, date
+#. or formatted price described by this message.
 #: includes/class-schr-compatibility.php:118
 #, php-format
-msgid "Custom type \"%1$s\" (#%2$d) has child items but was not recognized as variable. Check the integration before public use."
+msgid ""
+"Custom type \"%1$s\" (#%2$d) has child items but was not recognized as "
+"variable. Check the integration before public use."
 msgstr ""
 
 #: includes/class-schr-dashboard-widget.php:32
@@ -1852,7 +1981,8 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
+#. translators: Numbered placeholders contain the item identifier, count, date
+#. or formatted price described by this message.
 #: includes/class-schr-dashboard-widget.php:70
 #, php-format
 msgid "Next: %1$s"
@@ -1863,7 +1993,9 @@ msgid "Current public price-list status for the configured catalog scope."
 msgstr ""
 
 #: includes/class-schr-dashboard-widget.php:77
-msgid "Current price-list preparation is pending. Open the overview to check progress."
+msgid ""
+"Current price-list preparation is pending. Open the overview to check "
+"progress."
 msgstr ""
 
 #: includes/class-schr-dashboard-widget.php:80
@@ -1879,36 +2011,49 @@ msgid "A valid retail price is missing."
 msgstr ""
 
 #: includes/class-schr-data.php:320
-msgid "Anchor price is missing. The item is marked as introduced after the reference date; verify that this flag is correct."
+msgid ""
+"Base price is missing. The item is marked as introduced after the reference "
+"date; verify that this flag is correct."
 msgstr ""
 
 #: includes/class-schr-data.php:322
-msgid "Anchor price is missing."
+msgid "Base price is missing."
 msgstr ""
 
-#: includes/class-schr-data.php:327
-#: includes/class-schr-import-export.php:746
-msgid "Verify the first listing date for the item introduced after the reference date."
+#: includes/class-schr-data.php:327 includes/class-schr-import-export.php:746
+msgid ""
+"Verify the first listing date for the item introduced after the reference "
+"date."
 msgstr ""
 
 #: includes/class-schr-data.php:330
-msgid "For a service, the reference date under the current Decision should be 10.09.2026."
+msgid ""
+"For a service, the reference date under the current Decision should be "
+"10.09.2026."
 msgstr ""
 
 #: includes/class-schr-data.php:332
-msgid "The product reference date is not one of the currently prescribed dates (10.09.2026. or, only for previously covered product categories, 02.05.2025.)."
+msgid ""
+"The product reference date is not one of the currently prescribed dates "
+"(10.09.2026. or, only for previously covered product categories, "
+"02.05.2025.)."
 msgstr ""
 
 #: includes/class-schr-data.php:335
-msgid "The item is discounted, but the name of the special form of sale is missing."
+msgid ""
+"The item is discounted, but the name of the special form of sale is missing."
 msgstr ""
 
 #: includes/class-schr-data.php:340
-msgid "The discounted product is missing the lowest price from the previous 30 days."
+msgid ""
+"The discounted product is missing the lowest price from the previous 30 "
+"days."
 msgstr ""
 
 #: includes/class-schr-data.php:342
-msgid "Automatic price history does not yet cover a full 30 days; verify or enter the value manually."
+msgid ""
+"Automatic price history does not yet cover a full 30 days; verify or enter "
+"the value manually."
 msgstr ""
 
 #: includes/class-schr-data.php:347
@@ -1928,7 +2073,8 @@ msgid "A unit of measure is entered, but the unit price is missing."
 msgstr ""
 
 #: includes/class-schr-exporter.php:471
-msgid "Current price list preparation is incomplete. Please try again shortly."
+msgid ""
+"Current price list preparation is incomplete. Please try again shortly."
 msgstr ""
 
 #: includes/class-schr-exporter.php:548
@@ -1940,7 +2086,9 @@ msgid "The price list is temporarily unavailable. Please try again."
 msgstr ""
 
 #: includes/class-schr-exporter.php:1881
-msgid "Data required for the price-list file name is missing. Complete the sales/service outlet details in initial setup or basic settings."
+msgid ""
+"Data required for the price-list file name is missing. Complete the "
+"sales/service outlet details in initial setup or basic settings."
 msgstr ""
 
 #: includes/class-schr-exporter.php:1901
@@ -1967,22 +2115,28 @@ msgstr ""
 msgid "The lowest price for the previous 30 days has not been verified."
 msgstr ""
 
-#. translators: Numbered placeholders contain the processed counts or the localized item count.
+#. translators: Numbered placeholders contain the processed counts or the
+#. localized item count.
 #: includes/class-schr-i18n.php:169
 #, php-format
-msgid "Import completed. Changed: %1$d, skipped: %2$d, rows with errors: %3$d."
+msgid ""
+"Import completed. Changed: %1$d, skipped: %2$d, rows with errors: %3$d."
 msgstr ""
 
-#. translators: Numbered placeholders contain the processed counts or the localized item count.
+#. translators: Numbered placeholders contain the processed counts or the
+#. localized item count.
 #: includes/class-schr-i18n.php:171
 #, php-format
 msgid "The pre-import state was restored for %1$s."
 msgstr ""
 
-#. translators: Numbered placeholders contain the processed counts or the localized item count.
+#. translators: Numbered placeholders contain the processed counts or the
+#. localized item count.
 #: includes/class-schr-i18n.php:173
 #, php-format
-msgid "The public price list will include %1$s. This does not affect reference-price validation; it is performed for all published WooCommerce items."
+msgid ""
+"The public price list will include %1$s. This does not affect reference-"
+"price validation; it is performed for all published WooCommerce items."
 msgstr ""
 
 #: includes/class-schr-i18n.php:176
@@ -2006,7 +2160,9 @@ msgid "processed"
 msgstr ""
 
 #: includes/class-schr-i18n.php:181
-msgid "Processing stopped because the remaining items could not be changed automatically. Check them manually."
+msgid ""
+"Processing stopped because the remaining items could not be changed "
+"automatically. Check them manually."
 msgstr ""
 
 #: includes/class-schr-i18n.php:182
@@ -2022,7 +2178,9 @@ msgid "Calculating the number of items in the public price list…"
 msgstr ""
 
 #: includes/class-schr-i18n.php:185
-msgid "The item count could not be calculated. Export scope does not affect reference-price validation."
+msgid ""
+"The item count could not be calculated. Export scope does not affect "
+"reference-price validation."
 msgstr ""
 
 #: includes/class-schr-i18n.php:186
@@ -2034,11 +2192,15 @@ msgid "The action failed."
 msgstr ""
 
 #: includes/class-schr-i18n.php:188
-msgid "CSV values can replace already saved anchor/reference data. Current WooCommerce prices will not change. Continue?"
+msgid ""
+"CSV values can replace already saved anchor/reference data. Current "
+"WooCommerce prices will not change. Continue?"
 msgstr ""
 
 #: includes/class-schr-i18n.php:189
-msgid "Only empty fields will be filled from the CSV. Current WooCommerce prices will not change. Continue?"
+msgid ""
+"Only empty fields will be filled from the CSV. Current WooCommerce prices "
+"will not change. Continue?"
 msgstr ""
 
 #: includes/class-schr-i18n.php:190
@@ -2074,8 +2236,7 @@ msgid "Restore the state before the last import?"
 msgstr ""
 
 #. translators: %1$d: number of catalogue items.
-#: includes/class-schr-i18n.php:210
-#: includes/class-schr-i18n.php:222
+#: includes/class-schr-i18n.php:210 includes/class-schr-i18n.php:222
 #, php-format
 msgid "%1$d item"
 msgid_plural "%1$d items"
@@ -2091,7 +2252,9 @@ msgid "Historical / reference prices"
 msgstr ""
 
 #: includes/class-schr-import-export.php:46
-msgid "Export existing data, edit it in a table and safely import it back. Import does not change the current WooCommerce regular or sale price."
+msgid ""
+"Export existing data, edit it in a table and safely import it back. Import "
+"does not change the current WooCommerce regular or sale price."
 msgstr ""
 
 #: includes/class-schr-import-export.php:47
@@ -2099,7 +2262,10 @@ msgid "Typical use case"
 msgstr ""
 
 #: includes/class-schr-import-export.php:47
-msgid "The store installed the plugin after the reference date and today's prices are no longer the same. Download the working CSV table, enter the actual historical values and review them before applying the import."
+msgid ""
+"The store installed the plugin after the reference date and today's prices "
+"are no longer the same. Download the working CSV table, enter the actual "
+"historical values and review them before applying the import."
 msgstr ""
 
 #: includes/class-schr-import-export.php:49
@@ -2115,7 +2281,11 @@ msgid "Public price-list templates (XLSX)"
 msgstr ""
 
 #: includes/class-schr-import-export.php:52
-msgid "To prepare a price list from scratch, you can use the original Web Studio Šime templates for products and services. The first row of the data sheet matches the public price-list structure; after completing it, save the sheet as CSV UTF-8 for machine-readable publication."
+msgid ""
+"To prepare a price list from scratch, you can use the original Web Studio "
+"Šime templates for products and services. The first row of the data sheet "
+"matches the public price-list structure; after completing it, save the sheet"
+" as CSV UTF-8 for machine-readable publication."
 msgstr ""
 
 #: includes/class-schr-import-export.php:52
@@ -2127,7 +2297,10 @@ msgid "Service price-list template (XLSX)"
 msgstr ""
 
 #: includes/class-schr-import-export.php:52
-msgid "The templates were created from scratch for Sidrena cijena HR / Web Studio Šime. The instructions in the files include a link to the official HOK information as a reference."
+msgid ""
+"The templates were created from scratch for Sidrena cijena HR / Web Studio "
+"Šime. The instructions in the files include a link to the official HOK "
+"information as a reference."
 msgstr ""
 
 #: includes/class-schr-import-export.php:56
@@ -2135,7 +2308,9 @@ msgid "1. Upload CSV"
 msgstr ""
 
 #: includes/class-schr-import-export.php:56
-msgid "CSV files separated by comma, semicolon or tab are supported. The maximum file size is 10 MB."
+msgid ""
+"CSV files separated by comma, semicolon or tab are supported. The maximum "
+"file size is 10 MB."
 msgstr ""
 
 #: includes/class-schr-import-export.php:60
@@ -2143,7 +2318,9 @@ msgid "CSV with historical prices"
 msgstr ""
 
 #: includes/class-schr-import-export.php:60
-msgid "The safest option is to start with the working CSV table generated by this plugin for your existing catalog."
+msgid ""
+"The safest option is to start with the working CSV table generated by this "
+"plugin for your existing catalog."
 msgstr ""
 
 #: includes/class-schr-import-export.php:61
@@ -2155,7 +2332,9 @@ msgid "How are items matched?"
 msgstr ""
 
 #: includes/class-schr-import-export.php:64
-msgid "The plugin first uses the WooCommerce ID, then the SKU if the ID is unavailable."
+msgid ""
+"The plugin first uses the WooCommerce ID, then the SKU if the ID is "
+"unavailable."
 msgstr ""
 
 #: includes/class-schr-import-export.php:65
@@ -2183,7 +2362,9 @@ msgid "— optional data."
 msgstr ""
 
 #: includes/class-schr-import-export.php:66
-msgid "The WooCommerce regular or sale price is not imported. Columns with current prices are present only as a verification aid."
+msgid ""
+"The WooCommerce regular or sale price is not imported. Columns with current "
+"prices are present only as a verification aid."
 msgstr ""
 
 #: includes/class-schr-import-export.php:84
@@ -2228,11 +2409,15 @@ msgid "Import preview expired. Upload the CSV again."
 msgstr ""
 
 #: includes/class-schr-import-export.php:254
-msgid "This legacy preview has no reliable start marker. Continuation was rejected; check the existing backup before starting a new import."
+msgid ""
+"This legacy preview has no reliable start marker. Continuation was rejected;"
+" check the existing backup before starting a new import."
 msgstr ""
 
 #: includes/class-schr-import-export.php:259
-msgid "The backup for the started import is missing. Continuation was rejected; do not create a new initial backup from modified data."
+msgid ""
+"The backup for the started import is missing. Continuation was rejected; do "
+"not create a new initial backup from modified data."
 msgstr ""
 
 #: includes/class-schr-import-export.php:262
@@ -2244,7 +2429,9 @@ msgid "This import cannot continue. Use the available rollback."
 msgstr ""
 
 #: includes/class-schr-import-export.php:271
-msgid "The batch is unconfirmed or the mode has changed. Stop the import and use rollback."
+msgid ""
+"The batch is unconfirmed or the mode has changed. Stop the import and use "
+"rollback."
 msgstr ""
 
 #: includes/class-schr-import-export.php:279
@@ -2252,7 +2439,8 @@ msgid "The import is completed or the offset is unexpected."
 msgstr ""
 
 #: includes/class-schr-import-export.php:298
-msgid "The recovery scope and batch start were not saved. No changes were applied."
+msgid ""
+"The recovery scope and batch start were not saved. No changes were applied."
 msgstr ""
 
 #: includes/class-schr-import-export.php:302
@@ -2264,7 +2452,9 @@ msgid "The import start marker was not saved. No changes were applied."
 msgstr ""
 
 #: includes/class-schr-import-export.php:351
-msgid "Data was processed, but progress was not confirmed. Do not repeat the operation; check the backup and use rollback."
+msgid ""
+"Data was processed, but progress was not confirmed. Do not repeat the "
+"operation; check the backup and use rollback."
 msgstr ""
 
 #: includes/class-schr-import-export.php:367
@@ -2284,7 +2474,9 @@ msgid "The rollback start was not saved. No changes were applied."
 msgstr ""
 
 #: includes/class-schr-import-export.php:472
-msgid "The rollback batch was not confirmed. The backup was retained; repeat the same rollback batch."
+msgid ""
+"The rollback batch was not confirmed. The backup was retained; repeat the "
+"same rollback batch."
 msgstr ""
 
 #: includes/class-schr-import-export.php:561
@@ -2304,7 +2496,8 @@ msgid "The CSV must contain a product_id or sku column."
 msgstr ""
 
 #: includes/class-schr-import-export.php:590
-msgid "The CSV must contain sidrena_cijena or uvedeno_nakon_referentnog_datuma."
+msgid ""
+"The CSV must contain sidrena_cijena or uvedeno_nakon_referentnog_datuma."
 msgstr ""
 
 #: includes/class-schr-import-export.php:610
@@ -2320,7 +2513,8 @@ msgid "The same WooCommerce item appears more than once in the CSV."
 msgstr ""
 
 #: includes/class-schr-import-export.php:640
-msgid "The CSV contains more than 20,000 rows. Split the import into smaller files."
+msgid ""
+"The CSV contains more than 20,000 rows. Split the import into smaller files."
 msgstr ""
 
 #: includes/class-schr-import-export.php:645
@@ -2352,7 +2546,7 @@ msgid "The item is not published."
 msgstr ""
 
 #: includes/class-schr-import-export.php:699
-msgid "The anchor price is not a valid number."
+msgid "The base price is not a valid number."
 msgstr ""
 
 #: includes/class-schr-import-export.php:706
@@ -2368,15 +2562,20 @@ msgid "The reference date is missing; the default date will be used"
 msgstr ""
 
 #: includes/class-schr-import-export.php:725
-msgid "The anchor price or the flag that the item was introduced after the reference date is missing."
+msgid ""
+"The base price or the flag that the item was introduced after the reference "
+"date is missing."
 msgstr ""
 
 #: includes/class-schr-import-export.php:728
-msgid "The row contains both an anchor price and a flag that the item was introduced later; review the data."
+msgid ""
+"The row contains both a base price and a flag that the item was introduced "
+"later; review the data."
 msgstr ""
 
 #: includes/class-schr-import-export.php:738
-msgid "tip_stavke is not product/proizvod or service/usluga and will be ignored."
+msgid ""
+"tip_stavke is not product/proizvod or service/usluga and will be ignored."
 msgstr ""
 
 #: includes/class-schr-import-export.php:749
@@ -2384,11 +2583,16 @@ msgid "For a service, the reference date must be 10.09.2026."
 msgstr ""
 
 #: includes/class-schr-import-export.php:751
-msgid "The product reference date must be 10.09.2026. or, only for applicable previously covered categories, 02.05.2025."
+msgid ""
+"The product reference date must be 10.09.2026. or, only for applicable "
+"previously covered categories, 02.05.2025."
 msgstr ""
 
 #: includes/class-schr-import-export.php:756
-msgid "The item is currently marked as introduced after the reference date. To restore it to an anchor price, enter NE in the uvedeno_nakon_referentnog_datuma column."
+msgid ""
+"The item is currently marked as introduced after the reference date. To "
+"restore it to a base price, enter NE in the uvedeno_nakon_referentnog_datuma"
+" column."
 msgstr ""
 
 #: includes/class-schr-import-export.php:796
@@ -2436,7 +2640,9 @@ msgid "Replace existing values with CSV values"
 msgstr ""
 
 #: includes/class-schr-import-export.php:806
-msgid "Use when the CSV contains verified historical data that should correct existing values."
+msgid ""
+"Use when the CSV contains verified historical data that should correct "
+"existing values."
 msgstr ""
 
 #: includes/class-schr-import-export.php:809
@@ -2455,7 +2661,7 @@ msgstr ""
 
 #: includes/class-schr-import-export.php:809
 #: includes/class-schr-import-export.php:826
-msgid "Current anchor price"
+msgid "Current base price"
 msgstr ""
 
 #: includes/class-schr-import-export.php:809
@@ -2505,7 +2711,9 @@ msgid "Download a backup before applying."
 msgstr ""
 
 #: includes/class-schr-import-export.php:841
-msgid "The export contains current anchor prices and metadata. The plugin also keeps a temporary copy before import for rollback."
+msgid ""
+"The export contains current base prices and metadata. The plugin also keeps "
+"a temporary copy before import for rollback."
 msgstr ""
 
 #: includes/class-schr-import-export.php:841
@@ -2517,7 +2725,9 @@ msgid "Import contains errors"
 msgstr ""
 
 #: includes/class-schr-import-export.php:843
-msgid "Rows with errors will not be applied. Correcting the CSV and uploading it again is recommended before continuing."
+msgid ""
+"Rows with errors will not be applied. Correcting the CSV and uploading it "
+"again is recommended before continuing."
 msgstr ""
 
 #: includes/class-schr-import-export.php:846
@@ -2533,7 +2743,9 @@ msgid "Rollback last import"
 msgstr ""
 
 #: includes/class-schr-import-export.php:861
-msgid "The temporary backup is available for 7 days. Rollback restores only data managed by this plugin; WooCommerce regular/sale prices were not changed."
+msgid ""
+"The temporary backup is available for 7 days. Rollback restores only data "
+"managed by this plugin; WooCommerce regular/sale prices were not changed."
 msgstr ""
 
 #: includes/class-schr-import-export.php:864
@@ -2557,15 +2769,22 @@ msgid "Confirmed import rows:"
 msgstr ""
 
 #: includes/class-schr-import-export.php:871
-msgid "The batch started but is unconfirmed; further application was rejected. Stop the active request before rollback."
+msgid ""
+"The batch started but is unconfirmed; further application was rejected. Stop"
+" the active request before rollback."
 msgstr ""
 
 #: includes/class-schr-import-export.php:874
-msgid "The legacy backup has no confirmed progress and is available for rollback only."
+msgid ""
+"The legacy backup has no confirmed progress and is available for rollback "
+"only."
 msgstr ""
 
 #: includes/class-schr-import-export.php:877
-msgid "Rollback overwrites the saved fields of affected items with their pre-import state, including any later manual changes. Stop imports in other tabs before rollback."
+msgid ""
+"Rollback overwrites the saved fields of affected items with their pre-import"
+" state, including any later manual changes. Stop imports in other tabs "
+"before rollback."
 msgstr ""
 
 #: includes/class-schr-import-export.php:878
@@ -2589,7 +2808,9 @@ msgid "Set up the plugin in 6 steps"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:145
-msgid "First enter the business and sales/service outlet details, then configure the anchor price and digital price list."
+msgid ""
+"First enter the business and sales/service outlet details, then configure "
+"the base price and digital price list."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:147
@@ -2601,7 +2822,10 @@ msgid "1. Business and outlet details"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:176
-msgid "These details help identify the price-list publisher. The file name uses the sales/service outlet type, outlet address, outlet code, storage number and timestamp."
+msgid ""
+"These details help identify the price-list publisher. The file name uses the"
+" sales/service outlet type, outlet address, outlet code, storage number and "
+"timestamp."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:191
@@ -2609,7 +2833,10 @@ msgid "Sales / service outlet"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:192
-msgid "The Decision requires the outlet type, outlet address and outlet code in the file name. If the outlet is at the registered office address, the plugin can use the address above."
+msgid ""
+"The Decision requires the outlet type, outlet address and outlet code in the"
+" file name. If the outlet is at the registered office address, the plugin "
+"can use the address above."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:198
@@ -2617,7 +2844,9 @@ msgid "Different sales/service outlet address"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:198
-msgid "Fill in only if the outlet is not at the registered office address. Enter the full address."
+msgid ""
+"Fill in only if the outlet is not at the registered office address. Enter "
+"the full address."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:211
@@ -2625,7 +2854,9 @@ msgid "2. What do you sell?"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:211
-msgid "This determines the default type for new items. Each product or service can later be changed individually."
+msgid ""
+"This determines the default type for new items. Each product or service can "
+"later be changed individually."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:215
@@ -2657,7 +2888,9 @@ msgid "3. Reference date and public label"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:230
-msgid "Choose the default date for most items. An individual item can have its own reference date."
+msgid ""
+"Choose the default date for most items. An individual item can have its own "
+"reference date."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:235
@@ -2673,7 +2906,9 @@ msgid "Why is there no arbitrary date?"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:238
-msgid "The current Decision sets 10.09.2026 as the standard date. Only certain product categories covered by the earlier decision retain 02.05.2025."
+msgid ""
+"The current Decision sets 10.09.2026 as the standard date. Only certain "
+"product categories covered by the earlier decision retain 02.05.2025."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:241
@@ -2717,7 +2952,9 @@ msgid "4. Existing prices"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:262
-msgid "The plugin will not assume a historical price. Here you choose how to proceed only if some reference prices are missing."
+msgid ""
+"The plugin will not assume a historical price. Here you choose how to "
+"proceed only if some reference prices are missing."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:263
@@ -2737,7 +2974,8 @@ msgid "All published items already have a saved reference price."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:268
-msgid "No bulk change is required. The wizard will not change existing values."
+msgid ""
+"No bulk change is required. The wizard will not change existing values."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:272
@@ -2746,7 +2984,9 @@ msgid "Current regular prices match the reference date"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:272
-msgid "After finishing, you can fill missing values with a single bulk action. Nothing is copied automatically."
+msgid ""
+"After finishing, you can fill missing values with a single bulk action. "
+"Nothing is copied automatically."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:273
@@ -2754,7 +2994,9 @@ msgid "Prices have changed since then"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:273
-msgid "Reference prices should be entered from historical data or through a future CSV import."
+msgid ""
+"Reference prices should be entered from historical data or through a future "
+"CSV import."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:274
@@ -2762,11 +3004,15 @@ msgid "I am not sure"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:274
-msgid "The plugin will not change prices; you will first review items that need attention."
+msgid ""
+"The plugin will not change prices; you will first review items that need "
+"attention."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:276
-msgid "Bulk filling from the current regular price is safe only when you know the regular price has not changed since the reference date."
+msgid ""
+"Bulk filling from the current regular price is safe only when you know the "
+"regular price has not changed since the reference date."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:288
@@ -2774,7 +3020,9 @@ msgid "5. Display and public digital price list"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:288
-msgid "Choose where the customer sees the reference price and which items are included in the machine-readable CSV/XML price list."
+msgid ""
+"Choose where the customer sees the reference price and which items are "
+"included in the machine-readable CSV/XML price list."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:292
@@ -2804,7 +3052,9 @@ msgid "The public price list will include"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:315
-msgid "items. This does not affect reference-price validation; it is performed for all published WooCommerce items."
+msgid ""
+"items. This does not affect reference-price validation; it is performed for "
+"all published WooCommerce items."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:333
@@ -2895,7 +3145,9 @@ msgid "No price changes"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:369
-msgid "Saving these settings will not change WooCommerce prices or already saved reference prices."
+msgid ""
+"Saving these settings will not change WooCommerce prices or already saved "
+"reference prices."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:371
@@ -2903,7 +3155,9 @@ msgid "Next safe step"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:371
-msgid "After finishing, Overview will open. Under “Bulk actions” you will be able to start filling"
+msgid ""
+"After finishing, Overview will open. Under “Bulk actions” you will be able "
+"to start filling"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:371
@@ -2915,7 +3169,10 @@ msgid "Do not run bulk copying"
 msgstr ""
 
 #: includes/class-schr-onboarding.php:373
-msgid "You indicated that prices have changed. Missing historical values must be verified and entered from actual data. After finishing, use the “Import / export” tab for bulk CSV entry."
+msgid ""
+"You indicated that prices have changed. Missing historical values must be "
+"verified and entered from actual data. After finishing, use the “Import / "
+"export” tab for bulk CSV entry."
 msgstr ""
 
 #: includes/class-schr-onboarding.php:379
@@ -2982,31 +3239,41 @@ msgid "UTC%1$+g (fixed offset)"
 msgstr ""
 
 #: includes/class-schr-plugin.php:370
-msgid "WordPress uses a fixed UTC offset. Because of daylight saving time, the Europe/Zagreb time zone is recommended under Settings → General."
+msgid ""
+"WordPress uses a fixed UTC offset. Because of daylight saving time, the "
+"Europe/Zagreb time zone is recommended under Settings → General."
 msgstr ""
 
 #: includes/class-schr-price-history.php:233
 msgid "A manually verified value is being used."
 msgstr ""
 
-#. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
+#. translators: Numbered placeholders contain the item identifier, count, date
+#. or formatted price described by this message.
 #: includes/class-schr-price-history.php:237
 #, php-format
 msgid "Automatic calculation from the full 30-day history: %1$s"
 msgstr ""
 
-#. translators: Numbered placeholders contain the item identifier, count, date or formatted price described by this message.
+#. translators: Numbered placeholders contain the item identifier, count, date
+#. or formatted price described by this message.
 #: includes/class-schr-price-history.php:241
 #, php-format
-msgid "Automatic history currently covers %1$d days. For a discount, verify the value or enter it manually."
+msgid ""
+"Automatic history currently covers %1$d days. For a discount, verify the "
+"value or enter it manually."
 msgstr ""
 
 #: includes/class-schr-price-history.php:243
-msgid "The plugin does not yet have enough history. For a discount, enter the verified lowest price from the previous 30 days."
+msgid ""
+"The plugin does not yet have enough history. For a discount, enter the "
+"verified lowest price from the previous 30 days."
 msgstr ""
 
 #: includes/class-schr-product-fields.php:37
-msgid "Data for display and the digital price list. Brand/barcode fields are shown only for Product items."
+msgid ""
+"Data for display and the digital price list. Brand/barcode fields are shown "
+"only for Product items."
 msgstr ""
 
 #: includes/class-schr-product-fields.php:39
@@ -3014,7 +3281,9 @@ msgid "Variable item:"
 msgstr ""
 
 #: includes/class-schr-product-fields.php:39
-msgid "anchor price and reference data are stored per variation. The parent value is not used as the source for the public price list."
+msgid ""
+"base price and reference data are stored per variation. The parent value is "
+"not used as the source for the public price list."
 msgstr ""
 
 #: includes/class-schr-product-fields.php:45
@@ -3027,15 +3296,19 @@ msgid "Affects the data set in the CSV/XML price list."
 msgstr ""
 
 #: includes/class-schr-product-fields.php:59
-msgid "Anchor price (€)"
+msgid "Base price (€)"
 msgstr ""
 
 #: includes/class-schr-product-fields.php:64
-msgid "The price that applied on the relevant reference date, excluding special forms of sale. It is not auto-filled when saving."
+msgid ""
+"The price that applied on the relevant reference date, excluding special "
+"forms of sale. It is not auto-filled when saving."
 msgstr ""
 
 #: includes/class-schr-product-fields.php:75
-msgid "For services use 10.09.2026.; use 02.05.2025. only for the applicable product categories already covered by the earlier decision."
+msgid ""
+"For services use 10.09.2026.; use 02.05.2025. only for the applicable "
+"product categories already covered by the earlier decision."
 msgstr ""
 
 #: includes/class-schr-product-fields.php:82
@@ -3044,7 +3317,10 @@ msgid "Introduced after reference date"
 msgstr ""
 
 #: includes/class-schr-product-fields.php:84
-msgid "Select only if the item did not exist on the reference date, then enter its verified first listing date below. The anchor price must be its price at first listing."
+msgid ""
+"Select only if the item did not exist on the reference date, then enter its "
+"verified first listing date below. The base price must be its price at first"
+" listing."
 msgstr ""
 
 #: includes/class-schr-product-fields.php:93
@@ -3064,7 +3340,10 @@ msgid "Lowest price in the previous 30 days (€)"
 msgstr ""
 
 #: includes/class-schr-product-fields.php:109
-msgid "If the plugin does not have complete history before the discount starts, enter the verified lowest price manually. If left blank, the plugin uses its own price history."
+msgid ""
+"If the plugin does not have complete history before the discount starts, "
+"enter the verified lowest price manually. If left blank, the plugin uses its"
+" own price history."
 msgstr ""
 
 #: includes/class-schr-product-fields.php:112
@@ -3118,11 +3397,15 @@ msgid "Date first listed for sale"
 msgstr ""
 
 #: includes/class-schr-product-fields.php:465
-msgid "Enter the actual first listing date, not the date of a later price change. The existing anchor price is not changed automatically."
+msgid ""
+"Enter the actual first listing date, not the date of a later price change. "
+"The existing base price is not changed automatically."
 msgstr ""
 
 #: includes/class-schr-product-fields.php:495
-msgid "The first listing date must be a real date after 10.09.2026. and not in the future. The previous date and introduced-later flag were preserved."
+msgid ""
+"The first listing date must be a real date after 10.09.2026. and not in the "
+"future. The previous date and introduced-later flag were preserved."
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:283
@@ -3162,7 +3445,9 @@ msgid "No items"
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:321
-msgid "There are currently no products or services within the public digital price list scope."
+msgid ""
+"There are currently no products or services within the public digital price "
+"list scope."
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:341
@@ -3170,7 +3455,9 @@ msgid "Note"
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:342
-msgid "Product and service price lists are published separately because they contain different data sets and have different update schedules."
+msgid ""
+"Product and service price lists are published separately because they "
+"contain different data sets and have different update schedules."
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:371
@@ -3179,11 +3466,11 @@ msgid "Live"
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:375
-msgid "Separate service price list · 5 columns · updated after each change."
+msgid "Separate service price list · 4 columns · updated after each change."
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:375
-msgid "Separate product price list · 11 columns · updated daily by 08:00."
+msgid "Separate product price list · 11 columns · updated daily by 11:00."
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:381
@@ -3237,11 +3524,14 @@ msgstr ""
 #. translators: %1$s: product feed path; %2$s: service feed path.
 #: includes/class-schr-rest.php:181
 #, php-format
-msgid "Product and service price lists are published separately. Use %1$s or %2$s."
+msgid ""
+"Product and service price lists are published separately. Use %1$s or %2$s."
 msgstr ""
 
 #: includes/class-schr-rest.php:197
-msgid "The Digital price list is not fully configured yet. Complete the business and outlet details."
+msgid ""
+"The Digital price list is not fully configured yet. Complete the business "
+"and outlet details."
 msgstr ""
 
 #: includes/class-schr-rest.php:214
@@ -3252,12 +3542,30 @@ msgstr ""
 msgid "There are no products in the public price list."
 msgstr ""
 
-#: includes/class-schr-rest.php:252
-#: includes/class-schr-rest.php:348
+#: includes/class-schr-rest.php:252 includes/class-schr-rest.php:348
 #: includes/class-schr-rest.php:436
 msgid "The Digital price list is not fully configured yet."
 msgstr ""
 
 #: sidrena-cijena-hr.php:68
 msgid "WooCommerce is required for this plugin."
+msgstr ""
+
+msgid ""
+"The first listing date must be a real date after the applicable reference "
+"date and not in the future. The previous date and introduced-later flag were"
+" preserved."
+msgstr ""
+
+msgid ""
+"This item is marked as introduced after its applicable reference date, so "
+"its introduction date must be later and not in the future."
+msgstr ""
+
+msgid ""
+"Required in statutory file names for a legal entity; a natural person uses "
+"their registration number."
+msgstr ""
+
+msgid "Last execution"
 msgstr ""
