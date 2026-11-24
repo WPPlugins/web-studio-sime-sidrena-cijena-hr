@@ -667,6 +667,7 @@ final class SCHR_Exporter {
 		add_action( 'schr_prepare_current', array( __CLASS__, 'prepare_background' ) );
 		add_action( 'schr_daily_snapshot', array( __CLASS__, 'daily_snapshot' ) );
 		add_action( 'schr_queued_snapshot', array( __CLASS__, 'queued_snapshot' ) );
+		add_action( 'transition_post_status', array( __CLASS__, 'publication_changed' ), 10, 3 );
 		add_action( 'woocommerce_update_product', array( __CLASS__, 'queue_snapshot' ) );
 		add_action( 'woocommerce_new_product', array( __CLASS__, 'queue_snapshot' ) );
 		add_action( 'woocommerce_delete_product', array( __CLASS__, 'queue_snapshot' ) );
@@ -674,6 +675,21 @@ final class SCHR_Exporter {
 		add_action( 'woocommerce_new_product_variation', array( __CLASS__, 'queue_snapshot' ) );
 		add_action( 'woocommerce_update_product_variation', array( __CLASS__, 'queue_snapshot' ) );
 		add_action( 'woocommerce_delete_product_variation', array( __CLASS__, 'queue_snapshot' ) );
+	}
+
+	/**
+	 * Reconcile visibility changes made outside WooCommerce's CRUD hooks.
+	 *
+	 * @param string  $new_status New post status.
+	 * @param string  $old_status Previous post status.
+	 * @param WP_Post $post       Changed product or variation.
+	 */
+	public static function publication_changed( string $new_status, string $old_status, WP_Post $post ): void {
+		if ( ! in_array( $post->post_type, array( 'product', 'product_variation' ), true )
+			|| ( 'publish' === $new_status ) === ( 'publish' === $old_status ) ) {
+			return;
+		}
+		self::after_direct_data_change( (int) $post->ID );
 	}
 
 	/**
@@ -736,7 +752,7 @@ final class SCHR_Exporter {
 				array( 'schr_queued_snapshot', array() ),
 				array( 'schr_retry_snapshot', array() ),
 			);
-			foreach ( array( '07:00', '07:30', '07:50' ) as $slot ) {
+			foreach ( array( '07:00', '07:30', '07:50', '10:30', '10:50' ) as $slot ) {
 				$events[] = array( 'schr_verify_snapshot', array( $slot ) );
 			}
 			foreach ( $events as $event ) {

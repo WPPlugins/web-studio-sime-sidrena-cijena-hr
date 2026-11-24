@@ -2405,14 +2405,12 @@ msgid "Separate price lists · products:"
 msgstr "Odvojeni cjenici · proizvodi:"
 
 #: includes/class-schr-public-catalog.php:369
-msgid "Separate product price list · 11 columns · updated daily by 11:00."
-msgstr ""
-"Odvojeni cjenik proizvoda · 11 stupaca · dnevno ažuriranje najkasnije do "
-"8:00."
+msgid "Separate product price list · CSV/XML · updates after changes."
+msgstr "Odvojeni cjenik proizvoda · CSV/XML · ažuriranje nakon promjene."
 
 #: includes/class-schr-public-catalog.php:369
-msgid "Separate service price list · 4 columns · updated after each change."
-msgstr "Odvojeni cjenik usluga · 4 stupca · ažuriranje pri svakoj promjeni."
+msgid "Separate service price list · CSV/XML · updates after changes."
+msgstr "Odvojeni cjenik usluga · CSV/XML · ažuriranje nakon promjene."
 
 #: includes/class-schr-admin.php:675 includes/class-schr-onboarding.php:219
 #: includes/class-schr-onboarding.php:358

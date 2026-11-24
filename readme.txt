@@ -4,7 +4,7 @@ Tags: woocommerce, prices, croatia, csv, xml
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,6 +130,9 @@ The automatic reference concerns the standard preceding-30-day rule and uninterr
 * Croatian Official Gazette NN 101/2026 — decision concerning publication of product and service price lists: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1213.html
 
 == Changelog ==
+
+= 1.0.10 =
+* Clarify publication after changes and refresh price lists when products are trashed or restored.
 
 = 1.0.9 =
 * Set public archive CSV permissions explicitly, matching XML, including when scheduled PHP runs use a restrictive umask. Abort publication if setting permissions fails. Existing prices, archives and schedules are not changed by the update.

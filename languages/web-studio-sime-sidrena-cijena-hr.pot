@@ -3466,11 +3466,11 @@ msgid "Live"
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:375
-msgid "Separate service price list · 4 columns · updated after each change."
+msgid "Separate service price list · CSV/XML · updates after changes."
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:375
-msgid "Separate product price list · 11 columns · updated daily by 11:00."
+msgid "Separate product price list · CSV/XML · updates after changes."
 msgstr ""
 
 #: includes/class-schr-public-catalog.php:381

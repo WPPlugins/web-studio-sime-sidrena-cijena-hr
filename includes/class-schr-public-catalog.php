@@ -372,7 +372,7 @@ final class SCHR_Public_Catalog {
 			<div class="schr-public-card-head">
 				<div>
 					<h2><?php echo esc_html( $label ); ?></h2>
-					<p><?php echo esc_html( $is_service ? SCHR_I18n::text( static fn() => __( 'Separate service price list · 4 columns · updated after each change.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) : SCHR_I18n::text( static fn() => __( 'Separate product price list · 11 columns · updated daily by 11:00.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></p>
+					<p><?php echo esc_html( $is_service ? SCHR_I18n::text( static fn() => __( 'Separate service price list · CSV/XML · updates after changes.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) : SCHR_I18n::text( static fn() => __( 'Separate product price list · CSV/XML · updates after changes.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' ) ); ?></p>
 				</div>
 				<span class="schr-public-badge"><?php echo esc_html( SCHR_I18n::items( $count, 'hr' ) ); ?></span>
 			</div>
