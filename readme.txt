@@ -4,7 +4,7 @@ Tags: woocommerce, prices, croatia, csv, xml
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,7 +63,7 @@ The interface language is selected in plugin Settings independently of the WordP
 
 = How does automatic publishing run? =
 
-Scheduled events are not proof of execution. Version 1.0.3 records actual automatic attempts, completion, results and safe error codes. The primary morning run is 06:30 with verification at 07:00, 07:30 and 07:50 in the WordPress time zone. Unchanged verified states do not regenerate files. Failures receive up to six recovery attempts per catalog mutation/day; morning checks continue on later days.
+Scheduled events are not proof of execution. Version 1.0.3 records actual automatic attempts, completion, results and safe error codes. The primary morning run is 06:30 with verification at 07:00, 07:30, 07:50, 10:30 and 10:50 in the WordPress time zone. Unchanged verified states do not regenerate files. Failures receive up to six recovery attempts per catalog mutation/day; morning checks continue on later days.
 
 For deadline-sensitive use, configure a server runner every minute to execute wp-cron.php or `wp cron event run --due-now`. PHP/WordPress must actually run. Visitor-driven WP-Cron cannot guarantee timing without visits. DISABLE_WP_CRON alone does not prove whether an external runner works. Late or failed execution is not success, and this tool does not guarantee legal compliance.
 
@@ -130,6 +130,10 @@ The automatic reference concerns the standard preceding-30-day rule and uninterr
 * Croatian Official Gazette NN 101/2026 — decision concerning publication of product and service price lists: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1213.html
 
 == Changelog ==
+
+= 1.0.11 =
+* Distinguish explicitly quoted prices, genuine zero and missing prices for WooCommerce products and variations. A quotation does not establish a price-list exception.
+* Save statutory merchant and outlet scope in initial setup and reuse a confirmed publication filename.
 
 = 1.0.10 =
 * Clarify publication after changes and refresh price lists when products are trashed or restored.

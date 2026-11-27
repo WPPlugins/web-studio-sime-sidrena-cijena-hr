@@ -185,11 +185,13 @@ final class SCHR_Onboarding {
 		self::input_field( SCHR_I18n::text( static fn() => __( 'Postal code', 'web-studio-sime-sidrena-cijena-hr' ) ), 'business_postcode', $draft['business_postcode'], true );
 		self::input_field( SCHR_I18n::text( static fn() => __( 'City / place', 'web-studio-sime-sidrena-cijena-hr' ) ), 'business_city', $draft['business_city'], true );
 		self::input_field( SCHR_I18n::text( static fn() => __( 'Country', 'web-studio-sime-sidrena-cijena-hr' ) ), 'business_country', $draft['business_country'], true );
-		self::input_field( 'OIB', 'business_oib', $draft['business_oib'], false, SCHR_I18n::text( static fn() => __( 'Optional for the profile; not used in the price-list file name.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
-		echo '</div></div>';
+		self::input_field( 'OIB', 'business_oib', $draft['business_oib'], false, SCHR_I18n::text( static fn() => __( 'Used in statutory file names for legal entities. Craft businesses use the registration number from the craft certificate.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
+		echo '</div>';
+		SCHR_Legal::identity_fields( $draft );
+		echo '</div>';
 
 		echo '<div class="schr-setup-subpanel"><h4>' . esc_html( SCHR_I18n::text( static fn() => __( 'Sales / service outlet', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</h4>';
-		echo '<p class="description">' . esc_html( SCHR_I18n::text( static fn() => __( 'The Decision requires the outlet type, outlet address and outlet code in the file name. If the outlet is at the registered office address, the plugin can use the address above.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
+		echo '<p class="description">' . esc_html( SCHR_I18n::text( static fn() => __( 'For an individual sales outlet, the file name uses its type, address and code. If it uses the registered office address, the plugin can use the address above.', 'web-studio-sime-sidrena-cijena-hr' ) ) ) . '</p>';
 		echo '<div class="schr-two-col">';
 		self::input_field( SCHR_I18n::text( static fn() => __( 'Type of sales/service outlet', 'web-studio-sime-sidrena-cijena-hr' ) ), 'object_form', $draft['object_form'], true, SCHR_I18n::text( static fn() => __( 'Example: webshop, store, salon, office.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
 		self::input_field( SCHR_I18n::text( static fn() => __( 'Outlet identifier', 'web-studio-sime-sidrena-cijena-hr' ) ), 'object_code', $draft['object_code'], true, SCHR_I18n::text( static fn() => __( 'If you have one outlet and no internal code, you can use 01.', 'web-studio-sime-sidrena-cijena-hr' ) ) );
@@ -386,7 +388,7 @@ final class SCHR_Onboarding {
 	 */
 	private static function finish( array $draft ): void {
 		$current  = SCHR_Plugin::get_settings();
-		$settings = $current;
+		$settings = array_replace( $current, array_intersect_key( $draft, array_flip( array( 'legal_form', 'registration_number', 'all_locations' ) ) ) );
 		foreach ( array( 'business_name', 'business_short_name', 'business_oib', 'business_street', 'business_postcode', 'business_city', 'business_country', 'object_form', 'object_address', 'object_code' ) as $key ) {
 			$settings[ $key ] = trim( (string) ( $draft[ $key ] ?? '' ) );
 		}
@@ -442,6 +444,7 @@ final class SCHR_Onboarding {
 		 */
         // phpcs:disable WordPress.Security.NonceVerification.Missing
 		if ( 1 === $step ) {
+			$draft = array_replace( $draft, SCHR_Legal::identity_input( $_POST, $draft ) );
 			foreach ( array(
 				'business_name'       => 180,
 				'business_short_name' => 120,
@@ -554,6 +557,10 @@ final class SCHR_Onboarding {
 			$label_mode = 'mpc'; }
 
 		return array(
+			'legal_form'                => $s['legal_form'],
+			'registration_number'       => $s['registration_number'],
+			'all_locations'             => $s['all_locations'],
+			'ui_language'               => $s['ui_language'] ?? 'hr',
 			'business_name'             => $s['business_name'],
 			'business_short_name'       => $s['business_short_name'],
 			'business_oib'              => $s['business_oib'],

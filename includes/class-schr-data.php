@@ -157,7 +157,7 @@ final class SCHR_Data {
 	 * @return string Display price.
 	 */
 	public static function display_anchor_price( WC_Product $product ): string {
-		return SCHR_Legal::exception( (string) $product->get_meta( '_schr_base_exception', true ) ) ? '' : self::anchor_price( $product );
+		return ( self::price_on_request( $product ) || ! self::has_retail_price( $product ) || SCHR_Legal::exception( (string) $product->get_meta( '_schr_base_exception', true ) ) ) ? '' : self::anchor_price( $product );
 	}
 	/** Anchor price.
 	 *
@@ -222,7 +222,7 @@ final class SCHR_Data {
 	 */
 	public static function public_retail_price( WC_Product $product, ?string $raw_price = null ): string {
 		$price = null === $raw_price ? $product->get_price() : $raw_price;
-		if ( '' === $price || ! is_numeric( $price ) ) {
+		if ( self::price_on_request( $product ) || ( null === $raw_price && ! self::has_retail_price( $product ) ) || ! is_numeric( $price ) ) {
 			return '';
 		}
 
@@ -247,6 +247,37 @@ final class SCHR_Data {
 	}
 
 	/**
+	 * Whether the merchant explicitly uses individual quotations for this item.
+	 *
+	 * @param WC_Product $product Product or independently configured variation.
+	 */
+	public static function price_on_request( WC_Product $product ): bool {
+		return 'yes' === $product->get_meta( '_schr_price_on_request', true ) && ! self::is_variable_like( $product );
+	}
+
+	/**
+	 * A stored numeric WooCommerce price includes a genuine zero.
+	 *
+	 * @param WC_Product $product Product.
+	 */
+	public static function has_retail_price( WC_Product $product ): bool {
+		return is_numeric( $product->get_price( 'edit' ) );
+	}
+
+	/**
+	 * Effective price-list exception, independent of storefront pricing mode.
+	 *
+	 * @param WC_Product $product Product.
+	 */
+	private static function list_exception( WC_Product $product ): string {
+		$reason = (string) $product->get_meta( '_schr_list_exception', true );
+		if ( self::price_on_request( $product ) && ( ! in_array( $reason, array( 'personalised', 'dynamic_incomparable' ), true ) || '' === trim( (string) $product->get_meta( '_schr_exception_note', true ) ) ) ) {
+			return '';
+		}
+		return $reason;
+	}
+
+	/**
 	 * Builds a normalized public/export row from a WooCommerce product.
 	 *
 	 * @param WC_Product $product WooCommerce product.
@@ -256,8 +287,8 @@ final class SCHR_Data {
 	public static function row_from_product( WC_Product $product ): array {
 		$kind          = self::item_kind( $product );
 		$current_price = self::public_retail_price( $product );
-		$on_sale       = $product->is_on_sale();
-		$anchor        = self::anchor_price( $product );
+		$on_sale       = '' !== $current_price && $product->is_on_sale();
+		$anchor        = '' === $current_price ? '' : self::anchor_price( $product );
 		$lowest_30d    = SCHR_Price_History::state( $product );
 		$introduced    = 'yes' === $product->get_meta( self::META_INTRODUCED_LATER, true );
 
@@ -274,8 +305,9 @@ final class SCHR_Data {
 			'sku'                 => $is_product ? (string) $product->get_sku() : '',
 			'brand'               => $is_product ? self::brand( $product ) : '',
 			'unit'                => $is_product ? (string) $product->get_meta( self::META_UNIT, true ) : '',
-			'unit_price'          => $is_product ? (string) $product->get_meta( self::META_UNIT_PRICE, true ) : '',
+			'unit_price'          => $is_product && '' !== $current_price ? (string) $product->get_meta( self::META_UNIT_PRICE, true ) : '',
 			'retail_price'        => $current_price,
+			'price_state'         => self::price_on_request( $product ) ? 'on_request' : ( '' === $current_price ? 'missing' : 'fixed' ),
 			'special_sale'        => $on_sale ? 'DA' : 'NE',
 			'special_sale_name'   => $on_sale ? self::special_sale_name( $product ) : '',
 			'lowest_30d_price'    => $on_sale ? (string) $lowest_30d['value'] : '',
@@ -285,7 +317,7 @@ final class SCHR_Data {
 			'anchor_date'         => self::anchor_date( $product ),
 			'barcode'             => $is_product ? self::barcode( $product ) : '',
 			'base_exception'      => (string) $product->get_meta( '_schr_base_exception', true ),
-			'list_exception'      => (string) $product->get_meta( '_schr_list_exception', true ),
+			'list_exception'      => self::list_exception( $product ),
 			'net_quantity'        => $is_product ? (string) $product->get_meta( self::META_NET_QUANTITY, true ) : '',
 			'ean_barcode'         => $is_product ? (string) $product->get_meta( self::META_EAN, true ) : '',
 			'availability'        => $is_product ? ( $product->is_in_stock() ? 'dostupno' : 'nedostupno' ) : '',
@@ -332,6 +364,19 @@ final class SCHR_Data {
 	 * @return array
 	 */
 	public static function validate_product( WC_Product $product ): array {
+		if ( self::price_on_request( $product ) ) {
+			$reason = self::list_exception( $product );
+			if ( '' !== $reason ) {
+				return array();
+			}
+			$message = sprintf(
+				/* translators: 1: product name, 2: product ID. */
+				SCHR_I18n::text( static fn() => __( '%1$s (#%2$d): Price on request requires a documented price-list exception or a published numerical price.', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				self::display_name( $product ),
+				$product->get_id()
+			);
+			return array( $message );
+		}
 		$issues      = array();
 		$kind        = self::item_kind( $product );
 		$anchor      = self::anchor_price( $product );
@@ -343,8 +388,13 @@ final class SCHR_Data {
 				$issues[] = SCHR_Legal::evidence_help( 'en' !== SCHR_Plugin::get_settings()['ui_language'] ); }
 		}
 
-		if ( '' === $product->get_price() ) {
-			$issues[] = SCHR_I18n::text( static fn() => __( 'A valid retail price is missing.', 'web-studio-sime-sidrena-cijena-hr' ), 'hr' );
+		if ( ! self::has_retail_price( $product ) && ! SCHR_Legal::exception( self::list_exception( $product ) ) ) {
+			$issues[] = sprintf(
+				/* translators: 1: product name, 2: product ID. */
+				SCHR_I18n::text( static fn() => __( '%1$s (#%2$d): A valid retail price is missing.', 'web-studio-sime-sidrena-cijena-hr' ) ),
+				self::display_name( $product ),
+				$product->get_id()
+			);
 		}
 		if ( '' === $anchor && ! SCHR_Legal::exception( (string) $product->get_meta( '_schr_base_exception', true ) ) ) {
 			if ( $introduced ) {

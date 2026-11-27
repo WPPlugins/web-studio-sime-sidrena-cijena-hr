@@ -310,6 +310,7 @@ final class SCHR_Product_Fields {
 			SCHR_Data::META_UNIT_PRICE,
 			SCHR_Data::META_INTRODUCED_LATER,
 			'_schr_first_listing_date',
+			'_schr_price_on_request',
 			'_schr_reference_group',
 			'_schr_reference_sale',
 			'_schr_reference_sale_start',
@@ -394,14 +395,15 @@ final class SCHR_Product_Fields {
 		}
 
 		$product->save_meta_data();
+		if ( isset( $evidence['price_on_request'] ) && $stored_evidence['price_on_request'] !== $product->get_meta( '_schr_price_on_request', true ) ) {
+			$parent_id = $product->get_parent_id();
+			wc_delete_product_transients( $parent_id ? $parent_id : $product->get_id() );
+		}
 
 		// These plugin-specific fields are saved after WooCommerce's core product
 		// save hooks. Invalidate public/count caches here as well so item-kind or
 		// price-list metadata changes are visible immediately.
-		SCHR_Data::invalidate_count_cache();
-		SCHR_Data::invalidate_validation_cache();
-		SCHR_Exporter::invalidate_feed_cache();
-		SCHR_REST::invalidate_public_cache();
+		SCHR_Exporter::after_direct_data_change( $product->get_id() );
 	}
 
 	/**
@@ -492,18 +494,31 @@ final class SCHR_Product_Fields {
 	private static function statutory_fields( WC_Product $product, string $suffix = '' ): void {
 		$hr = 'en' !== SCHR_Plugin::get_settings()['ui_language'];
 		echo '<p class="form-field">' . esc_html( SCHR_Legal::evidence_help( $hr ) ) . '</p>';
+		if ( ! SCHR_Data::is_variable_like( $product ) && ( SCHR_Data::price_on_request( $product ) || ! SCHR_Data::has_retail_price( $product ) ) ) {
+			foreach ( SCHR_Data::validate_product( $product ) as $issue ) {
+				echo '<p class="form-field">' . esc_html( $issue ) . '</p>';
+			}
+		}
 		foreach ( SCHR_Legal::field_labels( $hr ) as $key => $label ) {
 			$meta  = 'ean_barcode' === $key ? SCHR_Data::META_EAN : '_schr_' . $key;
 			$value = (string) $product->get_meta( $meta, true );
+			if ( 'price_on_request' === $key && SCHR_Data::is_variable_like( $product ) ) {
+				continue;
+			}
 			if ( 'reference_group' === $key && '' === $value ) {
 				$value = '2025-05-02' === SCHR_Data::anchor_date( $product ) ? '2025' : '2026'; }
-			$field   = array(
+			$field = array(
 				'id'            => $meta . $suffix,
 				'name'          => $meta . $suffix,
 				'label'         => $label,
 				'value'         => $value,
 				'wrapper_class' => 'form-row form-row-full',
 			);
+			if ( 'price_on_request' === $key ) {
+				$field['description'] = $hr
+					? 'Odaberite za individualne ponude. Iznimku za javni cjenik odaberite i obrazložite zasebno.'
+					: 'Select for individual quotations. Configure and document any public price-list exception separately.';
+			}
 			$options = SCHR_Legal::options( $key, $hr );
 			if ( $options ) {
 				$field['options'] = $options;

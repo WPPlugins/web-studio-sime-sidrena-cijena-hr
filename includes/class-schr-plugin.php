@@ -185,6 +185,9 @@ final class SCHR_Plugin {
 		$settings['catalog_scope'] = 'all_published';
 
 		update_option( 'schr_settings', $settings, false );
+		if ( '' !== $version && version_compare( $version, '1.0.11', '<' ) ) {
+			SCHR_Exporter::after_direct_data_change();
+		}
 		update_option( 'schr_db_version', SCHR_VERSION, false );
 		self::reschedule_daily_snapshot();
 	}

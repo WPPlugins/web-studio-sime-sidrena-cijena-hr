@@ -3845,3 +3845,35 @@ msgstr ""
 
 msgid "Last execution"
 msgstr "Posljednje izvršavanje"
+
+msgid ""
+"Used in statutory file names for legal entities. Craft businesses use the "
+"registration number from the craft certificate."
+msgstr ""
+"Za pravne osobe OIB ulazi u propisani naziv datoteke. Obrt koristi matični "
+"broj obrta s obrtnice."
+
+msgid ""
+"For an individual sales outlet, the file name uses its type, address and "
+"code. If it uses the registered office address, the plugin can use the "
+"address above."
+msgstr ""
+"Za pojedinačno prodajno mjesto naziv datoteke sadrži njegovu vrstu, adresu i"
+" oznaku. Ako je prodajno mjesto na adresi sjedišta, dodatak može koristiti "
+"gore unesenu adresu."
+
+msgid "Price on request"
+msgstr "Cijena na upit"
+
+msgid "%1$s (#%2$d): A valid retail price is missing."
+msgstr "%1$s (#%2$d): Nedostaje valjana maloprodajna cijena."
+
+msgid ""
+"%1$s (#%2$d): Price on request requires a documented price-list exception or"
+" a published numerical price."
+msgstr ""
+"%1$s (#%2$d): Za cijenu na upit dokumentirajte iznimku za cjenik ili "
+"objavite brojčanu cijenu."
+
+msgid "%s is available on request. Remove it from your cart to continue."
+msgstr "%s dostupan je na upit. Uklonite ga iz košarice za nastavak."

@@ -90,7 +90,7 @@ final class SCHR_Legal {
 	public static function filename( array $identity, string $kind, int $sequence, DateTimeImmutable $published ): string|WP_Error {
 		$type = (string) ( $identity['legal_form'] ?? '' );
 		$id   = (string) ( $identity[ 'legal' === $type ? 'oib' : 'registration_number' ] ?? '' );
-		if ( ! in_array( $type, array( 'legal', 'natural' ), true ) || ! preg_match( '/^[0-9]+$/D', $id ) || ( 'legal' === $type && 11 !== strlen( $id ) ) || $sequence < 1 ) {
+		if ( ! in_array( $type, array( 'legal', 'natural' ), true ) || ! preg_match( '/^[0-9]+$/D', $id ) || ( 'legal' === $type && 11 !== strlen( $id ) ) || ( 'natural' === $type && (string) ( $identity['oib'] ?? '' ) === $id ) || 32 < strlen( $id ) || $sequence < 1 ) {
 			return new WP_Error( 'identity_incomplete', 'Confirm the legal form and business identifier before publication.' );
 		}
 		if ( ! empty( $identity['all_locations'] ) ) {
@@ -98,10 +98,10 @@ final class SCHR_Legal {
 		} else {
 			$parts = array();
 			foreach ( array( 'location_type', 'address', 'location_code' ) as $key ) {
-				$value = trim( (string) ( $identity[ $key ] ?? '' ) );
+				$value = sanitize_title( trim( (string) ( $identity[ $key ] ?? '' ) ) );
 				if ( '' === $value ) {
 					return new WP_Error( 'location_incomplete', 'Complete the sales location identity.' ); }
-				$parts[] = sanitize_title( $value );
+				$parts[] = $value;
 			}
 			$location = implode( '_', $parts );
 		}
@@ -136,7 +136,7 @@ final class SCHR_Legal {
 		}
 		$out['legal_form']          = in_array( $out['legal_form'], array( 'legal', 'natural' ), true ) ? $out['legal_form'] : '';
 		$out['all_locations']       = 'yes' === $out['all_locations'] ? 'yes' : 'no';
-		$out['registration_number'] = substr( (string) preg_replace( '/[^0-9]/', '', $out['registration_number'] ), 0, 32 );
+		$out['registration_number'] = trim( $out['registration_number'] );
 		return $out;
 	}
 	/** Existing settings form supplies its own action, capability and nonce.
@@ -145,7 +145,7 @@ final class SCHR_Legal {
 	 */
 	public static function identity_fields( array $s ): void {
 		$hr = 'en' !== ( $s['ui_language'] ?? 'hr' );
-		echo '<fieldset><legend>NN 132/2026</legend><p>' . esc_html( $hr ? 'Potvrdite pravni oblik i identifikator. OIB se ne pretvara u matični broj. Za različite cjenike prodajnih mjesta koristite zasebne kataloge; zajednički cjenik odaberite samo ako su cijene jednake.' : 'Confirm legal form and identifier. An OIB is not converted to a registration number. Different location price lists require separate catalogs; use a common list only for identical prices.' ) . '</p>';
+		echo '<fieldset><legend>NN 132/2026</legend><p>' . esc_html( $hr ? 'Potvrdite pravni oblik i identifikator. Za obrt upišite matični broj obrta s obrtnice. Zajednički cjenik odaberite samo ako je cjenik isti na svim prodajnim mjestima.' : 'Confirm legal form and identifier. For a craft business, enter the registration number shown on the craft certificate. Use a common list only when the entire price list is identical at all sales locations.' ) . '</p>';
 		echo '<label>' . esc_html( $hr ? 'Pravni oblik' : 'Legal form' ) . ' <select name="legal_form">';
 		foreach ( array(
 			''        => $hr ? 'Odaberite' : 'Select',
@@ -158,7 +158,7 @@ final class SCHR_Legal {
 		echo '<label>' . esc_html( $hr ? 'Obuhvat prodajnih mjesta' : 'Sales location scope' ) . ' <select name="all_locations">';
 		foreach ( array(
 			'no'  => $hr ? 'Ovo prodajno mjesto' : 'This sales location',
-			'yes' => $hr ? 'Jednake cijene za sva prodajna mjesta' : 'Identical prices at all sales locations',
+			'yes' => $hr ? 'Isti cjenik za sva prodajna mjesta' : 'Identical price list at all sales locations',
 		) as $key => $label ) {
 			echo '<option value="' . esc_attr( $key ) . '" ' . selected( $s['all_locations'] ?? 'no', $key, false ) . '>' . esc_html( $label ) . '</option>';
 		}
@@ -167,7 +167,7 @@ final class SCHR_Legal {
 
 	/** Extra evidence never substitutes today's price for missing history. */
 	public static function item_fields(): array {
-		return array( 'reference_group', 'reference_sale', 'reference_sale_start', 'base_evidence', 'base_exception', 'list_exception', 'exception_note', 'net_quantity', 'ean_barcode' );
+		return array( 'price_on_request', 'reference_group', 'reference_sale', 'reference_sale_start', 'base_evidence', 'base_exception', 'list_exception', 'exception_note', 'net_quantity', 'ean_barcode' );
 	}
 	/** Sanitize only supplied fields, preserving legacy and omitted values.
 	 *
@@ -185,8 +185,9 @@ final class SCHR_Legal {
 			if ( ! self::exception( $out[ $key ] ?? '' ) ) {
 				$out[ $key ] = ''; }
 		}
-		$out['reference_group'] = '2025' === ( $out['reference_group'] ?? '' ) ? '2025' : '2026';
-		$out['reference_sale']  = 'yes' === ( $out['reference_sale'] ?? '' ) ? 'yes' : 'no';
+		$out['reference_group']  = '2025' === ( $out['reference_group'] ?? '' ) ? '2025' : '2026';
+		$out['reference_sale']   = 'yes' === ( $out['reference_sale'] ?? '' ) ? 'yes' : 'no';
+		$out['price_on_request'] = 'yes' === ( $out['price_on_request'] ?? '' ) ? 'yes' : 'no';
 		return $out;
 	}
 	/** Descriptions distinguish historical reference discounts from current promotions.
@@ -195,6 +196,7 @@ final class SCHR_Legal {
 	 */
 	public static function field_labels( bool $hr ): array {
 		return $hr ? array(
+			'price_on_request'     => 'Model cijene',
 			'reference_group'      => 'Referentna skupina robe',
 			'reference_sale'       => 'Popust na referentni dan / dan prvog uvrštenja',
 			'reference_sale_start' => 'Početak te povijesne akcije',
@@ -205,6 +207,7 @@ final class SCHR_Legal {
 			'net_quantity'         => 'Neto količina',
 			'ean_barcode'          => 'EAN barkod',
 		) : array(
+			'price_on_request'     => 'Pricing model',
 			'reference_group'      => 'Reference goods group',
 			'reference_sale'       => 'Discount on reference / first listing date',
 			'reference_sale_start' => 'Start of that historical sale',
@@ -227,6 +230,12 @@ final class SCHR_Legal {
 				'2026' => $hr ? 'Ostala roba / usluge: 10.09.2026.' : 'Other goods / services: 10 September 2026',
 				'2025' => $hr ? 'Hrana, piće, kozmetika, čišćenje, toaletne i kućanske potrepštine: 02.05.2025.' : 'Food, drink, cosmetics, cleaning, toiletries, household goods: 2 May 2025',
 			); }
+		if ( 'price_on_request' === $key ) {
+			return array(
+				'no'  => $hr ? 'Redovna cijena iz WooCommercea' : 'Standard WooCommerce price',
+				'yes' => $hr ? 'Cijena na upit' : 'Price on request',
+			);
+		}
 		if ( 'reference_sale' === $key ) {
 			return array(
 				'no'  => $hr ? 'Ne' : 'No',

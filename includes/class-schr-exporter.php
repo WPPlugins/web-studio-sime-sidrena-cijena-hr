@@ -932,6 +932,7 @@ final class SCHR_Exporter {
 			return array(
 				'naziv'                         => (string) $r['name'],
 				'maloprodajna_cijena'           => (string) $r['retail_price'],
+				'price_state'                   => (string) ( $r['price_state'] ?? ( '' === $r['retail_price'] ? 'missing' : 'fixed' ) ),
 				'posebni_oblik_prodaje'         => (string) $r['special_sale'],
 				'naziv_posebnog_oblika_prodaje' => (string) $r['special_sale_name'],
 				'sidrena_cijena'                => (string) $r['anchor_price'],
@@ -946,6 +947,7 @@ final class SCHR_Exporter {
 			'jedinica_mjere'                => (string) $r['unit'],
 			'cijena_za_jedinicu_mjere'      => (string) $r['unit_price'],
 			'maloprodajna_cijena'           => (string) $r['retail_price'],
+			'price_state'                   => (string) ( $r['price_state'] ?? ( '' === $r['retail_price'] ? 'missing' : 'fixed' ) ),
 			'posebni_oblik_prodaje'         => (string) $r['special_sale'],
 			'naziv_posebnog_oblika_prodaje' => (string) $r['special_sale_name'],
 			'sidrena_cijena'                => (string) $r['anchor_price'],
@@ -1451,14 +1453,18 @@ final class SCHR_Exporter {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Atomic epoch upsert requires uncached SQL; update_option compares cached state before writing.
 			$written = $wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no') ON DUPLICATE KEY UPDATE option_value = VALUES(option_value), autoload = 'no'",
+					"INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no'), (%s, %s, 'no') ON DUPLICATE KEY UPDATE option_value = VALUES(option_value), autoload = 'no'",
 					'schr_feed_epoch',
-					$epoch
+					$epoch,
+					'schr_feed_epoch_published',
+					$epoch . ':' . time()
 				)
 			);
 			if ( false === $written || self::read_feed_epoch() !== $epoch ) {
 				return self::feed_error( 'state_io' );
 			}
+			wp_cache_delete( 'schr_feed_epoch_published', 'options' );
+			wp_cache_delete( 'notoptions', 'options' );
 			// Best-effort cleanup of only the four files of the retired epoch.
 			if ( is_string( $retired ) && '' !== $retired && $retired !== $epoch ) {
 				foreach ( array( 'product', 'service' ) as $kind ) {
@@ -1474,6 +1480,25 @@ final class SCHR_Exporter {
 		} finally {
 			$wpdb->suppress_errors( $previous );
 		}
+	}
+
+	/**
+	 * Locate a catalog version's publication time independently of its archive write time.
+	 *
+	 * @param string|WP_Error $epoch Requested catalog version.
+	 */
+	private static function publication_time( string|WP_Error $epoch ): DateTimeImmutable {
+		if ( is_string( $epoch ) && '' !== $epoch ) {
+			wp_cache_delete( 'schr_feed_epoch_published', 'options' );
+			$published = (string) get_option( 'schr_feed_epoch_published', '' );
+			if ( str_starts_with( $published, $epoch . ':' ) ) {
+				$stamp = absint( substr( $published, strlen( $epoch ) + 1 ) );
+				if ( $stamp ) {
+					return current_datetime()->setTimestamp( $stamp );
+				}
+			}
+		}
+		return current_datetime();
 	}
 
 	/**
@@ -2001,7 +2026,7 @@ final class SCHR_Exporter {
 					continue; }
 
 				$slug     = self::kind_slug( $kind );
-				$kindbase = SCHR_Legal::filename( SCHR_Legal::identity( $settings ), $kind, $seq, $local );
+				$kindbase = SCHR_Legal::filename( SCHR_Legal::identity( $settings ), $kind, $seq, self::publication_time( $epoch ) );
 				if ( is_wp_error( $kindbase ) ) {
 					return $kindbase; }
 				$csv_path = trailingslashit( $staging ) . $kindbase . '.csv';
@@ -2726,10 +2751,28 @@ final class SCHR_Exporter {
 		if ( ! in_array( $format, array( 'csv', 'xml' ), true ) ) {
 			$format = 'csv';
 		}
-		$kind     = self::normalize_kind( $kind );
-		$settings = SCHR_Plugin::get_settings();
-		$seq      = max( 1, (int) get_option( 'schr_storage_number', 0 ) );
-		$base     = SCHR_Legal::filename( SCHR_Legal::identity( $settings ), $kind, $seq, current_datetime() );
+		$kind      = self::normalize_kind( $kind );
+		$settings  = SCHR_Plugin::get_settings();
+		$identity  = SCHR_Legal::identity( $settings );
+		$receipt   = self::confirmed_current();
+		$snapshots = (array) get_option( 'schr_snapshots', array() );
+		$last      = $snapshots ? end( $snapshots ) : array();
+		// A live change precedes its archival commit. Reserve the next sequence in the title,
+		// using the same catalog-epoch time that the archive writer uses.
+		$seq = max( (int) get_option( 'schr_storage_number', 0 ), (int) ( $last['sequence'] ?? 0 ) ) + 1;
+		if ( $receipt ) {
+			foreach ( array_reverse( $snapshots ) as $entry ) {
+				$path = $entry[ $kind . '_' . $format . '_path' ] ?? '';
+				if ( '' === $path ) {
+					continue;
+				}
+				if ( ( $entry[ $kind . '_fingerprint' ] ?? '' ) === ( $receipt[ $kind . '_fingerprint' ] ?? '' ) && ( $entry['identity_hash'] ?? '' ) === hash( 'sha256', (string) wp_json_encode( $identity ) ) ) {
+					return wp_basename( $path );
+				}
+				break;
+			}
+		}
+		$base = SCHR_Legal::filename( $identity, $kind, $seq, self::publication_time( self::feed_state() ) );
 		return ( is_wp_error( $base ) ? 'cjenik-nepotvrden-identifikator-' . self::kind_slug( $kind ) : $base ) . '.' . $format;
 	}
 

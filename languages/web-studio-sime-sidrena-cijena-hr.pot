@@ -3569,3 +3569,28 @@ msgstr ""
 
 msgid "Last execution"
 msgstr ""
+
+msgid ""
+"Used in statutory file names for legal entities. Craft businesses use the "
+"registration number from the craft certificate."
+msgstr ""
+
+msgid ""
+"For an individual sales outlet, the file name uses its type, address and "
+"code. If it uses the registered office address, the plugin can use the "
+"address above."
+msgstr ""
+
+msgid "Price on request"
+msgstr ""
+
+msgid "%1$s (#%2$d): A valid retail price is missing."
+msgstr ""
+
+msgid ""
+"%1$s (#%2$d): Price on request requires a documented price-list exception or"
+" a published numerical price."
+msgstr ""
+
+msgid "%s is available on request. Remove it from your cart to continue."
+msgstr ""
